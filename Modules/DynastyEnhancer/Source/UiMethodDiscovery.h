@@ -27,7 +27,7 @@ inline bool invocationSnapshot(void* object,uintptr_t& definition,Header& header
 // This is deliberately separate from the unrelated native UI-response values.
 template<class Read>bool constantString(uintptr_t value,std::string& out,Read read,uintptr_t game){
     std::array<unsigned char,24> v{};std::array<unsigned char,12> s{};
-    if(value<0x10000||!read(value,v.data(),v.size())||notesui::field<uintptr_t>(v.data(),0)!=game+0xbc416f0)return false;
+    if(value<0x10000||!read(value,v.data(),v.size())||notesui::field<uintptr_t>(v.data(),0)!=game+0xbc4f450)return false;
     const auto text=notesui::field<uintptr_t>(v.data(),16);
     if(text<0x10000||!read(text,s.data(),s.size()))return false;
     const auto length=notesui::field<unsigned short>(s.data(),4),capacity=notesui::field<unsigned short>(s.data(),6);

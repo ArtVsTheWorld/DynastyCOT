@@ -28,16 +28,16 @@ namespace DynastyPlayClock {
         // Exact local-career database ownership, also used by Formation Subs.
         // A stale LeagueID or a menu mode alone does not authorize an override.
         private static void AppendPracticeScope(Code c,long image,string native) {
-            c.MovR10(image+0xd9eb808);c.Hex("41833aff");c.Branch("0f84","practiceModeReady");
+            c.MovR10(image+0xd9fd898);c.Hex("41833aff");c.Branch("0f84","practiceModeReady");
             c.Hex("41833a0e");c.Branch("0f85",native);c.Label("practiceModeReady");
-            c.MovR10(image+0xf3fddbc);c.Hex("41833a03");c.Branch("0f85",native);
-            c.MovR10(image+0xfa519b8);c.Hex("4d8b124d85d2");c.Branch("0f84",native);
-            c.Hex("49bb");c.Long(image+0xbaa8938);c.Hex("4d391a");c.Branch("0f85",native);
+            c.MovR10(image+0xf410dd0);c.Hex("41833a03");c.Branch("0f85",native);
+            c.MovR10(image+0xfa6c3f8);c.Hex("4d8b124d85d2");c.Branch("0f84",native);
+            c.Hex("49bb");c.Long(image+0xbab6698);c.Hex("4d391a");c.Branch("0f85",native);
             c.Hex("4180bab107000000");c.Branch("0f84",native);
             c.Hex("498b82680400004885c0");c.Branch("0f84",native);
-            c.MovR10(image+0xbce9a78);c.Hex("4c3910");c.Branch("0f85",native);
+            c.MovR10(image+0xbcf77f8);c.Hex("4c3910");c.Branch("0f85",native);
             c.Hex("4c8b90300200004d85d2");c.Branch("0f84",native);
-            c.Hex("49bb");c.Long(image+0xb4dbab8);c.Hex("4d391a");c.Branch("0f85",native);
+            c.Hex("49bb");c.Long(image+0xb4e95f8);c.Hex("4d391a");c.Branch("0f85",native);
             c.Hex("4c8b98400200004d85db");c.Branch("0f84",native);
             c.Hex("4d3913");c.Branch("0f85",native);
             c.Hex("4d8b5b084d85db");c.Branch("0f84",native);
@@ -86,7 +86,7 @@ namespace DynastyPlayClock {
             c.Hex("83f802");c.Branch("0f87","done");
             c.MovR10(data+PracticeDescriptor);c.Hex("4189425c");
             c.Hex("895c242041b80310000049b9");c.Long(data+PracticeDescriptor);
-            c.Hex("488bd6488bcf");c.Call(image+0x799faa0);c.Hex("ffc3");
+            c.Hex("488bd6488bcf");c.Call(image+0x79a4b10);c.Hex("ffc3");
             c.Label("done");c.Hex("4883c428c3");return c.Finish();
         }
         internal static byte[] BuildPracticeMenuDispatch(long data) {
@@ -97,9 +97,9 @@ namespace DynastyPlayClock {
         private static byte[] BuildPracticeWriter(long image,long data) {
             Code c=new Code();
             c.Hex("498b8e18040000488b01ff90100a000084c0");c.Branch("0f85","done");
-            c.Hex("488b06418bd749b8");c.Long(image+0xad960f0);c.Hex("488bceff5018");
+            c.Hex("488b06418bd749b8");c.Long(image+0xada34e0);c.Hex("488bceff5018");
             AppendDynastyClockWrite(c,image,data,false,"practiceWrite",false,true);
-            c.Label("done");c.Bytes(Jump(image+0x79a850d));return c.Finish();
+            c.Label("done");c.Bytes(Jump(image+0x79ad57d));return c.Finish();
         }
         internal static byte[] ExportPracticeRead(long image,long data) {
             Code c=new Code();AppendDynastyClockRead(c,image,data,false,"testPracticeRead",false,true);c.Hex("c3");return c.Finish();

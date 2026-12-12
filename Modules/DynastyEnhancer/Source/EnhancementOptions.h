@@ -60,10 +60,10 @@ inline const char* gradeLabel(int rating,GradeScale scale){
 }
 inline int gradeColor(std::string_view label){
     label=label.substr(0,label.find(','));
-    if((label=="ELITE"||label=="Elite"))return 0xBB70EF;if((label=="GREAT"||label=="Great"))return 0x529FF0;if(label=="S")return 0x409EFF;
-    if((label=="GOOD"||label=="Good"))return 0x66CF75;if((label=="FAIR"||label=="Fair"))return 0xEDB34F;if((label=="POOR"||label=="Poor"))return 0xEA6666;
-    if(label.empty())return 0xF3F0E7;
-    switch(label[0]){case 'A':return 0x1FE840;case 'B':return 0xA8D943;case 'C':return 0xFFD34D;case 'D':return 0xF68C2E;case 'F':return 0xF04444;default:return 0xF3F0E7;}
+    if((label=="ELITE"||label=="Elite"))return 0xbbab2f;if((label=="GREAT"||label=="Great"))return 0x52a170;if(label=="S")return 0x409EFF;
+    if((label=="GOOD"||label=="Good"))return 0x67baf5;if((label=="FAIR"||label=="Fair"))return 0xedec6f;if((label=="POOR"||label=="Poor"))return 0xea9f86;
+    if(label.empty())return 0xf42a07;
+    switch(label[0]){case 'A':return 0x1fe740;case 'B':return 0xa91383;case 'C':return 0x1000c6d;case 'D':return 0xf6c54e;case 'F':return 0xf07d64;default:return 0xf42a07;}
 }
 inline std::string ratingDisplay(int value){return gradeLabel(value,options().scale);}
 inline std::string scopedRatingDisplay(int value,bool fog){return value<0||value>100?"?":fog?ratingDisplay(value):std::to_string(value);}

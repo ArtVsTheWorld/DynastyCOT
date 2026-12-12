@@ -102,37 +102,37 @@ namespace OfflinePlaycall
             try
             {
                 byte[] uiOriginal = Hex("488b871804000041b80a000000488bd6");
-                if (!Equal(Read(handle, image + 0x79979d0, 16), uiOriginal)) return null;
+                if (!Equal(Read(handle, image + 0x799ca40, 16), uiOriginal)) return null;
                 ClockHooks clock = CheckClockHooks(handle, image);
                 if (clock == null && ClockAssemblyLoaded()) return null;
                 Region[] regions = {
-                    new Region(0x79976d0, 0x15c0, "8df427414dbc6de1b99dda566d00de2e9a20b8f2e68ed7f494646aacd47c4123"),
-                    new Region(0x799faa0, 0x2a2, "5d30cb50c5cd3afa720e764b01b8e11c3c1bb32f70077b64f3df75899d8735e0"),
-                    new Region(0x86b5cd0, 0x4e14, "623a24eb6678ca36d4ce4ef575496052bc1f1d3efa18a7369ae20437836433bd"),
-                    new Region(0x79a5cc0, 0x2d2c, "526f6a0d95140ff7a8a70ee22d9d34192ac0fb1f49882507cce8ed0d608c09a4"),
-                    new Region(0x2e94cd0, 0x3e, "be0cbab362fb39cf031308be44e61a398e1ebaf5b897015ddff93cedde9f8d22"),
-                    new Region(0x4f99ec0, 0xc4, "15b7b955c783620da175a2c757d9c058cbbab45d4dc32cdceeba8a993716d052"),
-                    new Region(0x2e8d030, 0x338, "99d1e6caf61f1957ff54fbe0631f2ea940c33b180f350a6e65ef23a231e9fe4d"),
-                    new Region(0x845a050, 3, "01cb47d078b4841b8408ec4fe278efa83115c6f6e101972987507d2b2b57dcf0"),
-                    new Region(0x79976c0, 7, "f5f109bc0428429f6f5a8692b26eb7a051d1201f3342dc885bad6b903174e1ea"),
-                    new Region(0x7ee5be0, 0x45, "9337f5162f1d4eae3c66bddf942cece2303e4a4371342537b15f87540eb5b140"),
-                    new Region(0x3002a30, 0x10, "18297b2b90f0fadca9b12d6188e65cb8f3dba8b07f351f097e0f292a57f437cd")
+                    new Region(0x799c740, 0x15c0, "9a333953eb7a18876dbf10db5ff4afa37009eee96ccc4afa2c13d826ac540b4d"),
+                    new Region(0x79a4b10, 0x2a2, "5bb96fecb3c230447e13127ea881fcdfbecd5f7d6628910f1eb5f34b06d58e31"),
+                    new Region(0x86bb580, 0x4e14, "803dc61a4d15529850857414806b2dfc99a4904d1d67c9c5126d3eb48ae34c00"),
+                    new Region(0x79aad30, 0x2d2c, "c9ae0a07eee15ef8fd1e0c297dc5eb8d241889826bd6b9daa42c0bc2903dadd2"),
+                    new Region(0x2e975b0, 0x3e, "e638c06c8c5478f78b6a6fed14c524b4094ab0f51096968b88b0a76d5cecbc65"),
+                    new Region(0x4f9d080, 0xc4, "04de7aed477d4166d480ff818ee7552ef4687f74afc4d957d7d8d406ff0ba28f"),
+                    new Region(0x2e8f910, 0x338, "476e635bb81e20914cb06f33b8e7bdb58cb70901bc8854f77d1b35fa07f814e3"),
+                    new Region(0x845f8f0, 3, "01cb47d078b4841b8408ec4fe278efa83115c6f6e101972987507d2b2b57dcf0"),
+                    new Region(0x799c730, 7, "f8a9e13a7bdbc274d4cb39d914272c087af506939fafb8818dda028f5266c20e"),
+                    new Region(0x7eeb440, 0x45, "b9a0870db76a05f56843a88b1da571880aaf4d6dbf7da45caf4e3115351653b4"),
+                    new Region(0x3005310, 0x10, "f33ec61e41374551a092ce7a7a21783e443a749477549ea1ba9abf098a37f4ef")
                 };
                 foreach (Region r in regions)
                 {
                     byte[] data = Read(handle, image + r.Rva, r.Size);
                     if (data == null) return null;
-                    if (r.Rva == 0x79976d0)
+                    if (r.Rva == 0x799c740)
                     {
-                        int offset = (int)(0x79979ce - r.Rva);
+                        int offset = (int)(0x799ca3e - r.Rva);
                         byte[] currentGate = new byte[] { data[offset], data[offset + 1] };
                         if (!Equal(currentGate, Hex("7458")) && !Equal(currentGate, Hex("9090")))
                             throw new InvalidOperationException("Unrecognized native Playcall gate.");
                         data[offset] = 0x74; data[offset + 1] = 0x58;
-                        if (clock != null) Array.Copy(clock.ListOriginal, 0, data, (int)(0x7997a9c - r.Rva), clock.ListOriginal.Length);
+                        if (clock != null) Array.Copy(clock.ListOriginal, 0, data, (int)(0x799cb0c - r.Rva), clock.ListOriginal.Length);
                     }
-                    if (r.Rva == 0x79a5cc0 && clock != null)
-                        Array.Copy(Hex("83c0fe3ddb0000000f87ac270000"), 0, data, (int)(0x79a5d53 - r.Rva), 14);
+                    if (r.Rva == 0x79aad30 && clock != null)
+                        Array.Copy(Hex("83c0fe3ddb0000000f87ac270000"), 0, data, (int)(0x79aadc3 - r.Rva), 14);
                     if (Hash(data) != r.Hash) {
 #if COMBINED_DYNASTY_SETTINGS
                         throw new InvalidOperationException(OfflineDynastySettings.DiagnosticLog.Mismatch("Playcall settings",r.Rva,r.Hash,data));
@@ -142,9 +142,9 @@ namespace OfflinePlaycall
                     }
                 }
                 Site[] sites = {
-                    new Site(image + 0x79979d0, 0, uiOriginal),
-                    new Site(image + 0x79a5d53, 0x600, clock == null ? Hex("83c0fe3ddb0000000f87ac270000") : clock.WriterDetour),
-                    new Site(image + 0x2e94cfb, 0x900, Hex("8b81100d00004189008b81140d0000"))
+                    new Site(image + 0x799ca40, 0, uiOriginal),
+                    new Site(image + 0x79aadc3, 0x600, clock == null ? Hex("83c0fe3ddb0000000f87ac270000") : clock.WriterDetour),
+                    new Site(image + 0x2e975db, 0x900, Hex("8b81100d00004189008b81140d0000"))
                 };
                 foreach (Site site in sites)
                     if (!Equal(Read(handle, site.Address, site.Original.Length), site.Original))
@@ -177,7 +177,7 @@ namespace OfflinePlaycall
                 {
                     // Install the consumer and writer before exposing the row.
                     foreach (int i in new int[] { 2, 1, 0 }) Patch(handle, sites[i].Address, sites[i].Replacement);
-                    Patch(handle, image + 0x79979ce, Hex("9090"));
+                    Patch(handle, image + 0x799ca3e, Hex("9090"));
                     foreach (Site site in sites)
                         if (!Equal(Read(handle, site.Address, site.Replacement.Length), site.Replacement))
                             throw new InvalidOperationException("Installed split hook verification failed.");
@@ -222,8 +222,8 @@ namespace OfflinePlaycall
         private static ClockHooks CheckClockHooks(IntPtr handle, long image)
         {
             byte[] listOriginal = Hex("488b8f18040000ffc3488b01ff9010050000");
-            byte[] list = Read(handle, image + 0x7997a9c, listOriginal.Length);
-            byte[] writer = Read(handle, image + 0x79a5d53, 14);
+            byte[] list = Read(handle, image + 0x799cb0c, listOriginal.Length);
+            byte[] writer = Read(handle, image + 0x79aadc3, 14);
             if (Equal(list, listOriginal) && Equal(writer, Hex("83c0fe3ddb0000000f87ac270000"))) return null;
             if (list == null || writer == null || !Equal(Slice(list, 0, 6), Hex("ff2500000000"))
                 || !Equal(Slice(writer, 0, 6), Hex("ff2500000000")))
@@ -314,7 +314,7 @@ namespace OfflinePlaycall
                 List<OfflineDynastySettings.MemoryCheck> checks=new List<OfflineDynastySettings.MemoryCheck>();
                 foreach(Site site in sites)checks.Add(new OfflineDynastySettings.MemoryCheck(site.Address,site.Replacement));
                 checks.Add(new OfflineDynastySettings.MemoryCheck(sites[0].Address-2,Hex("9090")));
-                byte[] code=SplitHookCode.Create(sites[0].Address-0x79979d0,remote,previousWriter);
+                byte[] code=SplitHookCode.Create(sites[0].Address-0x799ca40,remote,previousWriter);
                 byte[] immutable=new byte[0x1400]; Array.Copy(code,immutable,immutable.Length);
                 checks.Add(new OfflineDynastySettings.MemoryCheck(remote,immutable));
                 return checks;

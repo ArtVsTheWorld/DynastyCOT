@@ -1,0 +1,50 @@
+{
+  "BeyondTheField": {
+    "version": "1.0.48",
+    "title": "Beyond the Field",
+    "repo": "ArtVsTheWorld/BeyondTheField",
+    "modulePath": "Modules/DynastyEnhancer",
+    "tag": "fbmm-v1.0.48",
+    "releaseTitle": "Update 2 Hotfix 6 (1.0.48)",
+    "archive": "BeyondTheField-1.0.48-FBMM.zip",
+    "baselineTag": "v1.0.46",
+    "baselineSource": "bef29fe9f6da128ee019237d3bdfe2f3e2fbcfc2",
+    "notes": "Packaging/Standalone/BeyondTheField/RELEASE_NOTES.md"
+  },
+  "GamedayAtmosphere": {
+    "version": "2.1.43",
+    "title": "Gameday Atmosphere",
+    "repo": "ArtVsTheWorld/DynamicGamedayAtmosphere",
+    "modulePath": "Modules/GamedayAtmosphere",
+    "tag": "fbmm-v2.1.43",
+    "releaseTitle": "Update 5 Hotfix 4 (2.1.43)",
+    "archive": "GamedayAtmosphere-2.1.43-FBMM.zip",
+    "baselineTag": "v2.1.41",
+    "baselineSource": "ae9910561de6e6c327fb6051926e8a3087f7b242",
+    "notes": "Packaging/Standalone/GamedayAtmosphere/RELEASE_NOTES.md"
+  },
+  "ExtraSettings": {
+    "version": "0.2.25",
+    "title": "Extra Settings",
+    "repo": "ArtVsTheWorld/offline-dynasty-settings",
+    "modulePath": "Modules/ExtraDynastySettings",
+    "tag": "fbmm-v0.2.25",
+    "releaseTitle": "Extra Settings 0.2.25",
+    "archive": "ExtraSettings-0.2.25-FBMM.zip",
+    "baselineTag": "v0.2.22",
+    "baselineSource": "bef29fe9f6da128ee019237d3bdfe2f3e2fbcfc2",
+    "notes": "Packaging/Standalone/ExtraSettings/RELEASE_NOTES.md"
+  },
+  "ExpandedPractice": {
+    "version": "0.8.46",
+    "title": "Expanded Practice",
+    "repo": "ArtVsTheWorld/drive-based-practice",
+    "modulePath": "Modules/DrivePractice",
+    "tag": "fbmm-v0.8.46",
+    "releaseTitle": "Expanded Practice 0.8.46",
+    "archive": "ExpandedPractice-0.8.46-FBMM.zip",
+    "baselineTag": "v0.8.26",
+    "baselineSource": "ae9910561de6e6c327fb6051926e8a3087f7b242",
+    "notes": "Packaging/Standalone/ExpandedPractice/RELEASE_NOTES.md"
+  }
+}

@@ -98,7 +98,7 @@ namespace OfflineDynastySettings
                 checks.Add(new { address="0x"+check.Address.ToString("x"),length=bytes.Length,sha256=Digest(bytes) });
             }
             Report(context.PluginFolder,"hooks.json",new { plugin=Version,pid=context.Pid,utc=DateTime.UtcNow.ToString("O"),checks=checks,
-                defensiveInitializerRva="0x35fa501",legacyDefensiveTimerHook=false,wholeExeHashGate=false });
+                defensiveInitializerRva="0x35fda21",legacyDefensiveTimerHook=false,wholeExeHashGate=false });
         }
         internal static string ClockContext(int? mode,int? matchType)
         {
@@ -114,9 +114,9 @@ namespace OfflineDynastySettings
                 int? mode=null,matchType=null;
                 if(context.ImageBase!=0) {
                     try {
-                        mode=BitConverter.ToInt32(read(context.ImageBase+0xd9eb808,4),0);
-                        matchType=BitConverter.ToInt32(read(context.ImageBase+0xf3fddbc,4),0);
-                        long pointer=BitConverter.ToInt64(read(context.ImageBase+0xf8b3ba0,8),0);
+                        mode=BitConverter.ToInt32(read(context.ImageBase+0xd9fd898,4),0);
+                        matchType=BitConverter.ToInt32(read(context.ImageBase+0xf410dd0,4),0);
+                        long pointer=BitConverter.ToInt64(read(context.ImageBase+0xf8cde00,8),0);
                         if(pointer>0) { byte[] timer=read(pointer+0x34,10);
                             live=new { maximum=BitConverter.ToSingle(timer,0),remaining=BitConverter.ToSingle(timer,4),hidden=timer[8],paused=timer[9] };
                         }

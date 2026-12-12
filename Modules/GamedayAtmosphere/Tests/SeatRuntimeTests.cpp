@@ -78,17 +78,17 @@ struct TestWorld {
     std::vector<A> config,states,wrapper,match,manager,clock,weather,service;
     unsigned char paused=0;
     TestWorld():config(0x100/8),states(0xb0/8),wrapper(4),match(0x200/8),manager(0x40/8),clock(0x40/8),weather(0x400/8),service(2){
-        testGlobal(0xd9eb808,14);testGlobal(0xf3fddbc,3);testGlobal(0xf63f9f0,reinterpret_cast<A>(config.data()));
+        testGlobal(0xd9fd898,14);testGlobal(0xf410dd0,3);testGlobal(0xf652ee0,reinterpret_cast<A>(config.data()));
         testGlobal(attendance::bindings::GameStates,reinterpret_cast<A>(states.data()));states[0]=image+attendance::bindings::GameStatesVtable;phase(6);
         testGlobal(attendance::bindings::MatchWrapper,reinterpret_cast<A>(wrapper.data()));wrapper[2]=reinterpret_cast<A>(match.data());match[0]=image+attendance::bindings::MatchVtable;
-        testGlobal(attendance::bindings::ClockManager,reinterpret_cast<A>(manager.data()));manager[0]=image+0xb47ee68;testPut(reinterpret_cast<A>(manager.data())+8,0);manager[5]=reinterpret_cast<A>(clock.data());
+        testGlobal(attendance::bindings::ClockManager,reinterpret_cast<A>(manager.data()));manager[0]=image+0xb48c9c8;testPut(reinterpret_cast<A>(manager.data())+8,0);manager[5]=reinterpret_cast<A>(clock.data());
         testPut(reinterpret_cast<A>(clock.data())+0x28,900.0f);testPut(reinterpret_cast<A>(clock.data())+0x2c,900.0f);
         // Start with comparable teams so the later severe/FCS game has a different
         // opening target instead of both hitting the new regular-season floor.
-        testGlobal(0xd9fba20,1119);testGlobal(0xd9fba24,1120);testGlobal(attendance::bindings::PauseFlag,reinterpret_cast<A>(&paused));pauseBinding=true;
-        testGlobal(0xf506000,reinterpret_cast<A>(weather.data()));weather[0]=image+0xb32a230;testPut(reinterpret_cast<A>(weather.data())+0xe8,70);
-        testGlobal(0xe2e53e8,reinterpret_cast<A>(service.data()));service[0]=image+0xb29edd0;testPage(service[0]);testPut(service[0]+0x68,image+0x90994a0);
-        testGlobal(0xfc90f78,A(0));testFunction(0x90994a0,testOption);testFunction(attendance::bindings::NeutralGetter,testNeutral);testFunction(0xa0b3060,testRank);
+        testGlobal(0xda0dab0,1119);testGlobal(0xda0dab4,1120);testGlobal(attendance::bindings::PauseFlag,reinterpret_cast<A>(&paused));pauseBinding=true;
+        testGlobal(0xf5194f0,reinterpret_cast<A>(weather.data()));weather[0]=image+0xb337938;testPut(reinterpret_cast<A>(weather.data())+0xe8,70);
+        testGlobal(0xe2f82e8,reinterpret_cast<A>(service.data()));service[0]=image+0xb2ac370;testPage(service[0]);testPut(service[0]+0x68,image+0x90a6320);
+        testGlobal(0xfcaeec8,A(0));testFunction(0x90a6320,testOption);testFunction(attendance::bindings::NeutralGetter,testNeutral);testFunction(0xa0bfef0,testRank);
     }
     void phase(int value){testPut(reinterpret_cast<A>(states.data())+0xa0,value);}
 };
@@ -207,9 +207,9 @@ void testAudioCameraCallbacks(TestWorld& world){
 }
 void testEmptyMode(TestWorld& world){
     auto savedEntities=entities;auto savedScenes=testScenes;TestScene stadium(1536);
-    std::vector<A> controller(8),link(2);controller[0]=image+0xb485308;controller[7]=reinterpret_cast<A>(link.data());link[1]=image+0xf50ab30;
+    std::vector<A> controller(8),link(2);controller[0]=image+0xb492e78;controller[7]=reinterpret_cast<A>(link.data());link[1]=image+0xf51e020;
     entities={reinterpret_cast<A>(controller.data())};testScenes={&stadium};world.phase(1);
-    testGlobal(0xf3fddbc,1);attendance::State noDynasty;A match=0;assert(!gameState(noDynasty,match));
+    testGlobal(0xf410dd0,1);attendance::State noDynasty;A match=0;assert(!gameState(noDynasty,match));
     auto revision=attendanceArchive.revision;activeLoss=17;arrivalMissing=34;emptyMode2020=true;emptyModePending=true;
     assert(guardedEmptyService()&&emptyCrowdActive&&appliedVisibilityTarget==100&&shownVisibleFans==0);
     for(auto mask:stadium.masks)assert((mask&3)==3);
@@ -227,11 +227,11 @@ void testEmptyMode(TestWorld& world){
     std::shared_ptr<const attendance::Settings> off=disabled;std::atomic_store(&settings,off);
     emptyMode2020=true;emptyModePending=true;assert(guardedEmptyService()&&emptyCrowdActive);assert(!audioWanted().active&&audioWanted().remaining==0);
     emptyMode2020=false;emptyModePending=true;assert(guardedEmptyService()&&!emptyCrowdActive&&stadium.masks==stadium.native);
-    std::atomic_store(&settings,savedSettings);testGlobal(0xf3fddbc,3);
+    std::atomic_store(&settings,savedSettings);testGlobal(0xf410dd0,3);
     // A normal owned Dynasty must restore its CURRENT arrival/departure target,
     // including seats which were temporarily hidden only by 2020 Mode.
     contextReady=true;lastMatch=world.wrapper[2];
-    shownTeam0=at<int>(image+0xd9fba20);shownTeam1=at<int>(image+0xd9fba24);matchLifecycle.join(lastMatch,false);
+    shownTeam0=at<int>(image+0xda0dab0);shownTeam1=at<int>(image+0xda0dab4);matchLifecycle.join(lastMatch,false);
     exactVisibility=true;assert(guardedApply(true,true));exactVisibility=false;auto normalMasks=stadium.masks;
     emptyMode2020=true;emptyModePending=true;assert(guardedEmptyService()&&shownVisibleFans==0);
     auto passes=forcedCrowdPasses.load();for(int i=0;i<50;++i)assert(guardedEmptyService());assert(forcedCrowdPasses==passes);
@@ -251,17 +251,17 @@ int main(){
     // Reproduce the reported incompatible visibility entry in this private
     // test executable. The required check must exit BEFORE creating hooks,
     // touching any game code, or enabling the audio/presentation subsystems.
-    testPage(image);testPage(image+0x64b39c0);
+    testPage(image);testPage(image+0x64b8510);
     const unsigned char incompatible[]={0x48,0x8b,0xce,0x44,0x89,0x7d,0xd0,0xc5,0xfa,0x7f,0x45,0xe0,0x89,0x5d,0xd4};
-    std::memcpy(reinterpret_cast<void*>(image+0x64b39c0),incompatible,sizeof(incompatible));
+    std::memcpy(reinterpret_cast<void*>(image+0x64b8510),incompatible,sizeof(incompatible));
     assert(!install()&&!signatures&&patches.empty()&&!audioHookInstalled&&!replayPresentationInstalled);
     assert(originalSet==testSet&&originalAttendanceUpdate==testUpdate);
-    assert(!std::memcmp(reinterpret_cast<void*>(image+0x64b39c0),incompatible,sizeof(incompatible)));
+    assert(!std::memcmp(reinterpret_cast<void*>(image+0x64b8510),incompatible,sizeof(incompatible)));
     // A resolver shim in this executable's own memory supplies the verified
     // native ABI expected by the production part resolver.
-    A resolver=image+0x65083d0,page=resolver&~A(0xffff);void* allocation=VirtualAlloc(reinterpret_cast<void*>(page),65536,MEM_RESERVE|MEM_COMMIT,PAGE_EXECUTE_READWRITE);assert(allocation==reinterpret_cast<void*>(page));
+    A resolver=image+0x650cf20,page=resolver&~A(0xffff);void* allocation=VirtualAlloc(reinterpret_cast<void*>(page),65536,MEM_RESERVE|MEM_COMMIT,PAGE_EXECUTE_READWRITE);assert(allocation==reinterpret_cast<void*>(page));
     unsigned char thunk[]={0x48,0xb8,0,0,0,0,0,0,0,0,0xff,0xe0};A target=reinterpret_cast<A>(&testPart);std::memcpy(thunk+2,&target,8);std::memcpy(reinterpret_cast<void*>(resolver),thunk,sizeof(thunk));FlushInstructionCache(GetCurrentProcess(),reinterpret_cast<void*>(resolver),sizeof(thunk));
-    std::vector<A> controller(8),link(2);controller[0]=image+0xb485308;controller[7]=reinterpret_cast<A>(link.data());link[1]=image+0xf50ab30;entities={reinterpret_cast<A>(controller.data())};
+    std::vector<A> controller(8),link(2);controller[0]=image+0xb492e78;controller[7]=reinterpret_cast<A>(link.data());link[1]=image+0xf51e020;entities={reinterpret_cast<A>(controller.data())};
     TestScene bowl(1536),deck(1536),sideline(60);for(auto& p:deck.xyz)p.y+=15;testScenes={&bowl,&deck,&sideline};
     assert(guardedApply(false,false,true));assert(shownSeatPatterns==2&&shownSeatFallbacks==1&&!seatPatternPending);
     assert(startingCrowds.at(bowl.render()).selection.policy==attendance::seats::Policy::Position);
@@ -389,8 +389,8 @@ int main(){
     // secondary mode leaves 3. Then reuse the SAME match/render buffers for a
     // new intro with a different school and a completed old arrival curve.
     matchLifecycle.live();arrivalModel.finish();currentLoss=highestTarget=35;activeLoss=35;arrivalMissing=0;assert(guardedApply(true,true));
-    testGlobal(0xf3fddbc,2);observeWorldExit();assert(matchLifecycle.leftWorld);testGlobal(0xf3fddbc,3);
-    testGlobal(0xd9fba20,1212);testGlobal(0xd9fba24,1501);world.phase(6);testPut(reinterpret_cast<A>(world.manager.data())+8,0);lastDecision=0;
+    testGlobal(0xf410dd0,2);observeWorldExit();assert(matchLifecycle.leftWorld);testGlobal(0xf410dd0,3);
+    testGlobal(0xda0dab0,1212);testGlobal(0xda0dab4,1501);world.phase(6);testPut(reinterpret_cast<A>(world.manager.data())+8,0);lastDecision=0;
     assert(guardedDecision());int secondOpening=arrivalMissing.load();assert(secondOpening>opening&&arrivalModel.active&&!matchLifecycle.leftWorld);
     assert(activeLoss==0&&!seatPatternPending&&shownSeatPatterns==1);checkScene(intro,secondOpening);
     auto captures=captureSequence;for(int i=0;i<10;++i){lastDecision=0;assert(guardedDecision());assert(arrivalMissing==secondOpening);}
@@ -491,7 +491,7 @@ int main(){
     // A late blowout queues the new catch-up in the actual production
     // decision path, but seats stay fixed until play selection is entered.
     resetMatch();mode=0;TestScene q4Scene(1536);testScenes={&q4Scene};
-    testGlobal(0xd9fba20,1165);testGlobal(0xd9fba24,1158);
+    testGlobal(0xda0dab0,1165);testGlobal(0xda0dab4,1158);
     world.phase(6);testPut(reinterpret_cast<A>(world.manager.data())+8,0);
     testPut(world.wrapper[2]+0x1d8,0);testPut(world.wrapper[2]+0x1dc,0);
     testPut(reinterpret_cast<A>(world.clock.data())+0x28,900.0f);
@@ -641,10 +641,10 @@ int main(){
     {std::ifstream f(logsFolder/"technical.log");std::string logText((std::istreambuf_iterator<char>(f)),{});assert(logText.find("Test audit: native cheer dispatched.")!=std::string::npos&&logText.find("Test audit: play result observed.")!=std::string::npos&&logText.find("Test audit: turnover exits queued.")!=std::string::npos&&logText.find("Test audit: visitor camera request.")!=std::string::npos);}
     {std::ifstream f(logsFolder/"DynamicGamedayAtmosphere.log");std::string logText((std::istreambuf_iterator<char>(f)),{});assert(logText.find("Test audit: play result observed.")!=std::string::npos&&logText.find("Test audit: turnover exits queued.")!=std::string::npos&&logText.find("Test audit: visitor camera request.")==std::string::npos);}
     void* unused=reinterpret_cast<void*>(1);auto patchCount=patches.size();
-    assert(!makePatch(0x64b39c0,reinterpret_cast<void*>(testUpdate),&unused,14)); // Incomplete guarded prologue is rejected before allocation.
-    assert(!makePatch(0x64b39c0,reinterpret_cast<void*>(testUpdate),&unused,13));
-    assert(!makePatch(0x64b39c0,reinterpret_cast<void*>(testUpdate),&unused,33));
-    assert(!makePatch(0x64b39c0,nullptr,&unused,15)&&patches.size()==patchCount&&unused==reinterpret_cast<void*>(1));
+    assert(!makePatch(0x64b8510,reinterpret_cast<void*>(testUpdate),&unused,14)); // Incomplete guarded prologue is rejected before allocation.
+    assert(!makePatch(0x64b8510,reinterpret_cast<void*>(testUpdate),&unused,13));
+    assert(!makePatch(0x64b8510,reinterpret_cast<void*>(testUpdate),&unused,33));
+    assert(!makePatch(0x64b8510,nullptr,&unused,15)&&patches.size()==patchCount&&unused==reinterpret_cast<void*>(1));
     // Production snapshot refresh must preserve a restored Q1 crowd plan,
     // while different matches/venues and explicit fresh plans stay isolated.
     attendance::State plan{1,0,0,5,600,720};plan.team0=1153;plan.team1=1193;

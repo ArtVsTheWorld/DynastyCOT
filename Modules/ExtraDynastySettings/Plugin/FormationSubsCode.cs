@@ -7,7 +7,7 @@ namespace DynastyPlayClock
         // A transient lookup index, never a FormationSetID, PlayerRef or saved value.
         // The provider publishes the original formation/set IDs after these lookups.
         private const int SpecialFormationIndex = 0x10000000;
-        private static readonly long[] FormationSubsOriginals = {0x3489030,0x3488850,0x3479750,0x3489720,0x348c720,0x3489380};
+        private static readonly long[] FormationSubsOriginals = {0x348c560,0x348bd80,0x347cc80,0x348cc50,0x348fc50,0x348c8b0};
 
         private static byte[] BuildFormationSubsBridge(int kind,long image,long remote)
         {
@@ -16,50 +16,50 @@ namespace DynastyPlayClock
             // Exact immediate AND enclosing callers. These library methods also serve
             // other menus. Never change those other callers, including practice.
             long[] callers;int[] frames;
-            if(kind==0){callers=new long[]{0x37609f4};frames=new int[]{0x3e0};}
-            else if(kind==1){callers=new long[]{0x3760a63};frames=new int[]{0x3e0};}
-            else if(kind==2){callers=new long[]{0x3760779};frames=new int[]{0x3a0};}
-            else if(kind==3){callers=new long[]{0x3760abf,0x3760799};frames=new int[]{0x3e0,0x3a0};}
-            else if(kind==4){callers=new long[]{0x3760afd,0x37607c8};frames=new int[]{0x3e0,0x3a0};}
-            else {callers=new long[]{0x3760b52,0x37607f5};frames=new int[]{0x3e0,0x3a0};}
+            if(kind==0){callers=new long[]{0x37640d4};frames=new int[]{0x3e0};}
+            else if(kind==1){callers=new long[]{0x3764143};frames=new int[]{0x3e0};}
+            else if(kind==2){callers=new long[]{0x3763e59};frames=new int[]{0x3a0};}
+            else if(kind==3){callers=new long[]{0x376419f,0x3763e79};frames=new int[]{0x3e0,0x3a0};}
+            else if(kind==4){callers=new long[]{0x37641dd,0x3763ea8};frames=new int[]{0x3e0,0x3a0};}
+            else {callers=new long[]{0x3764232,0x3763ed5};frames=new int[]{0x3e0,0x3a0};}
             for(int i=0;i<callers.Length;i++){
                 c.MovR10(image+callers[i]);c.Hex("4c391424");c.Branch("0f85","callerNext"+i);
-                c.MovR10(image+(frames[i]==0x3e0?0x7fdd27f:0x7fc9d92));
+                c.MovR10(image+(frames[i]==0x3e0?0x7fe2adf:0x7fcf5f2));
                 c.Hex("4c399424");c.Int(frames[i]);c.Branch("0f84","scope");
                 if(frames[i]==0x3e0){
                     // The initial lazy-list getter and side-change refresh are
                     // distinct native owners of this same builder/frame.
-                    c.MovR10(image+0x7fc9d2b);c.Hex("4c399424");c.Int(frames[i]);c.Branch("0f84","scope");
+                    c.MovR10(image+0x7fcf58b);c.Hex("4c399424");c.Int(frames[i]);c.Branch("0f84","scope");
                 }
                 c.Branch("e9","native");c.Label("callerNext"+i);
             }
             c.Branch("e9","native");c.Label("scope");
             FormationSubsCount(c,remote,kind,0); // Verified menu caller reached.
             // Menu scope only: an active, offline Dynasty, no active match mode.
-            c.MovR10(image+0xd9eb808);c.Hex("41833aff");c.Branch("0f85","native");
-            c.MovR10(image+0xf55c998);c.Hex("41833a00");c.Branch("0f84","native");
+            c.MovR10(image+0xd9fd898);c.Hex("41833aff");c.Branch("0f85","native");
+            c.MovR10(image+0xf56fe88);c.Hex("41833a00");c.Branch("0f84","native");
             c.Hex("41833aff");c.Branch("0f84","native");
-            c.MovR10(image+0xf3fddbc);c.Hex("41833a03");c.Branch("0f85","native");
+            c.MovR10(image+0xf410dd0);c.Hex("41833a03");c.Branch("0f85","native");
             // The match configuration is normally absent in the hub. Verify the
             // active career's owned local database binding instead of inferring
             // a Dynasty from a stale LeagueID or an absent online flag.
-            c.MovR10(image+0xfa519b8);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
-            c.Hex("49bb");c.Long(image+0xbaa8938);c.Hex("4d391a");c.Branch("0f85","native");
+            c.MovR10(image+0xfa6c3f8);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
+            c.Hex("49bb");c.Long(image+0xbab6698);c.Hex("4d391a");c.Branch("0f85","native");
             c.Hex("4180bab107000000");c.Branch("0f84","native");
             c.Hex("498b82680400004885c0");c.Branch("0f84","native");
-            c.MovR10(image+0xbce9a78);c.Hex("4c3910");c.Branch("0f85","native");
+            c.MovR10(image+0xbcf77f8);c.Hex("4c3910");c.Branch("0f85","native");
             c.Hex("4c8b90300200004d85d2");c.Branch("0f84","native");
-            c.Hex("49bb");c.Long(image+0xb4dbab8);c.Hex("4d391a");c.Branch("0f85","native");
+            c.Hex("49bb");c.Long(image+0xb4e95f8);c.Hex("4d391a");c.Branch("0f85","native");
             c.Hex("4c8b98400200004d85db");c.Branch("0f84","native");
             c.Hex("4d3913");c.Branch("0f85","native");
             c.Hex("4d8b5b084d85db");c.Branch("0f84","native");
-            c.MovR10(image+0xbd0d2f8);c.Hex("4d3913");c.Branch("0f85","native");
+            c.MovR10(image+0xbd1b078);c.Hex("4d3913");c.Branch("0f85","native");
             c.Hex("4c8b90380200004d85d2");c.Branch("0f84","native");
             c.Hex("4d3993a8010000");c.Branch("0f85","native");
-            c.Hex("49bb");c.Long(image+0xbd0d258);c.Hex("4d391a");c.Branch("0f85","native");
-            c.MovR10(image+0xf63f9f0);c.Hex("4d8b124d85d2");c.Branch("0f84","menuScopeReady");
+            c.Hex("49bb");c.Long(image+0xbd1afd8);c.Hex("4d391a");c.Branch("0f85","native");
+            c.MovR10(image+0xf652ee0);c.Hex("4d8b124d85d2");c.Branch("0f84","menuScopeReady");
             c.Hex("4180ba8400000000");c.Branch("0f85","native");c.Label("menuScopeReady");
-            c.MovR10(image+0xe2d3918);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
+            c.MovR10(image+0xe2e6818);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
             if(kind==2)c.Hex("4981c2181d0000");
             c.Hex("4c39d1");c.Branch("0f85","native");
             // All supported provider paths own library slot zero. Do not decode
@@ -72,7 +72,7 @@ namespace DynastyPlayClock
             c.Hex("53565741544155415641574883ec40488bd9488bf2498bf84d8be1");
             if(kind==2){c.Hex("448bef");} // Caller supplies verified ordinary type.
             else {
-                c.Hex("488bcb8bd6");c.Call(image+0x2f24d50);c.Hex("448be8");
+                c.Hex("488bcb8bd6");c.Call(image+0x2f27630);c.Hex("448be8");
             }
             c.Hex("4183fd01");c.Branch("0f84","typeReady");
             c.Hex("4183fd0b");c.Branch("0f85","savedNative");c.Label("typeReady");
@@ -81,19 +81,19 @@ namespace DynastyPlayClock
                 // Match the native formation-list count's offense/defense flag.
                 c.Hex("488bcb488bd64183fd0b");c.Branch("0f85","countArgs");
                 c.Hex("48b800000000010000004809c2");c.Label("countArgs");
-                c.Hex("458bc5");c.Call(image+0x3489030);c.Hex("448bf0");
+                c.Hex("458bc5");c.Call(image+0x348c560);c.Hex("448bf0");
                 c.Hex("83f801");c.Branch("0f8c","savedNative");
                 c.Hex("3d00010000");c.Branch("0f87","savedNative");
                 if(kind==0){
                     c.Hex("488bcb488bd6458d45014183fd0b");c.Branch("0f85","extraCountArgs");
                     c.Hex("48b800000000010000004809c2");c.Label("extraCountArgs");
-                    c.Call(image+0x3489030);c.Hex("448bf8");
+                    c.Call(image+0x348c560);c.Hex("448bf8");
                     c.Hex("83f808");c.Branch("0f87","ordinaryCount");
                     c.Hex("4585ff");c.Branch("0f84","ordinaryCount");
                     // Reject the entire extension if IDs would be ambiguous.
                     c.Hex("4533e4");c.Label("checkId");
                     c.Hex("488d8b181d00008bd6458d4501458bcc488d4424304889442420");
-                    c.Call(image+0x34797f0);c.Hex("84c0");c.Branch("0f84","ordinaryCount");
+                    c.Call(image+0x347cd20);c.Hex("84c0");c.Branch("0f84","ordinaryCount");
                     c.Hex("488d8b181d0000418d5501448b442430");c.Call(remote+0x3800);
                     c.Hex("4885c0");c.Branch("0f84","ordinaryCount");
                     c.Hex("4439a014030000");c.Branch("0f85","ordinaryCount");
@@ -111,7 +111,7 @@ namespace DynastyPlayClock
                     c.Hex("488d8b181d0000418bd5");c.Call(remote+0x6100);
                     c.Hex("4885c0");c.Branch("0f84","savedNative");
                     c.Hex("4439a014030000");c.Branch("0f85","savedNative");
-                    c.Hex("488bcb488bd64c8bc7458bcc488b8424a00000004889442420");c.Call(image+0x3488850);
+                    c.Hex("488bcb488bd64c8bc7458bcc488b8424a00000004889442420");c.Call(image+0x348bd80);
                     c.Hex("818f1403000000000020");c.Branch("e9","return");
                     c.Label("extraItem");c.Hex("452be64183fc08");c.Branch("0f83","savedNative");
                     c.Hex("488bcb8bd64c8bc74d8bccc7442420000000004183fd01");c.Branch("0f85","copyDefense");
@@ -143,11 +143,11 @@ namespace DynastyPlayClock
                 c.Hex("81e7ffffff0f");
                 FormationSubsCount(c,remote,kind,8);
                 if(kind==3){
-                    c.Hex("488d8b181d00008bd6448bc7458d4d01");c.Call(image+0x34776b0);
+                    c.Hex("488d8b181d00008bd6448bc7458d4d01");c.Call(image+0x347abe0);
                 }else if(kind==4){
-                    c.Hex("4489642420488d8b181d00008bd6458d4501448bcf");c.Call(image+0x3479b80);
+                    c.Hex("4489642420488d8b181d00008bd6458d4501448bcf");c.Call(image+0x347d0b0);
                 }else{
-                    c.Hex("418d450189442420488d8b181d00008bd6448bc7458bcc");c.Call(image+0x3476e60);
+                    c.Hex("418d450189442420488d8b181d00008bd6448bc7458bcc");c.Call(image+0x347a390);
                 }
                 c.Branch("e9","return");
             }
@@ -192,24 +192,24 @@ namespace DynastyPlayClock
             int stub=0x100;
             foreach(int at in new int[]{0x4d,0x78,0xa2,0xb9}){
                 if(code[at]!=0xe8)throw new InvalidOperationException("Formation helper call changed");
-                long target=image+0x3488850+at+5+BitConverter.ToInt32(code,at+1);
+                long target=image+0x348bd80+at+5+BitConverter.ToInt32(code,at+1);
                 // A local absolute-jump island preserves the original CALL/RET
                 // stack and every register. No native-relative placement needed.
-                if(target==image+0x3479750)target=remote-(type==2?0x3000:0x3400)+0x3d00;
+                if(target==image+0x347cc80)target=remote-(type==2?0x3000:0x3400)+0x3d00;
                 Array.Copy(BitConverter.GetBytes(stub-at-5),0,code,at+1,4);
                 Array.Copy(Jump(target),0,code,stub,14);stub+=0x10;
             }
             return code;
         }
         private static byte[] CloneFormationLookup(byte[] native,long image){
-            if(native==null||native.Length!=0xa0||native[0x8d]!=0xe8||image+0x3479750+0x92+BitConverter.ToInt32(native,0x8e)!=image+0x347f1e0)
+            if(native==null||native.Length!=0xa0||native[0x8d]!=0xe8||image+0x347cc80+0x92+BitConverter.ToInt32(native,0x8e)!=image+0x3482710)
                 throw new ArgumentException("Formation lookup clone contract");
             // The fully verified method has no RIP-relative data and one external
             // call. Internal branch distances and original instruction positions
             // remain unchanged. Its local island leaves native argument/state intact.
             byte[] code=Pad(native,0xae);
             Array.Copy(BitConverter.GetBytes(0xa0-0x92),0,code,0x8e,4);
-            Array.Copy(Jump(image+0x347f1e0),0,code,0xa0,14);return code;
+            Array.Copy(Jump(image+0x3482710),0,code,0xa0,14);return code;
         }
         private static byte[] Sub(byte[] source,int at,int count){byte[] result=new byte[count];Array.Copy(source,at,result,0,count);return result;}
     }

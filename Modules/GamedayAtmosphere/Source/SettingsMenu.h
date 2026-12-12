@@ -8,7 +8,7 @@
 #include <vector>
 
 namespace attendance::settingsmenu {
-inline constexpr int Category=0x444741,FirstKey=0x44470000;
+inline constexpr int Category=0x44a991,FirstKey=0x44470000;
 enum class Kind {Toggle,Slider,Choice,Profile,AttendanceProfile};
 inline constexpr const char* AttendanceProfileLabels[]={"Fuller Crowds","Default"};
 inline constexpr const wchar_t* ProfileValues[]={L"Auto",L"Default",L"Reduced",L"BadWeather"};

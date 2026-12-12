@@ -26,7 +26,7 @@ constexpr std::array<Candidate,4> candidates={{
     {"InfoPanelPregameTeamStats.BindingFinished",0x11d98,0,2,41,128,0x2f3c594f678e456cull},
     {"InfoPanelPregameTeamStats.BindWidget",0x114f8,2,5,25,1284,0x6347b3585977d943ull},
 }};
-constexpr uintptr_t table=0xbc42f88,setupSlot=0xc8,lengthSlot=0xb0;
+constexpr uintptr_t table=0xbc50ce8,setupSlot=0xc8,lengthSlot=0xb0;
 HMODULE self;uintptr_t base;Setup originalSetup=nullptr;Length originalLength=nullptr;
 std::atomic<bool> disabled{false};std::atomic<unsigned> inflight{0},observed{0};
 std::array<std::atomic<uintptr_t>,1024> satisfied{};
@@ -112,7 +112,7 @@ void observe(const Match& matched,void* object,bool lengthPath){
     // On the setup path ONLY, the original native setup has populated VM r1.
     // Read its pointer/raw shape without calling GetMember or any script.
     if(!lengthPath){
-        const auto registers=value<uintptr_t>(base+0xfa632f0);
+        const auto registers=value<uintptr_t>(base+0xfa7dd40);
         const auto actualThis=registers?value<uintptr_t>(registers+8):0;
         std::array<unsigned char,96> bytes{};
         if(actualThis&&read(actualThis,bytes.data(),bytes.size()))row["actualThis"]={{"at",actualThis},{"bytes",hex(bytes.data(),bytes.size())}};

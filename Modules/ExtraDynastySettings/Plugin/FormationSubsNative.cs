@@ -32,14 +32,14 @@ namespace DynastyPlayClock
                         if(data==null||Hash(data)!=region.Hash)throw new InvalidOperationException(OfflineDynastySettings.DiagnosticLog.Mismatch(region.Name,region.Rva,region.Hash,data));
                         originals.Add(new OfflineDynastySettings.MemoryCheck(b+region.Rva,data));
                     }
-                    VerifyBytes(h,b+0xb2e82e0+0xa0,BitConverter.GetBytes(b+0x2b10120),"Formation set name owner");
-                    VerifyBytes(h,b+0xbae21b8+0x1a8,BitConverter.GetBytes(b+0x7b5f6a0),"Formation preview owner");
-                    VerifyBytes(h,b+0xda1dda0,BitConverter.GetBytes(b+0xb5757a8),"Formation preview output owner");
+                    VerifyBytes(h,b+0xb2f59b0+0xa0,BitConverter.GetBytes(b+0x2b14230),"Formation set name owner");
+                    VerifyBytes(h,b+0xbaefef8+0x1a8,BitConverter.GetBytes(b+0x7b64ed0),"Formation preview owner");
+                    VerifyBytes(h,b+0xda2fe40,BitConverter.GetBytes(b+0xb5832e8),"Formation preview output owner");
                     long[] slots={0x318,0x340,0x350,0x370,0x390};int[] kinds={0,1,3,4,5};
-                    for(int i=0;i<slots.Length;i++)VerifyBytes(h,b+0xb3324d0+slots[i],BitConverter.GetBytes(b+FormationSubsOriginals[kinds[i]]),"Formation Subs library owner");
-                    VerifyBytes(h,b+0xb3324d0+0xc0,BitConverter.GetBytes(b+0x2f24d50),"Formation Subs default-type owner");
-                    VerifyBytes(h,b+0xb3324d0+0x520,BitConverter.GetBytes(b+0x2f25700),"Formation Subs count-filter owner");
-                    VerifyBytes(h,b+0x3760774,FormationLookupCall,"Formation Subs typed lookup owner");
+                    for(int i=0;i<slots.Length;i++)VerifyBytes(h,b+0xb33fbd0+slots[i],BitConverter.GetBytes(b+FormationSubsOriginals[kinds[i]]),"Formation Subs library owner");
+                    VerifyBytes(h,b+0xb33fbd0+0xc0,BitConverter.GetBytes(b+0x2f27630),"Formation Subs default-type owner");
+                    VerifyBytes(h,b+0xb33fbd0+0x520,BitConverter.GetBytes(b+0x2f27fe0),"Formation Subs count-filter owner");
+                    VerifyBytes(h,b+0x3763e54,FormationLookupCall,"Formation Subs typed lookup owner");
                     // All external transfers are absolute. Let Windows choose free
                     // memory rather than requiring a free arena near the game.
                     allocation=VirtualAllocEx(h,IntPtr.Zero,new UIntPtr(0x8000),0x3000,4);
@@ -50,13 +50,13 @@ namespace DynastyPlayClock
                         byte[] code=BuildFormationSubsBridge(kind,b,remote);if(code.Length>0x800)throw new InvalidOperationException("Formation Subs bridge exceeds its bound.");
                         Write(h,remote+kind*0x800,code);checks.Add(new OfflineDynastySettings.MemoryCheck(remote+kind*0x800,code));
                     }
-                    byte[] native=Read(h,b+0x3488850,215);
+                    byte[] native=Read(h,b+0x348bd80,215);
                     foreach(int type in new int[]{2,12}){
                         long address=remote+(type==2?0x3000:0x3400);byte[] clone=CloneTypedFormationItem(native,b,address,type);
                         Write(h,address,clone);checks.Add(new OfflineDynastySettings.MemoryCheck(address,clone));
                     }
                     byte[] find=BuildFormationSubsFind();Write(h,remote+0x3800,find);checks.Add(new OfflineDynastySettings.MemoryCheck(remote+0x3800,find));
-                    byte[] lookupNative=Read(h,b+0x3479750,0xa0),lookupClone=CloneFormationLookup(lookupNative,b);
+                    byte[] lookupNative=Read(h,b+0x347cc80,0xa0),lookupClone=CloneFormationLookup(lookupNative,b);
                     Write(h,remote+0x3d00,lookupClone);checks.Add(new OfflineDynastySettings.MemoryCheck(remote+0x3d00,lookupClone));
                     byte[][] previewCode={BuildFormationPreview(b,remote),BuildReturnSetMembership(b,remote),BuildPreviewTreeFind(),BuildPreviewFloat(b),BuildPreviewString(),BuildFormationGroup(b,remote),BuildGroupedFormationSet(b,remote),BuildFormationSetName(b,remote),BuildTypedSetMembership(b,remote)};
                     int[] previewOffsets={0x5000,0x5800,0x5b00,0x5e00,0x5f00,0x6100,0x6500,0x7000,0x7400};
@@ -76,14 +76,14 @@ namespace DynastyPlayClock
                     uint previous;if(!VirtualProtectEx(h,allocation,new UIntPtr(0x4000),0x20,out previous)||!FlushInstructionCache(h,allocation,new UIntPtr(0x4000)))throw new InvalidOperationException("Formation Subs code protection failed.");
                     if(!VirtualProtectEx(h,new IntPtr(remote+0x5000),new UIntPtr(0x3000),0x20,out previous)||!FlushInstructionCache(h,new IntPtr(remote+0x5000),new UIntPtr(0x3000)))throw new InvalidOperationException("Formation preview code protection failed.");
                     List<ControllerChange> changes=new List<ControllerChange>();
-                    changes.Add(new ControllerChange(b+0xb2e82e0+0xa0,BitConverter.GetBytes(b+0x2b10120),BitConverter.GetBytes(remote+0x7000)));
-                    changes.Add(new ControllerChange(b+0xbae21b8+0x1a8,BitConverter.GetBytes(b+0x7b5f6a0),BitConverter.GetBytes(remote+0x5000)));
-                    for(int i=0;i<slots.Length;i++)changes.Add(new ControllerChange(b+0xb3324d0+slots[i],BitConverter.GetBytes(b+FormationSubsOriginals[kinds[i]]),BitConverter.GetBytes(remote+kinds[i]*0x800)));
+                    changes.Add(new ControllerChange(b+0xb2f59b0+0xa0,BitConverter.GetBytes(b+0x2b14230),BitConverter.GetBytes(remote+0x7000)));
+                    changes.Add(new ControllerChange(b+0xbaefef8+0x1a8,BitConverter.GetBytes(b+0x7b64ed0),BitConverter.GetBytes(remote+0x5000)));
+                    for(int i=0;i<slots.Length;i++)changes.Add(new ControllerChange(b+0xb33fbd0+slots[i],BitConverter.GetBytes(b+FormationSubsOriginals[kinds[i]]),BitConverter.GetBytes(remote+kinds[i]*0x800)));
                     // Twenty bytes spanning complete SUB/CMP/JE/ADD instructions.
                     // Every other caller runs the exact native lookup clone. The
                     // original menu CALL and its caller/stack guard stay intact.
                     byte[] lookupEntry=Pad(Jump(remote+0x1000),20);
-                    changes.Add(new ControllerChange(b+0x3479750,Sub(lookupNative,0,20),lookupEntry));
+                    changes.Add(new ControllerChange(b+0x347cc80,Sub(lookupNative,0,20),lookupEntry));
                     using(new ControllerFrozen(game,changes)){
                         foreach(var check in originals)VerifyBytes(h,check.Address,Convert.FromBase64String(check.Bytes),"Formation Subs pre-commit contract");
                         foreach(var change in changes)VerifyBytes(h,change.Address,change.Before,"Formation Subs pre-commit owner");
@@ -101,12 +101,12 @@ namespace DynastyPlayClock
                     // the owned lookup entry. Its full native clone is also checked.
                     foreach(var check in originals){
                         byte[] data=Convert.FromBase64String(check.Bytes);
-                        if(check.Address==b+0x3479750)Array.Copy(lookupEntry,0,data,0,lookupEntry.Length);
+                        if(check.Address==b+0x347cc80)Array.Copy(lookupEntry,0,data,0,lookupEntry.Length);
                         checks.Add(new OfflineDynastySettings.MemoryCheck(check.Address,data));
                     }
-                    checks.Add(new OfflineDynastySettings.MemoryCheck(b+0xb3324d0+0xc0,BitConverter.GetBytes(b+0x2f24d50)));
-                    checks.Add(new OfflineDynastySettings.MemoryCheck(b+0xb3324d0+0x520,BitConverter.GetBytes(b+0x2f25700)));
-                    checks.Add(new OfflineDynastySettings.MemoryCheck(b+0xda1dda0,BitConverter.GetBytes(b+0xb5757a8)));
+                    checks.Add(new OfflineDynastySettings.MemoryCheck(b+0xb33fbd0+0xc0,BitConverter.GetBytes(b+0x2f27630)));
+                    checks.Add(new OfflineDynastySettings.MemoryCheck(b+0xb33fbd0+0x520,BitConverter.GetBytes(b+0x2f27fe0)));
+                    checks.Add(new OfflineDynastySettings.MemoryCheck(b+0xda2fe40,BitConverter.GetBytes(b+0xb5832e8)));
                     formationSubsChecks=checks;formationSubsStart=start;
                     Log(null,"Kickoff and Kickoff Return Formation Subs ready for the supported offline Dynasty hub. Code=0x"+remote.ToString("x"));
                 }catch(Exception ex){formationSubsUnavailableStart=start;Log(null,"Kickoff/return Formation Subs unavailable; other settings remain active. "+ex.ToString());}

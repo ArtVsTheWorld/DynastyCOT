@@ -1,6 +1,6 @@
 """Generate exact Practice text-setter ownership recognition from emitted code."""
 from pathlib import Path
-import json,struct,hashlib
+import json,struct,hashlib,argparse
 ROOT=Path(__file__).resolve().parents[1]
 doc=json.loads((ROOT/'Build/Compatibility/practice-contract.json').read_text())
 def array(data):return ','.join('0x%02x'%x for x in data)
@@ -74,6 +74,10 @@ out=ROOT/'Compatibility';out.mkdir(exist_ok=True)
 (out/'PracticeTextSetter.generated.h').write_text(''.join(parts),encoding='utf-8')
 (ROOT/'Build/Compatibility/PracticeContractFixtures.h').write_text(''.join(fixtures),encoding='utf-8')
 version=__import__('re').search(r'PluginVersion\("([^"]+)"\)',(ROOT/'Modules/DrivePractice/Plugin/AssemblyInfo.cs').read_text()).group(1)
-doc['helperSha256']=hashlib.sha256((ROOT/('Modules/DrivePractice/Release/SituationalPractice-'+version+'/SituationalPractice/SituationalPractice.Runtime.exe')).read_bytes()).hexdigest()
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--helper',type=Path,help='Source-built worker used by native game-DLL packaging')
+args=parser.parse_args()
+helper=args.helper or ROOT/('Modules/DrivePractice/Release/SituationalPractice-'+version+'/SituationalPractice/SituationalPractice.Runtime.exe')
+doc['helperSha256']=hashlib.sha256(helper.read_bytes()).hexdigest()
 (out/'practice-contract.json').write_text(json.dumps(doc,indent=2)+'\n')
 print('Generated exact three-block Practice text-setter contract; all four relocation combinations verified.')

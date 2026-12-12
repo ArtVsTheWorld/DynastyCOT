@@ -380,7 +380,7 @@ row=text('91');receiver={'mData':{'ExtraInfo':{'OVRRow1':91}},'mcOVRRow1':row}
 run(weekly_school_suffix,receiver,scale=1,colors=True)
 run(weekly_school_suffix,receiver,scale=1,colors=False)
 assert row['mData']['ExtraInfo']['fontColor']==0x123456
-for native in [0x303030,0xF3F0E7,0xA0A0A0,0x303030]:
+for native in [0x303030,0xf42a07,0xA0A0A0,0x303030]:
     row['mData']['ExtraInfo']['fontColor']=native
     run(weekly_school_suffix,receiver,scale=1,colors=False)
     assert row['mData']['display']==label(91,1) and row['mData']['ExtraInfo']['fontColor']==native

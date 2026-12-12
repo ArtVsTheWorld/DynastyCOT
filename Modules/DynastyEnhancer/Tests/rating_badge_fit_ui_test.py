@@ -17,14 +17,14 @@ checks=0
 for team in (False,True):
  for width in (48,72,100,128):
   for word in ('POOR','FAIR','GOOD','GREAT','ELITE'):
-   extra={'fontColor':0x529ff0,'font':'native','size':32};calls=[]
+   extra={'fontColor':0x52a170,'font':'native','size':32};calls=[]
    def set_extra(value):extra.update(value);calls.append(value)
    child={'mData':{'display':word,'ExtraInfo':extra},'SetExtraInfo':set_extra}
    source={'value':83,'display':'OVR','ExtraInfo':{'DETeamRating':team}}
    badge={'mData':source,'mcValue':child,'mcOutlineSmall':{'_visible':True,'_width':width},'mcOutlineLarge':{'_visible':False,'_width':200}}
    Machine(G,[]).run(program(),{1:badge})
    assert math.isclose(extra['resizeWidth'],width*.74) and extra['hAlign']==1 and extra['maxNumLines']==1
-   assert extra['fontColor']==0x529ff0 and extra['font']=='native' and extra['size']==32 and source['value']==83
+   assert extra['fontColor']==0x52a170 and extra['font']=='native' and extra['size']==32 and source['value']==83
    calls.clear();Machine(G,[]).run(program(),{1:badge});assert not calls
    badge['mcOutlineSmall']['_width']=width+10;Machine(G,[]).run(program(),{1:badge});assert math.isclose(extra['resizeWidth'],(width+10)*.74)
    calls.clear();Machine(G,[]).run(program(0,0),{1:badge});assert not calls

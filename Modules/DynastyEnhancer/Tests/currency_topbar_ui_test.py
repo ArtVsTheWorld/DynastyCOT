@@ -29,7 +29,7 @@ for source,expected in cases:
     expected=usd(expected)
     for enabled in (True,False):
         for coach in (True,False):
-            target={'mData':{'display':str(source),'ExtraInfo':{'font':'native','fontColor':0xF3F0E7}},'calls':[]}
+            target={'mData':{'display':str(source),'ExtraInfo':{'font':'native','fontColor':0xf42a07}},'calls':[]}
             target['SetLabel']=lambda label:target['calls'].append(label)
             data={'ExtraInfo':{'isCoach':coach,'remainingProgramPoints':source,'CoachPoints':75,
                                'StaffPoints':250,'coachLevel':52,'jobSecurityPercentage':60}}
@@ -38,7 +38,7 @@ for source,expected in cases:
                       'mcCharacterXP':{'SetLabel':lambda value:(_ for _ in ()).throw(AssertionError('Coach XP changed'))}}
             Machine(GLOBALS,[]).run(program(enabled),{1:receiver})
             assert target['calls']==([expected] if enabled and coach else [])
-            assert data==before and target['mData']['ExtraInfo']=={'font':'native','fontColor':0xF3F0E7}
+            assert data==before and target['mData']['ExtraInfo']=={'font':'native','fontColor':0xf42a07}
 
 for source in (UNDEFINED,None,'',' ','Hidden','?','NaN','Infinity','-Infinity','$0','$40K','$1.0M','75%','75 points',float('nan'),float('inf'),1_000_000_001):
     calls=[];receiver={'mData':{'ExtraInfo':{'isCoach':True,'remainingProgramPoints':source}},'mcProgramPoints':{'SetLabel':calls.append}}

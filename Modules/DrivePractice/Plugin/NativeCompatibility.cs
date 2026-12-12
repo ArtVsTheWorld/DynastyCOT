@@ -20,52 +20,52 @@ namespace SituationalPractice
         // November 19 layout, from the inspected unmodified native memory capture.
         // Contiguous unwind fragments are joined; leaf routines have exact bounds.
         // Call Sheet / Dynasty Hooks redirect two complete five-byte CALLs at
-        // 0x7b82594 (CommitPlay) and 0x3601ebf (auto-playcall query). Exclude
+        // 0x7b87dc4 (CommitPlay) and 0x36053df (auto-playcall query). Exclude
         // only those instructions; retain every surrounding byte and all of
         // our hook entry checks. Gameplay hooks are unchanged.
         internal static readonly Region[] Regions={
-            new Region(0x7b83740, 40, "83d0b35ff29d488d4dba4324f735f2abbdf5f25d711aeaadd062d122fff833ed"),
-            new Region(0x35c2540, 514, "e6fd8dc69e969f0a46f9a582d286dd6690535b3b813e0698647733f9c16983d8"),
-            new Region(0x5fe1c60, 232, "7271d1b51b7e82027ee9905c6e49c4bb78ef13eaf29333121270c2e11844005a"),
-            new Region(0x2ad9200, 5, "22bdee30f3c1dd6de8568705cde8f9633bc6c8172fa06df18a8a27833dccb072"),
-            new Region(0x3487670, 86, "40fcfa2d50110b60c6d554ec26abbf9d25820ed360b81c54f492ae7c0928adfd"),
-            new Region(0x35e33c0, 445, "0396bde8258fd2ec5f472088a6de181c37229f82e92a2ed91424a80cf8763ba3"),
-            new Region(0x35e48e0, 368, "9511b69eb70bcfb5dc3d9cae2528bd5b86e3e80242e11e01cf9285a4995b4fb2"),
-            new Region(0x35ff9d0, 3356, "d75c44781e6c75231581af2cba186f3f2cb93191a155d669db25055a67d997a3"),
-            new Region(0x36012d0, 1561, "c7ff6aa0bf9cc1e5473bab8b8ec50f530042982820ab4c0633d5a325ebeab02b"),
-            new Region(0x36018f0, 1487, "02d393ce65fc2fcacad0adef3229cd67925a3cc6c3faf4d4340bb99291f1282f"),
-            new Region(0x3601ec4, 486, "b40dfb016491cdd2a898a0587f9598d1176535180542f96bb456da32218d12aa"),
-            new Region(0x36a14e0, 1211, "1d864976752789fa7afc8f52f208ccaf53e5fea1f1d86b3a44faccb20af0d208"),
-            new Region(0x377e3d0, 136, "60f383104c6080705dd93efb156c32ba9703e023b100e7d570977ce202c1d1e2"),
-            new Region(0x3f0a390, 8, "514867708172d5de356d4fc10e810c2b5fd7c13eda8535def41949abb4a9a30a"),
-            new Region(0x4ff7050, 1063, "46fd61b8bab989df450afd60156db7ac84bfdeaf88f0939447864a56f4134712"),
-            new Region(0x4ff7490, 262, "fadc8c2e119da0a50352a0458b906ba0bf06b33a2de66e8d6c3c23553bdbf871"),
-            new Region(0x4ff7770, 783, "bc115b2929d61e1944e9f2d36f9f17b3227e02ea0ebdac4a53996076aaf6ec94"),
-            new Region(0x4ff8ca0, 89, "a8aa006db06380209437b2de7527c6511047128ed39afa4fa12b15e7f806a0fb"),
-            new Region(0x5d124b0, 271, "260e8b3c8d8ed4cb19ae57a407fc375e12d94aef6614c49205a071dae4cda419"),
-            new Region(0x5d4d990, 516, "541d2c09a208cadc3298c967be0e858c26818fd106914b50c3c1c7bf7f59913a"),
-            new Region(0x5d5d090, 62, "ae8a2874c93cbd6bd4a35de91dcbc9da9018b75885492cd73baca841b05b4525"),
-            new Region(0x5d5d0d0, 79, "b25c226300e5935e50f1bff7a53349be213c3bc7ecdad9f2ac14851dd0727cfd"),
-            new Region(0x5d5d120, 1156, "645ef8ba8b1962ea12aba789730179b3a62e3a2eae2dd124b1bc5a4fcc2818f5"),
-            new Region(0x5d5e600, 1053, "c73cc7000f5d1333cdfe1f87f358ea7ec428a314a03ad4177076c108e001720e"),
-            new Region(0x5d705e0, 2019, "4f27a4942f6eb7ee37a7ec2b7d8ab2c2e7cbd3a8f9bc9f6b2f2fdac04ceedd99"),
-            new Region(0x5d743b0, 7044, "99898522833edab44b4370fb6780a90e640c8dc8cb67b79d70adecb07973a19f"),
-            new Region(0x5f0d650, 690, "60017636e9eb50c55b2cbc6ec8b72ed978180204eccdc56cdd15f29e820e5cc5"),
-            new Region(0x7b82410, 388, "207b953483d0ba2d8674f9f969b7956002ba6fd38ef20f3c5a9e7f5dfeb9c1a7"),
-            new Region(0x7b82599, 44, "4303b38a74a0bea03a4ff9ddb9aee117771868dfdd67d70cd59c9fb46fecfddb"),
-            new Region(0x7b9d9c0, 561, "1a5dbcba7a6cfc5e900786ea0a12e4fe4070b00224a5b06551b37bf09ed250d0"),
-            new Region(0x7baf760, 168, "f8fb51b9bf915cc19b4025ede5d84957a56860765d8cba83888dee2070187dfe"),
-            new Region(0x7baf9d0, 103, "bb71ac726bbe8f76606b6eb4a83441248e05c990dc446d81bdcdabed7c1b3310"),
-            new Region(0xae3a1b0, 16, "231f5cecc61699ca90f5e9acdbc4c47552f66daeb7ef55327cb7574cda9f29e5"),
-            new Region(0xbab6fc0, 16, "0f023d55ec1805f2c2fbbc1debe1075cfc153ebb81b7814f6f5b9bf7d613146b"),
-            new Region(0xbab6fd0, 16, "50ec86dca0a9e4d7818f30e38545007351cfd8c06883650b09d93f2789a41c3c"),
-            new Region(0xbab6fe0, 16, "27d6d18d488331575c4684105e46a16e69d9aa9c7b503590130d7081ec229bae"),
-            new Region(0xbab6ff0, 16, "c8a6e2851fe308ff9d0e7ce942774e14ca5d4f0655acf8167eae615207bae265"),
-            new Region(0x5d5da80, 63, "0f3a5262b29f65e49dc2f63509d46030a33e08dbd9d730e6cf590927cdf8851e"),
-            new Region(0x7bce980, 72, "47a76d24b63bf1c073b399cf6b7ab668ea018d3d78af592c90563bebdf137cf4"),
-            new Region(0x7c1b950, 8, "1ee1e834dd285bc898bd18a11d0cb3a15a32fc6a428ac30311bb9cffb382515d"),
-            new Region(0x25a3e60, 168, "3f023cf3603a4fe524f9c29f83d600946bd86791aa0cf882b12e3824c9c1baa7"),
-            new Region(0x5d4e1c0, 596, "bdafb3670a5522e5bc124110c514f58de7aa012362ead22c0e71e8fb7382e2ba"),
+            new Region(0x7b88f70, 40, "83d0b35ff29d488d4dba4324f735f2abbdf5f25d711aeaadd062d122fff833ed"),
+            new Region(0x35c5a70, 514, "dd27b888be0bdde1997c3a71f2ff86c0ea56fbc09959261faf20745f7b84d8bc"),
+            new Region(0x5fe59b0, 232, "c9ce855856000d4122885baa79e9c359aa90f98e399bd9d767055534a717c983"),
+            new Region(0x2add1f0, 5, "22bdee30f3c1dd6de8568705cde8f9633bc6c8172fa06df18a8a27833dccb072"),
+            new Region(0x348aba0, 86, "40fcfa2d50110b60c6d554ec26abbf9d25820ed360b81c54f492ae7c0928adfd"),
+            new Region(0x35e68f0, 445, "4815a96dad7142ee736dd1fcf82b00e54df49c82425faa813e74884d20be1946"),
+            new Region(0x35e7e10, 368, "a4e4983129c78539342662c9dca867954f4e87e4d4ec314c001a129f41499f00"),
+            new Region(0x3602ef0, 3356, "60be5d512c57732ceb728343be8d7b2f1657fcc11b618c4479aef6177ffd1269"),
+            new Region(0x36047f0, 1561, "132b902c2d123566ed313387d3171ec4c116709bd58480d489de294b363d5ccb"),
+            new Region(0x3604e10, 1487, "a361b9627ef8f75340d3391570f35f09dd9cfd9c2d7b2fb6062ebc72401ea7ec"),
+            new Region(0x36053e4, 486, "4807c3deabdca16774741a5f51cb3fa0a98356aab66a31e8f6c2dbd4a6caa817"),
+            new Region(0x36a4b90, 1211, "4d123cbb9fcb3f94c3f5fded3b46bad1719acff934374605754cfec9a71b8f8d"),
+            new Region(0x3781ab0, 136, "25fc75803d5f9e51b5df717ae4f845f6fa3fb1b3e4aeea07f35fad6d0f9f9f75"),
+            new Region(0x3f0d8f0, 8, "bb5ef8114f533363ec5193a8a3fba5163b1b5686407262bd7a7ade6cb52bc653"),
+            new Region(0x4ffa210, 1063, "e17dab46941b51456eb6e91bde68fbb590cbb333781560bd0f7ed1d737d6267f"),
+            new Region(0x4ffa650, 262, "1d6f9f402a26261f34d5216cd6a9263d417300a2539383302a01ff368a5d48c2"),
+            new Region(0x4ffa930, 783, "2c4b8a39934a2a9ede539a6b8311ffcfc480c81b87e7bc8799519c12d253b9c5"),
+            new Region(0x4ffbe60, 89, "55d150d26319c0deda9894072b1cbd50b01ea15eb6d86b056a135b2bd7c50b9e"),
+            new Region(0x5d15840, 271, "7efb3257b2eda468f9929121c17499e42042e3577c64bdd2b5fe7349cc12faa6"),
+            new Region(0x5d50d20, 516, "abbb6456e74269ee9a781cf6cf753463f5014080d2d9321630f31d768ff45d16"),
+            new Region(0x5d60420, 62, "38dbee39579ddb38a489b3c3a8ed52627758a9de474d1268cac602054f10eb37"),
+            new Region(0x5d60460, 79, "619fc0d87fcfebd902ec5c12414614f06677ab389fe2e3f305b2bbc0ebfd48fc"),
+            new Region(0x5d604b0, 1156, "4aa6cd4d3f918b57b5f10ed993e7f0a84ee9a66b1e0f7fe76c5edf54ff9d1041"),
+            new Region(0x5d61990, 1053, "e5d04d7e51ac49382e66f7da6b0df130501b50fcfade16b57bc235895c344fb5"),
+            new Region(0x5d73970, 2019, "25c81714bebe49b4831ee981bbe2876ca341966d3979f549b2108d79b0e49fb8"),
+            new Region(0x5d77740, 7044, "f229f463483453b6b439cf88518fc47f6241f05123e08c975d680c175f329784"),
+            new Region(0x5f10d10, 690, "467b597e3ef67480dbcae9e53d958953197c250835aee9f9cc37a45a5da4e145"),
+            new Region(0x7b87c40, 388, "b0b610e4280e309b0938a4f6ccf4fef481cc6e804bf5cb2884ae706f9068e7a8"),
+            new Region(0x7b87dc9, 44, "f1818eb56c5e204489895f167f71f3d9004e9268adb1f30091424c4d8e043935"),
+            new Region(0x7ba31f0, 561, "a2603d1e645dc943426ad412c08cff8522159d3f9a6660b7cdc0c67328b30f76"),
+            new Region(0x7bb4f90, 168, "88e868478515bc8e3dbfccbda086a7bcd02f3339e2c21d80da9c78f1e245a4f5"),
+            new Region(0x7bb5200, 103, "7c7c919131c6733955a7eb6acf8d6d3d8d18201a1384819e96937b365d9ab0f0"),
+            new Region(0xae47590, 16, "231f5cecc61699ca90f5e9acdbc4c47552f66daeb7ef55327cb7574cda9f29e5"),
+            new Region(0xbac4d20, 16, "0f023d55ec1805f2c2fbbc1debe1075cfc153ebb81b7814f6f5b9bf7d613146b"),
+            new Region(0xbac4d30, 16, "50ec86dca0a9e4d7818f30e38545007351cfd8c06883650b09d93f2789a41c3c"),
+            new Region(0xbac4d40, 16, "27d6d18d488331575c4684105e46a16e69d9aa9c7b503590130d7081ec229bae"),
+            new Region(0xbac4d50, 16, "c8a6e2851fe308ff9d0e7ce942774e14ca5d4f0655acf8167eae615207bae265"),
+            new Region(0x5d60e10, 63, "a91527cf91e2b300d41985fdefdb1f9fbbdb08506975f1a9b78d4553427ace1d"),
+            new Region(0x7bd41b0, 72, "4049eed60a49d9fd6299c46c8c40962ec22f66ad202aad26a70034e0d63897e3"),
+            new Region(0x7c21180, 8, "9ea24e4ba6efc582790a43293061d77ce198f89b34fc23f4d75ceea8c417c740"),
+            new Region(0x25a7b30, 168, "bf790e617bc7b9b635fd9fb571c63b44d0e959f726940d1cac3850a4e5611769"),
+            new Region(0x5d51550, 596, "80bdd068811f4efa4b9bd9adad6bc8605fd4fd635d66de50355fbd31ab34fe9b"),
         };
         internal static void Verify(Func<long,int,byte[]> read,long image,Func<long,bool> extensionOwner=null)
         {
@@ -73,8 +73,8 @@ namespace SituationalPractice
                 byte[] bytes=read(image+region.Rva,region.Length);
                 if(bytes==null || bytes.Length!=region.Length)
                     throw new InvalidOperationException("Cannot read required native code at RVA "+region.Rva.ToString("x")+". No hooks installed.");
-                if(region.Rva==0x36012d0)bytes=ExtensionsPregame.Normalize(read,image,bytes,extensionOwner);
-                if(region.Rva==0x5d124b0)bytes=DynastyControllerCompatibility.Normalize(read,image,bytes);
+                if(region.Rva==0x36047f0)bytes=ExtensionsPregame.Normalize(read,image,bytes,extensionOwner);
+                if(region.Rva==0x5d15840)bytes=DynastyControllerCompatibility.Normalize(read,image,bytes);
                 string actual=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant();
                 if(actual!=region.Hash)
                     throw new InvalidOperationException("Required native code differs at RVA "+region.Rva.ToString("x")+" (expected "+region.Hash+", actual "+actual+"). Waiting for compatible decrypted code; no hooks installed.");
@@ -88,7 +88,7 @@ namespace SituationalPractice
 namespace SituationalPractice {
  internal static class ExtensionsPregame {
   internal const string SupportedSha256="170633be325803b94b0389c39d9ace4ce20c676993b46e533fa14d6fafe690a0";
-  static byte[] Original(){return new byte[]{0xe8,0xf0,0xba,0x0,0x0};}
+  static byte[] Original(){return new byte[]{0xe8,0x10,0xbb,0x00,0x00};}
   static bool Equal(byte[] a,byte[] b){if(a==null||b==null||a.Length!=b.Length)return false;for(int i=0;i<a.Length;++i)if(a[i]!=b[i])return false;return true;}
   internal static bool Owner(Process game,long destination){
    foreach(ProcessModule module in game.Modules){if(destination!=module.BaseAddress.ToInt64()+0xe620||module.ModuleMemorySize!=344064)continue;
@@ -99,7 +99,7 @@ namespace SituationalPractice {
    const int offset=0x4b;if(region==null||region.Length!=1561)return region;
    var actual=new byte[5];Array.Copy(region,offset,actual,0,5);if(Equal(actual,Original()))return region;
    if(actual[0]!=0xe8||owner==null)throw new InvalidOperationException("Unknown pregame wrapper at RVA 360128b; no hooks installed.");
-   long relay=image+0x360131b+5+BitConverter.ToInt32(actual,1);var code=read(relay,12);
+   long relay=image+0x360483b+5+BitConverter.ToInt32(actual,1);var code=read(relay,12);
    if(code==null||code.Length!=12||code[0]!=0x48||code[1]!=0xb8||code[10]!=0xff||code[11]!=0xe0)throw new InvalidOperationException("Unsupported Extensions pregame trampoline; no hooks installed.");
    long destination=BitConverter.ToInt64(code,2);var expected=Hex("4157415641554154555756534881ecc80000004889ce488d0d97470200e8fe67ffff8b0518da010083f8ff0f85570100008b05e5b2030085c00f8549010000448b1d22ea03008b1dbcb603004585db741f8b057dda010083f8ff74148b158ada");
    if(!owner(destination)||!Equal(read(destination,expected.Length),expected))throw new InvalidOperationException("Unverified Extensions pregame destination; no hooks installed.");

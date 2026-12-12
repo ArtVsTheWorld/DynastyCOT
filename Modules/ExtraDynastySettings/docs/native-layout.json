@@ -1,483 +1,483 @@
 {
   "pluginVersion": "0.2.12",
-  "layout": "November 19, 2026",
+  "layout": "December 11, 2026 private",
   "wholeExeHashGate": false,
   "regions": [
     {
       "name": "Controller eligibility",
       "source": "Plugin/ControllerSelect.cs",
-      "rva": "0x7fae6c0",
+      "rva": "0x7fb3f20",
       "length": 524,
-      "sha256": "2b7ad4681a78c2a100a3cbdb95df0c3b814e936f22b1293454db915b16728827"
+      "sha256": "7d9426b953af0bcf6edb3b10e95ef0d5664956d1cb5c48d184a013eceef64afa"
     },
     {
       "name": "Controller native commit",
       "source": "Plugin/ControllerSelect.cs",
-      "rva": "0x7a9ac80",
+      "rva": "0x7aa0300",
       "length": 384,
-      "sha256": "24acb820c17b999db69f2aff390d4d0d6ca904f258cc6b99dc40b6a9f2758c4e"
+      "sha256": "ec52cf6d78eba120f94e9afc01320d98c2cc007cafc9a417db3e0d688fdfa7c8"
     },
     {
       "name": "Controller input setter",
       "source": "Plugin/ControllerSelect.cs",
-      "rva": "0x2eb4c30",
+      "rva": "0x2eb7510",
       "length": 161,
-      "sha256": "f7381aac3a0b88bb1f271a650e5246111b1327001959b3b73e95fa93432b6bf9"
+      "sha256": "c9721c57be39b124f5ffea4a73a25fd7c0db10042e581f1b515d9923738eb2b3"
     },
     {
       "name": "Controller Bool result",
       "source": "Plugin/ControllerSelect.cs",
-      "rva": "0x9136520",
+      "rva": "0x91433a0",
       "length": 13,
       "sha256": "07fa584adb72c5b00661c65a636c474ab356ea437a9ba959f898f2419318e09c"
     },
     {
       "name": "Controller play phase",
       "source": "Plugin/ControllerSelect.cs",
-      "rva": "0x5d124b0",
+      "rva": "0x5d15840",
       "length": 64,
-      "sha256": "3ed713c696078864a9eb75a5b1476e0cb9233561033d977b593f4f1a1879351a"
+      "sha256": "7c8516431f773ad91900952ae394cc9176a806c07e5fd05fa7ccc044ef6fb5c9"
     },
     {
       "name": "Formation list and fixed frame",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x3760960",
+      "rva": "0x3764040",
       "length": 1192,
-      "sha256": "002e01540fa59457d5747e46824821fd9c017a9dd34e7bd37249e398d4ce94a5"
+      "sha256": "4d56df3466382f6de99786a8e627020b5c5d54a1f65a96576c8080f19232ca31"
     },
     {
       "name": "Set list and fixed frame",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x37606d0",
+      "rva": "0x3763db0",
       "length": 656,
-      "sha256": "9571fa45df401d989f1354204249af4de00da85b8547c1fc9c532b2ffe95bde4"
+      "sha256": "ea34e5ada11a5af2a1a7467098bb612b5bd500c0dd8db028a038da103bd33589"
     },
     {
       "name": "Formation Subs owning refresh",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7fdd1d0",
+      "rva": "0x7fe2a30",
       "length": 296,
-      "sha256": "d7ddc895c3208e975c5067afb6228c5aa7dfcce428d8920a1adcd098bd144326"
+      "sha256": "948b12c29f25e7434334fe4b94eeb7377f1e7010426f86c9527e277976fd05b4"
     },
     {
       "name": "Formation Subs initial list getter",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7fc9d00",
+      "rva": "0x7fcf560",
       "length": 90,
-      "sha256": "30561c1b32a2c6aabfa6de23e8330f78d3c17ed7d6ef3673e6b1174b9c18edb8"
+      "sha256": "9ac79201918866dc173b86128592695596c9533769eeecd9a730793f2a3a4101"
     },
     {
       "name": "Formation Subs lazy list owner",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7fe30c0",
+      "rva": "0x7fe8920",
       "length": 229,
-      "sha256": "0f0e07884a3e6665a35f69ec4ea3ab62e158e04b3d24e6521f6b2a263133955c"
+      "sha256": "a06f4d5e9a5384ea1de39d2f27de20cfdb1bfcdab9fd74bb7689fb447ec7ba43"
     },
     {
       "name": "Formation Subs owning set refresh",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7fc9d60",
+      "rva": "0x7fcf5c0",
       "length": 97,
-      "sha256": "93f97eab87b23b22eecbed6d147ecd498fc5973052ad3f7b369b6a8f80ccd535"
+      "sha256": "f6f6a609d5d180cc73905712df57c18487a9d52dcd1d764b9db1d13cb3923a10"
     },
     {
       "name": "Native formation count",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x3489030",
+      "rva": "0x348c560",
       "length": 69,
       "sha256": "385933cf506533851161cce1dd151cf910117defced6196ba53c44d34f443f5d"
     },
     {
       "name": "Native formation item",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x3488850",
+      "rva": "0x348bd80",
       "length": 215,
       "sha256": "3c45e629c8f0a7ad135dc25c219ddddec7426d5480c444ee7966914c5c072553"
     },
     {
       "name": "Native type getter",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x2f24d50",
+      "rva": "0x2f27630",
       "length": 18,
       "sha256": "9face4739169090ef60c4f7c082ca79bf4ec00271fc081ff8fbd39d0314e7ad9"
     },
     {
       "name": "Native ordinal to formation ID",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x34797f0",
+      "rva": "0x347cd20",
       "length": 148,
       "sha256": "e721f25fcc9cb19fe05e38aaadf0b294c39300d6a0ef27bd37f02c0bea7d749f"
     },
     {
       "name": "Native formation lookup",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x3479750",
+      "rva": "0x347cc80",
       "length": 160,
       "sha256": "a507b9199506fc4bb54cf724a6f8b4b4c0d32fc076680a960b2a8dcf9ec718b9"
     },
     {
       "name": "Native set count",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x34776b0",
+      "rva": "0x347abe0",
       "length": 128,
       "sha256": "fa9fcf0e169c5a49612f25d8ba243a5bc0a0c45a22ae458edf13e84088022f2b"
     },
     {
       "name": "Native set lookup",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x3479b80",
+      "rva": "0x347d0b0",
       "length": 194,
       "sha256": "e663d1e017fdc2a5a1fec361dcc9ba0b7ce47f7edd894691f555c7a642bafe36"
     },
     {
       "name": "Native play count",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x3476e60",
+      "rva": "0x347a390",
       "length": 187,
       "sha256": "1403ce9f421f890cdd12ab925d2ff8c8a6bf704a90a48e1c730d4c0df35654ad"
     },
     {
       "name": "Native metadata vector copy",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x347e1a0",
+      "rva": "0x34816d0",
       "length": 844,
-      "sha256": "f1e859971fc9654048d53f38b62740b159dba26037b24bec1062fc09a7e03140"
+      "sha256": "691d36c279adff4f04c4ee7a21433195e49aef536734c6f8d849c58729872ba7"
     },
     {
       "name": "Native formation copy",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x347f1e0",
+      "rva": "0x3482710",
       "length": 144,
-      "sha256": "c4d9f611f9f63d8db51fa40d3305d282b8c91ae551dfbbdc7d0616e308d334f2"
+      "sha256": "fb9be9684f70135d5fc6b048392c10894e96f38c7a4f1b8dd2c1f83bf34ea812"
     },
     {
       "name": "Native empty set result",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x347e620",
+      "rva": "0x3481b50",
       "length": 8,
-      "sha256": "66dcb28d08f68c6d078c746fa169024ed29ee8edf628da994924f22fa5826ee5"
+      "sha256": "f609537e75bd5426ba69d54a51c6c9585dc687ab11fa0ddefb7432b4d8c3cd83"
     },
     {
       "name": "Native metadata constructor",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x35eb6c0",
+      "rva": "0x35eebf0",
       "length": 357,
-      "sha256": "386b46464a5d85526a98bb49a9ed31b62b89cfc238cc368104c359617c8e9250"
+      "sha256": "047d107641b695733c5a1c773b487d24d67489c09fbb7b6842e86120ce1790e2"
     },
     {
       "name": "Formation Subs native commands",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7fcfd50",
+      "rva": "0x7fd55b0",
       "length": 1688,
-      "sha256": "7806ea147ce1687bcece8557d0c433728bf773c329ed10f3b8bb44ad52f8587e"
+      "sha256": "d5c622023667c9d4a412680afa25cdd0fb10b5ee539d776856accd3117fddebe"
     },
     {
       "name": "Native formation-count core",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x3476cc0",
+      "rva": "0x347a1f0",
       "length": 416,
-      "sha256": "6e6e21b968ef8adfd2e80d2ea247777cc7ca6186e38c60aaccc5644f86ef9c30"
+      "sha256": "de0cbd44ed457a6f5a4eb339aa03f270af933aa697b0acb50a7f00ff3fcf31dc"
     },
     {
       "name": "Native count-filter selection",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x2f25700",
+      "rva": "0x2f27fe0",
       "length": 44,
       "sha256": "884cef0f530cf4eceace3c30d82aaf3e81dbac8074e26d39f0d47670fc8793fc"
     },
     {
       "name": "Native set display name",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x2b10120",
+      "rva": "0x2b14230",
       "length": 30,
       "sha256": "8e8b6b35cdfc93760102d4f4c4cdf7df364a7bf937f110cfc719ccad8ee1b922"
     },
     {
       "name": "Formation preview producer",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7b5f6a0",
+      "rva": "0x7b64ed0",
       "length": 533,
-      "sha256": "3dc6596fe3b5196367f418d96c7b93adcd97f02b1505996b301e12ebb9fa77dc"
+      "sha256": "40117c5e7a292c97d30e5f4c9cff20bdc7105663b249176fac7f875f8bce2e0e"
     },
     {
       "name": "Formation preview binding",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7b431c0",
+      "rva": "0x7b489f0",
       "length": 172,
-      "sha256": "b23f22daf40ba22ddfe2aeefa9d7dd102dd49997927f1fb6855d2e01af57afd0"
+      "sha256": "1bc4b554eb28ec56cb348572ac751418cf8050d44795ecd0539f7595774701de"
     },
     {
       "name": "Formation preview registration",
       "source": "Plugin/FormationSubsBindings.cs",
-      "rva": "0x7b42200",
+      "rva": "0x7b47a30",
       "length": 52,
-      "sha256": "1e477eb1226883ce1b4b1cda55b245cce519d6ca0e6db6c460c91e1da6bdec5e"
+      "sha256": "1068d0c99c6ea5b706be1b089e79e817d4225355ea5d95a4dc44d3f4f52af59a"
     },
     {
       "name": "Practice injury generation",
       "source": "Plugin/PracticeInjuryBindings.cs",
-      "rva": "0x828edf0",
+      "rva": "0x82946b0",
       "length": 1386,
-      "sha256": "1261140c4aabf4e937e10e9cd4087ff787aa6bf86771866c13db570df794ef2f"
+      "sha256": "9f7afb64bb98ed43e0da8b26b45de333962b000a898723fcb364bc5639ac4d53"
     },
     {
       "name": "Practice injury risk preview",
       "source": "Plugin/PracticeInjuryBindings.cs",
-      "rva": "0x828ddb0",
+      "rva": "0x8293670",
       "length": 569,
-      "sha256": "d0280c525251389c76af405c6e2dacacc73846e8576af09a3026c2a9732774d1"
+      "sha256": "fa8b0008024df2b797d8e0d5919fd3164b8073d89b67031a2723f913985cadb9"
     },
     {
       "name": "Weekly practice application",
       "source": "Plugin/PracticeInjuryBindings.cs",
-      "rva": "0x8152320",
+      "rva": "0x8157b60",
       "length": 2176,
-      "sha256": "115187e03df8a22d3cb3f12a71d5b33b219045929165eaccbcb06ace95c8cec6"
+      "sha256": "69b94bbd4f1d9af6b982cb5ec394602ccb386c77846e9800c93115143790bd46"
     },
     {
       "name": "Practice risk player-position capture",
       "source": "Plugin/PracticeInjuryBindings.cs",
-      "rva": "0x887b329",
+      "rva": "0x8880a99",
       "length": 42,
-      "sha256": "febd3167587024ff3e75f12ce4c7c4510d6fa42486e4cda9c6d4d89a0038bbce"
+      "sha256": "ed0f8f33c95d84786fda84c5394fa4e6d72bdebe03209f4f69ff1819759bccca"
     },
     {
       "name": "Practice risk call",
       "source": "Plugin/PracticeInjuryBindings.cs",
-      "rva": "0x887b6bd",
+      "rva": "0x8880e2d",
       "length": 113,
-      "sha256": "b6fabb381c710eb2d8745acc2745d8826439f81cda2212e5b97b2662b06dc82d"
+      "sha256": "9688a6c2caf7741c7a5937726cdfd4c74dd2bd885a9f67971fbd7d74bec36417"
     },
     {
       "name": "Clock list",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x79976d0",
+      "rva": "0x799c740",
       "length": 5568,
-      "sha256": "8df427414dbc6de1b99dda566d00de2e9a20b8f2e68ed7f494646aacd47c4123"
+      "sha256": "9a333953eb7a18876dbf10db5ff4afa37009eee96ccc4afa2c13d826ac540b4d"
     },
     {
       "name": "Dynasty writer",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x79a5cc0",
+      "rva": "0x79aad30",
       "length": 11597,
-      "sha256": "c4d14b4bd11d2f9998115a3c2cf78f41f76bc281c53845bd5d3ddb82dedb8473"
+      "sha256": "bf1c03a455e18dc40e781ad73a7c1232f6c59c2ef705688a547971cb521a77e8"
     },
     {
       "name": "Choice serializer",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x799faa0",
+      "rva": "0x79a4b10",
       "length": 674,
-      "sha256": "5d30cb50c5cd3afa720e764b01b8e11c3c1bb32f70077b64f3df75899d8735e0"
+      "sha256": "5bb96fecb3c230447e13127ea881fcdfbecd5f7d6628910f1eb5f34b06d58e31"
     },
     {
       "name": "Profile accessor",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x27a8710",
+      "rva": "0x27ac3e0",
       "length": 66,
-      "sha256": "e73de0614979d9e7796531aa360e8f945803baff2e0082c1bca433be75f507eb"
+      "sha256": "c6852b1c7c1d987bc7f68a0d4dc55d11b4201ea3a529ce4d2ecae59c3cb00d96"
     },
     {
       "name": "Main-menu enum getter",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x7f338d0",
+      "rva": "0x7f39130",
       "length": 79,
-      "sha256": "28c890f4aff84d5b83ac35df6f0f7ade4f9ad6feb573d47c8cd6177bd5974ecf"
+      "sha256": "05e874a66508c216643a1405062c9e92af095749d4f09168793a9954df85e09f"
     },
     {
       "name": "Main-menu enum setter",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x7f440a0",
+      "rva": "0x7f49900",
       "length": 84,
-      "sha256": "c37b3a5bfedda67aa19081b6a79de5a700c0adfa40208d2c3217e97feb91ae37"
+      "sha256": "aea7bd9e962cde312b91378de024eea0a6e857935c77e55a0ef9d55c30e1df24"
     },
     {
       "name": "Profile getter",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x27aa910",
+      "rva": "0x27ae5e0",
       "length": 54,
-      "sha256": "e95b362535e731df8bb563040224cdffb487cce91e4a97dd9f574bdd6a4abdeb"
+      "sha256": "5cd84e8ae93751a306b90a9bf92bfe01c860670d65339efac2593356ac521d91"
     },
     {
       "name": "Profile setter",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x27b34f0",
+      "rva": "0x27b7170",
       "length": 73,
-      "sha256": "b95b74998860536576cc496ba479242024307f9d70d62b23f1e891bbf4bbe083"
+      "sha256": "919334577bcda9cdb8a7cb205f140c0cb7c34e984d49644a04dacfe8345d7691"
     },
     {
       "name": "Enum metadata",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x5cf9470",
+      "rva": "0x5cfc800",
       "length": 29,
-      "sha256": "d6e2c6afe13f1c52203ded2ada6ece95ed230517ba369959a920479c2cf8e7b4"
+      "sha256": "b39ff48cd76839091daaa6bd76c151972e1b59cb56ca0f750ee30328d7e056d8"
     },
     {
       "name": "Native Play Clock decision",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x35e5b3e",
+      "rva": "0x35e906e",
       "length": 303,
-      "sha256": "e61ac46195de811da145babf70bb102822845e782b32ccf443cf05fa0b95aec6"
+      "sha256": "477230e4b9d9e45893b28af3a685c1022439d71fc3de6953dbc31f146a09a506"
     },
     {
       "name": "Remaining-clock setter",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x5d061f0",
+      "rva": "0x5d09580",
       "length": 153,
-      "sha256": "6d7f0835b2c07ddcb11c76a224e74f46ffecb942a824f5833581eebb209c140e"
+      "sha256": "646b62144d09c46c31a30f6efeb372779aa0566cda57e702ff1badca6ceb205c"
     },
     {
       "name": "Clock transition dispatcher",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x64598d0",
+      "rva": "0x645e420",
       "length": 60,
       "sha256": "3d63926963ea64ee1ff059bb65db9a77aa434a8789a78f8862c75af028d34876"
     },
     {
       "name": "Clock transition reset",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x646d670",
+      "rva": "0x64721c0",
       "length": 129,
       "sha256": "a6531242282583ece301d958c10fcf864b680109bb274b23db0ffee3328640e5"
     },
     {
       "name": "CPU snap cadence",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x360b670",
+      "rva": "0x360eb90",
       "length": 204,
-      "sha256": "45cc3b1e997667d483d3dee476f67c04fd70b67c274b8a0b72117b95c40b9787"
+      "sha256": "23bd5f5c7f01b1ea15029fb7e12eeb64949717b86ffe01974b53233ac067d068"
     },
     {
       "name": "Play-clock upper limit",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x5d879da",
+      "rva": "0x5d8ad6a",
       "length": 49,
-      "sha256": "490b8e23f4f5145dca0576c360ea63fa9a027e22b690521e6e4b348f3cdf3972"
+      "sha256": "733acca2f9df1e1fa3e632345a1a6db7c60ccaa29e100e150af3787ca6dd8c54"
     },
     {
       "name": "Clock duration reset",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x5d05ea0",
+      "rva": "0x5d09230",
       "length": 158,
-      "sha256": "4b64a3260df8d79da3373b293f74daa4729ecabf0f65998ed21c1ea290e5d0b3"
+      "sha256": "8691d24896bbe7b83643a436ff0dd49c104fb37bb29dbda1bd19976e7b0d4497"
     },
     {
       "name": "Match enum getter",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x5cf98c0",
+      "rva": "0x5cfcc50",
       "length": 16,
       "sha256": "4a94c23be822b90127b5ce6c14f9a13ddcda763bd3d4442ae3382f410e3d6792"
     },
     {
       "name": "Match type predicate",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x3002a30",
+      "rva": "0x3005310",
       "length": 16,
-      "sha256": "18297b2b90f0fadca9b12d6188e65cb8f3dba8b07f351f097e0f292a57f437cd"
+      "sha256": "f33ec61e41374551a092ce7a7a21783e443a749477549ea1ba9abf098a37f4ef"
     },
     {
       "name": "Legacy league mode predicate",
       "source": "Shared/Clock/GameLayouts.cs",
-      "rva": "0x7ee5be0",
+      "rva": "0x7eeb440",
       "length": 69,
-      "sha256": "9337f5162f1d4eae3c66bddf942cece2303e4a4371342537b15f87540eb5b140"
+      "sha256": "b9a0870db76a05f56843a88b1da571880aaf4d6dbf7da45caf4e3115351653b4"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x79976d0",
+      "rva": "0x799c740",
       "length": 5568,
-      "sha256": "8df427414dbc6de1b99dda566d00de2e9a20b8f2e68ed7f494646aacd47c4123"
+      "sha256": "9a333953eb7a18876dbf10db5ff4afa37009eee96ccc4afa2c13d826ac540b4d"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x799faa0",
+      "rva": "0x79a4b10",
       "length": 674,
-      "sha256": "5d30cb50c5cd3afa720e764b01b8e11c3c1bb32f70077b64f3df75899d8735e0"
+      "sha256": "5bb96fecb3c230447e13127ea881fcdfbecd5f7d6628910f1eb5f34b06d58e31"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x86b5cd0",
+      "rva": "0x86bb580",
       "length": 19988,
-      "sha256": "623a24eb6678ca36d4ce4ef575496052bc1f1d3efa18a7369ae20437836433bd"
+      "sha256": "803dc61a4d15529850857414806b2dfc99a4904d1d67c9c5126d3eb48ae34c00"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x79a5cc0",
+      "rva": "0x79aad30",
       "length": 11564,
-      "sha256": "526f6a0d95140ff7a8a70ee22d9d34192ac0fb1f49882507cce8ed0d608c09a4"
+      "sha256": "c9ae0a07eee15ef8fd1e0c297dc5eb8d241889826bd6b9daa42c0bc2903dadd2"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x2e94cd0",
+      "rva": "0x2e975b0",
       "length": 62,
-      "sha256": "be0cbab362fb39cf031308be44e61a398e1ebaf5b897015ddff93cedde9f8d22"
+      "sha256": "e638c06c8c5478f78b6a6fed14c524b4094ab0f51096968b88b0a76d5cecbc65"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x4f99ec0",
+      "rva": "0x4f9d080",
       "length": 196,
-      "sha256": "15b7b955c783620da175a2c757d9c058cbbab45d4dc32cdceeba8a993716d052"
+      "sha256": "04de7aed477d4166d480ff818ee7552ef4687f74afc4d957d7d8d406ff0ba28f"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x2e8d030",
+      "rva": "0x2e8f910",
       "length": 824,
-      "sha256": "99d1e6caf61f1957ff54fbe0631f2ea940c33b180f350a6e65ef23a231e9fe4d"
+      "sha256": "476e635bb81e20914cb06f33b8e7bdb58cb70901bc8854f77d1b35fa07f814e3"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x845a050",
+      "rva": "0x845f8f0",
       "length": 3,
       "sha256": "01cb47d078b4841b8408ec4fe278efa83115c6f6e101972987507d2b2b57dcf0"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x79976c0",
+      "rva": "0x799c730",
       "length": 7,
-      "sha256": "f5f109bc0428429f6f5a8692b26eb7a051d1201f3342dc885bad6b903174e1ea"
+      "sha256": "f8a9e13a7bdbc274d4cb39d914272c087af506939fafb8818dda028f5266c20e"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x7ee5be0",
+      "rva": "0x7eeb440",
       "length": 69,
-      "sha256": "9337f5162f1d4eae3c66bddf942cece2303e4a4371342537b15f87540eb5b140"
+      "sha256": "b9a0870db76a05f56843a88b1da571880aaf4d6dbf7da45caf4e3115351653b4"
     },
     {
       "name": "SplitSettingsAction",
       "source": "Shared/Playcall/SplitSettingsAction.cs",
-      "rva": "0x3002a30",
+      "rva": "0x3005310",
       "length": 16,
-      "sha256": "18297b2b90f0fadca9b12d6188e65cb8f3dba8b07f351f097e0f292a57f437cd"
+      "sha256": "f33ec61e41374551a092ce7a7a21783e443a749477549ea1ba9abf098a37f4ef"
     },
     {
       "name": "DefensiveTimerRva",
       "source": "Plugin/DefensivePlayClock.cs",
-      "rva": "0x35fa501",
+      "rva": "0x35fda21",
       "length": 17,
-      "sha256": "02425a22505e447abed6c587e4cf2b5e623390e96f08ba117d08069597a3e704"
+      "sha256": "37e015090c3eb66923b10ffe211230cb5cd84db548a5c8753eae78a94966d5d9"
     },
     {
       "name": "DefensiveGateRva",
       "source": "Plugin/DefensivePlayClock.cs",
-      "rva": "0x35fffa3",
+      "rva": "0x36034c3",
       "length": 19,
-      "sha256": "4b308efd1e04b38ca1c50b5945de39b05dbfb87b236a8df48410a6e711cb6d76"
+      "sha256": "40309b0ce700b7037e0a20144e878cc07f764a06349931e6533b70bdc0b703ac"
     },
     {
       "name": "Defensive duration getter",
       "source": "Plugin/DefensivePlayClock.cs",
-      "rva": "0x5ff6100",
+      "rva": "0x5ff9ef0",
       "length": 9,
-      "sha256": "a17bb99f752bd270d41d1667c334e821ca33c7511fd1ed6d2c75ad9de50a8354"
+      "sha256": "8a7bcb2d74d5471215e07d913b383faf2ca13ac2c709f4bce1e731d8bafe790e"
     }
   ],
   "references": {
@@ -489,85 +489,99 @@
       "Plugin/PersistenceController.cs:81"
     ],
     "0x27a8710": [
-      "Shared/Clock/GameLayouts.cs:14",
-      "Shared/Clock/GameLayouts.cs:37"
+      "Shared/Clock/GameLayouts.cs:59",
+      "Shared/Clock/GameLayouts.cs:82"
     ],
     "0x27aa910": [
-      "Shared/Clock/GameLayouts.cs:17"
+      "Shared/Clock/GameLayouts.cs:62"
+    ],
+    "0x27ac3e0": [
+      "Shared/Clock/GameLayouts.cs:14",
+      "Shared/Clock/GameLayouts.cs:37"
     ],
     "0x27ac630": [
       "Shared/Clock/DynastyPlayClockAction.cs:29",
       "Shared/Clock/DynastyPlayClockAction.cs:268",
-      "Shared/Clock/GameLayouts.cs:37"
+      "Shared/Clock/GameLayouts.cs:37",
+      "Shared/Clock/GameLayouts.cs:82"
+    ],
+    "0x27ae5e0": [
+      "Shared/Clock/GameLayouts.cs:17"
     ],
     "0x27ae830": [
       "Shared/Clock/DynastyPlayClockAction.cs:32"
     ],
     "0x27b34f0": [
+      "Shared/Clock/GameLayouts.cs:63"
+    ],
+    "0x27b7170": [
       "Shared/Clock/GameLayouts.cs:18"
     ],
     "0x27b7410": [
       "Shared/Clock/DynastyPlayClockAction.cs:33"
     ],
-    "0x2b10120": [
+    "0x2b14230": [
       "Plugin/FormationSubsBindings.cs:27",
       "Plugin/FormationSubsNames.cs:11",
       "Plugin/FormationSubsNames.cs:23",
       "Plugin/FormationSubsNative.cs:35",
       "Plugin/FormationSubsNative.cs:79"
     ],
-    "0x2e8d030": [
+    "0x2e8f910": [
       "Shared/Playcall/SplitSettingsAction.cs:115"
     ],
-    "0x2e94cd0": [
+    "0x2e975b0": [
       "Shared/Playcall/SplitSettingsAction.cs:113"
     ],
-    "0x2e94cfb": [
+    "0x2e975db": [
       "Shared/Playcall/SplitSettingsAction.cs:147"
     ],
-    "0x2e94d0a": [
+    "0x2e975ea": [
       "Plugin/GameSettingsMenuRows.cs:46",
       "Plugin/GameSettingsMenuRows.cs:47",
       "Shared/Playcall/SplitHookCode.cs:293",
       "Shared/Playcall/SplitHookCode.cs:294"
     ],
-    "0x2eb4c30": [
+    "0x2eb7510": [
       "Plugin/ControllerSelect.cs:17",
       "Plugin/ControllerSelectCode.cs:44"
     ],
-    "0x2f24d50": [
+    "0x2f27630": [
       "Plugin/FormationSubsBindings.cs:12",
       "Plugin/FormationSubsCode.cs:75",
       "Plugin/FormationSubsNative.cs:40",
       "Plugin/FormationSubsNative.cs:107"
     ],
-    "0x2f25700": [
+    "0x2f27fe0": [
       "Plugin/FormationSubsBindings.cs:24",
       "Plugin/FormationSubsNative.cs:41",
       "Plugin/FormationSubsNative.cs:108"
     ],
     "0x3002a30": [
+      "Shared/Clock/GameLayouts.cs:73"
+    ],
+    "0x3005310": [
       "Shared/Clock/GameLayouts.cs:28",
       "Shared/Playcall/SplitSettingsAction.cs:119"
     ],
     "0x300e880": [
       "Shared/Clock/DynastyPlayClockAction.cs:43"
     ],
-    "0x3476cc0": [
+    "0x347a1f0": [
       "Plugin/FormationSubsBindings.cs:23"
     ],
-    "0x3476e60": [
+    "0x347a390": [
       "Plugin/FormationSubsBindings.cs:17",
       "Plugin/FormationSubsCode.cs:150",
       "Plugin/FormationSubsGrouping.cs:75"
     ],
-    "0x34776b0": [
+    "0x347abe0": [
       "Plugin/FormationSubsBindings.cs:15",
       "Plugin/FormationSubsCode.cs:146",
       "Plugin/FormationSubsGrouping.cs:32",
       "Plugin/FormationSubsGrouping.cs:50"
     ],
-    "0x3479750": [
+    "0x347cc80": [
       "Plugin/FormationSubsBindings.cs:14",
       "Plugin/FormationSubsCode.cs:10",
       "Plugin/FormationSubsCode.cs:198",
@@ -576,82 +590,89 @@
       "Plugin/FormationSubsNative.cs:86",
       "Plugin/FormationSubsNative.cs:104"
     ],
-    "0x34797f0": [
+    "0x347cd20": [
       "Plugin/FormationSubsBindings.cs:13",
       "Plugin/FormationSubsCode.cs:96",
       "Plugin/FormationSubsGrouping.cs:43"
     ],
-    "0x3479b80": [
+    "0x347d0b0": [
       "Plugin/FormationSubsBindings.cs:16",
       "Plugin/FormationSubsCode.cs:148",
       "Plugin/FormationSubsGrouping.cs:73"
     ],
-    "0x347e1a0": [
+    "0x34816d0": [
       "Plugin/FormationSubsBindings.cs:18"
     ],
-    "0x347e620": [
+    "0x3481b50": [
       "Plugin/FormationSubsBindings.cs:20"
     ],
-    "0x347f1e0": [
+    "0x3482710": [
       "Plugin/FormationSubsBindings.cs:19",
       "Plugin/FormationSubsCode.cs:205",
       "Plugin/FormationSubsCode.cs:212"
     ],
-    "0x3488850": [
+    "0x348bd80": [
       "Plugin/FormationSubsBindings.cs:11",
       "Plugin/FormationSubsCode.cs:10",
       "Plugin/FormationSubsCode.cs:114",
       "Plugin/FormationSubsCode.cs:195",
       "Plugin/FormationSubsNative.cs:53"
     ],
-    "0x3489030": [
+    "0x348c560": [
       "Plugin/FormationSubsBindings.cs:10",
       "Plugin/FormationSubsCode.cs:10",
       "Plugin/FormationSubsCode.cs:84",
       "Plugin/FormationSubsCode.cs:90",
       "Plugin/FormationSubsGrouping.cs:40"
     ],
-    "0x3489380": [
+    "0x348c8b0": [
       "Plugin/FormationSubsCode.cs:10"
     ],
-    "0x3489720": [
+    "0x348cc50": [
       "Plugin/FormationSubsCode.cs:10"
     ],
-    "0x348c720": [
+    "0x348fc50": [
       "Plugin/FormationSubsCode.cs:10"
     ],
     "0x35e5b3e": [
-      "Shared/Clock/GameLayouts.cs:20"
+      "Shared/Clock/GameLayouts.cs:65"
     ],
     "0x35e5b82": [
-      "Shared/Clock/GameLayouts.cs:39"
+      "Shared/Clock/GameLayouts.cs:84"
     ],
     "0x35e754e": [
       "Shared/Clock/DynastyPlayClockAction.cs:35"
     ],
     "0x35e7592": [
       "Shared/Clock/DynastyPlayClockAction.cs:19",
+      "Shared/Clock/GameLayouts.cs:39",
+      "Shared/Clock/GameLayouts.cs:84"
+    ],
+    "0x35e906e": [
+      "Shared/Clock/GameLayouts.cs:20"
+    ],
+    "0x35e90b2": [
       "Shared/Clock/GameLayouts.cs:39"
     ],
-    "0x35eb6c0": [
+    "0x35eebf0": [
       "Plugin/FormationSubsBindings.cs:21"
     ],
-    "0x35fa501": [
+    "0x35fda21": [
       "Plugin/DefensivePlayClock.cs:8",
       "Plugin/DefensivePlayClock.cs:60",
       "Plugin/DiagnosticLog.cs:101"
     ],
-    "0x35fffa3": [
+    "0x36034c3": [
       "Plugin/DefensivePlayClock.cs:10"
     ],
-    "0x35fffa8": [
+    "0x36034c8": [
       "Plugin/DefensivePlayClock.cs:24"
     ],
     "0x360b670": [
-      "Shared/Clock/GameLayouts.cs:24"
+      "Shared/Clock/GameLayouts.cs:69"
     ],
     "0x360b6b0": [
-      "Shared/Clock/GameLayouts.cs:43"
+      "Shared/Clock/GameLayouts.cs:88"
     ],
     "0x360d070": [
       "Shared/Clock/DynastyPlayClockAction.cs:39"
@@ -665,54 +686,68 @@
       "Shared/Clock/DynastyPlayClockAction.cs:203",
       "Shared/Clock/DynastyPlayClockAction.cs:211",
       "Shared/Clock/ExtendedClock.cs:115",
+      "Shared/Clock/GameLayouts.cs:43",
+      "Shared/Clock/GameLayouts.cs:88"
+    ],
+    "0x360eb90": [
+      "Shared/Clock/GameLayouts.cs:24"
+    ],
+    "0x360ebd0": [
       "Shared/Clock/GameLayouts.cs:43"
     ],
-    "0x37606d0": [
+    "0x3763db0": [
       "Plugin/FormationSubsBindings.cs:5"
     ],
-    "0x3760774": [
+    "0x3763e54": [
       "Plugin/FormationSubsNative.cs:42"
     ],
-    "0x3760779": [
+    "0x3763e59": [
       "Plugin/FormationSubsCode.cs:21"
     ],
-    "0x3760799": [
+    "0x3763e79": [
       "Plugin/FormationSubsCode.cs:22"
     ],
-    "0x37607c8": [
+    "0x3763ea8": [
       "Plugin/FormationSubsCode.cs:23"
     ],
-    "0x37607f5": [
+    "0x3763ed5": [
       "Plugin/FormationSubsCode.cs:24"
     ],
-    "0x3760895": [
+    "0x3763f75": [
       "Plugin/FormationSubsNames.cs:6"
     ],
-    "0x3760960": [
+    "0x3764040": [
       "Plugin/FormationSubsBindings.cs:4"
     ],
-    "0x37609f4": [
+    "0x37640d4": [
       "Plugin/FormationSubsCode.cs:19"
     ],
-    "0x3760a63": [
+    "0x3764143": [
       "Plugin/FormationSubsCode.cs:20"
     ],
-    "0x3760abf": [
+    "0x376419f": [
       "Plugin/FormationSubsCode.cs:22"
     ],
-    "0x3760afd": [
+    "0x37641dd": [
       "Plugin/FormationSubsCode.cs:23"
     ],
-    "0x3760b52": [
+    "0x3764232": [
       "Plugin/FormationSubsCode.cs:24"
     ],
-    "0x4f99ec0": [
+    "0x4f9d080": [
       "Shared/Playcall/SplitSettingsAction.cs:114"
     ],
     "0x5cf9470": [
-      "Shared/Clock/GameLayouts.cs:19"
+      "Shared/Clock/GameLayouts.cs:64"
     ],
     "0x5cf98c0": [
+      "Shared/Clock/GameLayouts.cs:72",
+      "Shared/Clock/GameLayouts.cs:93"
+    ],
+    "0x5cfc800": [
+      "Shared/Clock/GameLayouts.cs:19"
+    ],
+    "0x5cfcc50": [
       "Shared/Clock/GameLayouts.cs:27",
       "Shared/Clock/GameLayouts.cs:48"
     ],
@@ -729,22 +764,35 @@
       "Shared/Clock/DynastyPlayClockAction.cs:200",
       "Shared/Clock/DynastyPlayClockAction.cs:211",
       "Shared/Clock/DynastyPlayClockAction.cs:319",
-      "Shared/Clock/GameLayouts.cs:48"
+      "Shared/Clock/GameLayouts.cs:48",
+      "Shared/Clock/GameLayouts.cs:93"
     ],
     "0x5d056d0": [
-      "Shared/Clock/GameLayouts.cs:45"
+      "Shared/Clock/GameLayouts.cs:90"
     ],
     "0x5d05ea0": [
+      "Shared/Clock/GameLayouts.cs:71",
+      "Shared/Clock/GameLayouts.cs:91"
+    ],
+    "0x5d061f0": [
+      "Shared/Clock/GameLayouts.cs:66",
+      "Shared/Clock/GameLayouts.cs:86"
+    ],
+    "0x5d08a60": [
+      "Shared/Clock/GameLayouts.cs:45"
+    ],
+    "0x5d09230": [
       "Shared/Clock/GameLayouts.cs:26",
       "Shared/Clock/GameLayouts.cs:46"
     ],
-    "0x5d061f0": [
+    "0x5d09580": [
       "Shared/Clock/GameLayouts.cs:21",
       "Shared/Clock/GameLayouts.cs:41"
     ],
     "0x5d0db10": [
       "Shared/Clock/ExtendedClock.cs:83",
-      "Shared/Clock/GameLayouts.cs:45"
+      "Shared/Clock/GameLayouts.cs:45",
+      "Shared/Clock/GameLayouts.cs:90"
     ],
     "0x5d0e2e0": [
       "Plugin/CombinedClockRuntime.cs:54",
@@ -756,7 +804,8 @@
       "Shared/Clock/DynastyPlayClockAction.cs:201",
       "Shared/Clock/DynastyPlayClockAction.cs:211",
       "Shared/Clock/ExtendedClock.cs:189",
-      "Shared/Clock/GameLayouts.cs:46"
+      "Shared/Clock/GameLayouts.cs:46",
+      "Shared/Clock/GameLayouts.cs:91"
     ],
     "0x5d0e630": [
       "Plugin/CombinedClockRuntime.cs:54",
@@ -768,16 +817,21 @@
       "Shared/Clock/DynastyPlayClockAction.cs:204",
       "Shared/Clock/DynastyPlayClockAction.cs:211",
       "Shared/Clock/ExtendedClock.cs:151",
-      "Shared/Clock/GameLayouts.cs:41"
+      "Shared/Clock/GameLayouts.cs:41",
+      "Shared/Clock/GameLayouts.cs:86"
     ],
-    "0x5d124b0": [
+    "0x5d15840": [
       "Plugin/ControllerSelect.cs:10",
       "Plugin/ControllerSelect.cs:19"
     ],
-    "0x5d124bf": [
+    "0x5d1584f": [
       "Plugin/ControllerSelectCode.cs:32"
     ],
     "0x5d879da": [
+      "Shared/Clock/GameLayouts.cs:70",
+      "Shared/Clock/GameLayouts.cs:89"
+    ],
+    "0x5d8ad6a": [
       "Shared/Clock/GameLayouts.cs:25",
       "Shared/Clock/GameLayouts.cs:44"
     ],
@@ -793,18 +847,25 @@
       "Shared/Clock/ExtendedClock.cs:59",
       "Shared/Clock/ExtendedClock.cs:59",
       "Shared/Clock/ExtendedClock.cs:84",
-      "Shared/Clock/GameLayouts.cs:44"
+      "Shared/Clock/GameLayouts.cs:44",
+      "Shared/Clock/GameLayouts.cs:89"
     ],
-    "0x5ff6190": [
+    "0x5ff9ef0": [
       "Plugin/CombinedClockRuntime.cs:62",
       "Plugin/DefensivePlayClock.cs:48",
       "Plugin/DefensivePlayClock.cs:49",
       "Plugin/DefensivePlayClock.cs:71"
     ],
     "0x64598d0": [
-      "Shared/Clock/GameLayouts.cs:22"
+      "Shared/Clock/GameLayouts.cs:67"
     ],
     "0x64598f0": [
+      "Shared/Clock/GameLayouts.cs:87"
+    ],
+    "0x645e420": [
+      "Shared/Clock/GameLayouts.cs:22"
+    ],
+    "0x645e440": [
       "Shared/Clock/GameLayouts.cs:42"
     ],
     "0x6461420": [
@@ -812,48 +873,66 @@
     ],
     "0x6461440": [
       "Shared/Clock/ExtendedClock.cs:130",
-      "Shared/Clock/GameLayouts.cs:42"
+      "Shared/Clock/GameLayouts.cs:42",
+      "Shared/Clock/GameLayouts.cs:87"
     ],
     "0x646d670": [
+      "Shared/Clock/GameLayouts.cs:68"
+    ],
+    "0x64721c0": [
       "Shared/Clock/GameLayouts.cs:23"
     ],
     "0x64751c0": [
       "Shared/Clock/DynastyPlayClockAction.cs:38"
     ],
-    "0x79976c0": [
+    "0x79976d0": [
+      "Shared/Clock/GameLayouts.cs:56",
+      "Shared/Clock/GameLayouts.cs:76"
+    ],
+    "0x79979ce": [
+      "Shared/Clock/GameLayouts.cs:77"
+    ],
+    "0x7997a9c": [
+      "Shared/Clock/GameLayouts.cs:78"
+    ],
+    "0x799c730": [
       "Shared/Playcall/SplitSettingsAction.cs:117"
     ],
-    "0x79976d0": [
+    "0x799c740": [
       "Shared/Clock/GameLayouts.cs:11",
       "Shared/Clock/GameLayouts.cs:31",
       "Shared/Playcall/SplitSettingsAction.cs:109",
       "Shared/Playcall/SplitSettingsAction.cs:125"
     ],
-    "0x79979ce": [
+    "0x799ca3e": [
       "Shared/Clock/GameLayouts.cs:32",
       "Shared/Playcall/SplitSettingsAction.cs:127",
       "Shared/Playcall/SplitSettingsAction.cs:180"
     ],
-    "0x79979d0": [
+    "0x799ca40": [
       "Shared/Playcall/SplitSettingsAction.cs:105",
       "Shared/Playcall/SplitSettingsAction.cs:145",
       "Shared/Playcall/SplitSettingsAction.cs:317"
     ],
-    "0x79979e0": [
+    "0x799ca50": [
       "Plugin/GameSettingsMenuRows.cs:28",
       "Shared/Playcall/SplitHookCode.cs:278"
     ],
-    "0x7997a28": [
+    "0x799ca98": [
       "Plugin/GameSettingsMenuRows.cs:27",
       "Shared/Playcall/SplitHookCode.cs:277"
     ],
-    "0x7997a9c": [
+    "0x799cb0c": [
       "Shared/Clock/DynastyPlayClockAction.cs:110",
       "Shared/Clock/GameLayouts.cs:33",
       "Shared/Playcall/SplitSettingsAction.cs:132",
       "Shared/Playcall/SplitSettingsAction.cs:225"
     ],
     "0x799faa0": [
+      "Shared/Clock/GameLayouts.cs:58",
+      "Shared/Clock/GameLayouts.cs:81"
+    ],
+    "0x79a4b10": [
       "Plugin/CombinedClockRuntime.cs:47",
       "Plugin/GameSettingsMenuRows.cs:23",
       "Plugin/GameSettingsMenuRows.cs:24",
@@ -869,34 +948,46 @@
       "Shared/Playcall/SplitSettingsAction.cs:110"
     ],
     "0x79a5cc0": [
+      "Shared/Clock/GameLayouts.cs:57"
+    ],
+    "0x79a5d53": [
+      "Shared/Clock/GameLayouts.cs:79"
+    ],
+    "0x79a76d0": [
+      "Shared/Clock/DynastyPlayClockAction.cs:26",
+      "Shared/Clock/DynastyPlayClockAction.cs:118",
+      "Shared/Clock/GameLayouts.cs:31",
+      "Shared/Clock/GameLayouts.cs:76"
+    ],
+    "0x79a79ce": [
+      "Shared/Clock/DynastyPlayClockAction.cs:119",
+      "Shared/Clock/DynastyPlayClockAction.cs:224",
+      "Shared/Clock/GameLayouts.cs:32",
+      "Shared/Clock/GameLayouts.cs:77"
+    ],
+    "0x79a7a9c": [
+      "Shared/Clock/DynastyPlayClockAction.cs:19",
+      "Shared/Clock/GameLayouts.cs:33",
+      "Shared/Clock/GameLayouts.cs:78"
+    ],
+    "0x79a850d": [
+      "Shared/Clock/GameLayouts.cs:80"
+    ],
+    "0x79aad30": [
       "Shared/Clock/GameLayouts.cs:12",
       "Shared/Playcall/SplitSettingsAction.cs:112",
       "Shared/Playcall/SplitSettingsAction.cs:134"
     ],
-    "0x79a5d53": [
+    "0x79aadc3": [
       "Shared/Clock/GameLayouts.cs:34",
       "Shared/Playcall/SplitSettingsAction.cs:135",
       "Shared/Playcall/SplitSettingsAction.cs:146",
       "Shared/Playcall/SplitSettingsAction.cs:226"
     ],
-    "0x79a5d61": [
+    "0x79aadd1": [
       "Shared/Playcall/SplitHookCode.cs:289"
     ],
-    "0x79a76d0": [
-      "Shared/Clock/DynastyPlayClockAction.cs:26",
-      "Shared/Clock/DynastyPlayClockAction.cs:118",
-      "Shared/Clock/GameLayouts.cs:31"
-    ],
-    "0x79a79ce": [
-      "Shared/Clock/DynastyPlayClockAction.cs:119",
-      "Shared/Clock/DynastyPlayClockAction.cs:224",
-      "Shared/Clock/GameLayouts.cs:32"
-    ],
-    "0x79a7a9c": [
-      "Shared/Clock/DynastyPlayClockAction.cs:19",
-      "Shared/Clock/GameLayouts.cs:33"
-    ],
-    "0x79a850d": [
+    "0x79ad57d": [
       "Plugin/PracticeInjuries.cs:102",
       "Shared/Clock/GameLayouts.cs:35",
       "Shared/Playcall/SplitHookCode.cs:286",
@@ -906,33 +997,36 @@
       "Plugin/CombinedClockRuntime.cs:22",
       "Shared/Clock/DynastyPlayClockAction.cs:28",
       "Shared/Clock/DynastyPlayClockAction.cs:275",
-      "Shared/Clock/GameLayouts.cs:36"
+      "Shared/Clock/GameLayouts.cs:36",
+      "Shared/Clock/GameLayouts.cs:81"
     ],
     "0x79b5cc0": [
       "Shared/Clock/DynastyPlayClockAction.cs:27"
     ],
     "0x79b5d53": [
       "Shared/Clock/DynastyPlayClockAction.cs:19",
-      "Shared/Clock/GameLayouts.cs:34"
+      "Shared/Clock/GameLayouts.cs:34",
+      "Shared/Clock/GameLayouts.cs:79"
     ],
     "0x79b850d": [
       "Shared/Clock/DynastyPlayClockAction.cs:300",
-      "Shared/Clock/GameLayouts.cs:35"
+      "Shared/Clock/GameLayouts.cs:35",
+      "Shared/Clock/GameLayouts.cs:80"
     ],
-    "0x7a9ac80": [
+    "0x7aa0300": [
       "Plugin/ControllerSelect.cs:11",
       "Plugin/ControllerSelect.cs:16"
     ],
-    "0x7b42200": [
+    "0x7b47a30": [
       "Plugin/FormationSubsBindings.cs:30"
     ],
-    "0x7b431c0": [
+    "0x7b489f0": [
       "Plugin/FormationSubsBindings.cs:29"
     ],
-    "0x7b43251": [
+    "0x7b48a81": [
       "Plugin/FormationSubsPreview.cs:12"
     ],
-    "0x7b5f6a0": [
+    "0x7b64ed0": [
       "Plugin/FormationSubsBindings.cs:28",
       "Plugin/FormationSubsNative.cs:36",
       "Plugin/FormationSubsNative.cs:80",
@@ -940,6 +1034,9 @@
       "Plugin/FormationSubsPreview.cs:44"
     ],
     "0x7ee5be0": [
+      "Shared/Clock/GameLayouts.cs:74"
+    ],
+    "0x7eeb440": [
       "Shared/Clock/GameLayouts.cs:29",
       "Shared/Playcall/SplitSettingsAction.cs:118"
     ],
@@ -947,119 +1044,129 @@
       "Shared/Clock/DynastyPlayClockAction.cs:44"
     ],
     "0x7f338d0": [
+      "Shared/Clock/GameLayouts.cs:60"
+    ],
+    "0x7f39130": [
       "Shared/Clock/GameLayouts.cs:15"
     ],
     "0x7f433a0": [
       "Shared/Clock/DynastyPlayClockAction.cs:30"
     ],
     "0x7f440a0": [
+      "Shared/Clock/GameLayouts.cs:61"
+    ],
+    "0x7f49900": [
       "Shared/Clock/GameLayouts.cs:16"
     ],
     "0x7f53b60": [
       "Shared/Clock/DynastyPlayClockAction.cs:31"
     ],
-    "0x7fae6c0": [
+    "0x7fb3f20": [
       "Plugin/ControllerSelect.cs:10",
       "Plugin/ControllerSelect.cs:15"
     ],
-    "0x7fc9d00": [
+    "0x7fcf560": [
       "Plugin/FormationSubsBindings.cs:7"
     ],
-    "0x7fc9d2b": [
+    "0x7fcf58b": [
       "Plugin/FormationSubsCode.cs:32"
     ],
-    "0x7fc9d60": [
+    "0x7fcf5c0": [
       "Plugin/FormationSubsBindings.cs:9"
     ],
-    "0x7fc9d92": [
+    "0x7fcf5f2": [
       "Plugin/FormationSubsCode.cs:27",
       "Plugin/FormationSubsNames.cs:7"
     ],
-    "0x7fcfd50": [
+    "0x7fd55b0": [
       "Plugin/FormationSubsBindings.cs:22"
     ],
-    "0x7fdd1d0": [
+    "0x7fe2a30": [
       "Plugin/FormationSubsBindings.cs:6"
     ],
-    "0x7fdd27f": [
+    "0x7fe2adf": [
       "Plugin/FormationSubsCode.cs:27"
     ],
-    "0x7fe30c0": [
+    "0x7fe8920": [
       "Plugin/FormationSubsBindings.cs:8"
     ],
-    "0x8000060": [
+    "0x80058c0": [
       "Plugin/PersistenceController.cs:76",
       "Plugin/PersistenceController.cs:83"
     ],
-    "0x8152320": [
+    "0x8157b60": [
       "Plugin/PracticeInjuryBindings.cs:11"
     ],
-    "0x8152926": [
+    "0x8158166": [
       "Plugin/PracticeInjuryBindings.cs:4"
     ],
-    "0x828ddb0": [
+    "0x8293670": [
       "Plugin/PracticeInjuryBindings.cs:5",
       "Plugin/PracticeInjuryBindings.cs:10"
     ],
-    "0x828edf0": [
+    "0x82946b0": [
       "Plugin/PracticeInjuryBindings.cs:9"
     ],
-    "0x828f0e3": [
+    "0x82949a3": [
       "Plugin/PracticeInjuryBindings.cs:4"
     ],
-    "0x828f2ef": [
+    "0x8294baf": [
       "Plugin/PracticeInjuryBindings.cs:4"
     ],
-    "0x845a050": [
+    "0x845f8f0": [
       "Shared/Playcall/SplitSettingsAction.cs:116"
     ],
-    "0x86b5cd0": [
+    "0x86bb580": [
       "Shared/Playcall/SplitSettingsAction.cs:111"
     ],
-    "0x887b329": [
+    "0x8880a99": [
       "Plugin/PracticeInjuryBindings.cs:12"
     ],
-    "0x887b6bd": [
+    "0x8880e2d": [
       "Plugin/PracticeInjuryBindings.cs:13"
     ],
-    "0x887b700": [
+    "0x8880e70": [
       "Plugin/PracticeInjuryBindings.cs:5"
     ],
-    "0x9136520": [
+    "0x91433a0": [
       "Plugin/ControllerSelect.cs:18",
       "Plugin/ControllerSelectCode.cs:58"
     ],
     "0xac9aed0": [
       "Shared/Clock/DynastyPlayClockAction.cs:296",
       "Shared/Clock/DynastyPlayClockAction.cs:304",
-      "Shared/Clock/GameLayouts.cs:38"
+      "Shared/Clock/GameLayouts.cs:38",
+      "Shared/Clock/GameLayouts.cs:83"
     ],
     "0xad960f0": [
+      "Shared/Clock/GameLayouts.cs:83"
+    ],
+    "0xada34e0": [
       "Plugin/PracticeInjuries.cs:100",
       "Shared/Clock/GameLayouts.cs:38",
       "Shared/Playcall/SplitHookCode.cs:279",
       "Shared/Playcall/SplitHookCode.cs:282"
     ],
-    "0xad964e4": [
+    "0xada38d4": [
       "Plugin/FormationSubsPreview.cs:39",
       "Plugin/FormationSubsPreview.cs:107"
     ],
-    "0xadabe0c": [
+    "0xadb91ec": [
       "Plugin/DefensivePlayClock.cs:82"
     ],
-    "0xb2e82e0": [
+    "0xb2f59b0": [
       "Plugin/FormationSubsNames.cs:9",
       "Plugin/FormationSubsNames.cs:40",
       "Plugin/FormationSubsNative.cs:35",
       "Plugin/FormationSubsNative.cs:79",
       "Plugin/FormationSubsPreview.cs:89"
     ],
-    "0xb32a3b0": [
+    "0xb337ab8": [
       "Plugin/ControllerSelectCode.cs:12",
       "Plugin/ControllerSelectCode.cs:42",
       "Plugin/ControllerSelectCode.cs:56"
     ],
-    "0xb3324d0": [
+    "0xb33fbd0": [
       "Plugin/FormationSubsNative.cs:39",
       "Plugin/FormationSubsNative.cs:40",
       "Plugin/FormationSubsNative.cs:41",
@@ -1068,45 +1175,49 @@
       "Plugin/FormationSubsNative.cs:108",
       "Plugin/FormationSubsPreview.cs:71"
     ],
-    "0xb4dbab8": [
+    "0xb4e95f8": [
       "Plugin/FormationSubsCode.cs:52",
       "Plugin/FormationSubsPreview.cs:60",
       "Plugin/PracticeInjuries.cs:40"
     ],
-    "0xb5757a8": [
+    "0xb5832e8": [
       "Plugin/FormationSubsNative.cs:37",
       "Plugin/FormationSubsNative.cs:109"
     ],
     "0xb67e30c": [
       "Shared/Clock/DynastyPlayClockAction.cs:133",
-      "Shared/Clock/GameLayouts.cs:53"
+      "Shared/Clock/GameLayouts.cs:53",
+      "Shared/Clock/GameLayouts.cs:98"
     ],
     "0xb77929c": [
+      "Shared/Clock/GameLayouts.cs:98"
+    ],
+    "0xb786d7c": [
       "Shared/Clock/GameLayouts.cs:53"
     ],
-    "0xbaa8938": [
+    "0xbab6698": [
       "Plugin/FormationSubsCode.cs:47",
       "Plugin/FormationSubsPreview.cs:55",
       "Plugin/PracticeInjuries.cs:35"
     ],
-    "0xbacecd8": [
+    "0xbadca18": [
       "Plugin/ControllerSelect.cs:11"
     ],
-    "0xbae21b8": [
+    "0xbaefef8": [
       "Plugin/FormationSubsNative.cs:36",
       "Plugin/FormationSubsNative.cs:80",
       "Plugin/FormationSubsPreview.cs:16"
     ],
-    "0xbce9a78": [
+    "0xbcf77f8": [
       "Plugin/FormationSubsCode.cs:50",
       "Plugin/FormationSubsPreview.cs:58",
       "Plugin/PracticeInjuries.cs:38"
     ],
-    "0xbd0d258": [
+    "0xbd1afd8": [
       "Plugin/FormationSubsCode.cs:59",
       "Plugin/FormationSubsPreview.cs:67"
     ],
-    "0xbd0d2f8": [
+    "0xbd1b078": [
       "Plugin/FormationSubsCode.cs:56",
       "Plugin/FormationSubsPreview.cs:64"
     ],
@@ -1117,9 +1228,13 @@
       "Shared/Clock/ExtendedClock.cs:101",
       "Shared/Clock/ExtendedClock.cs:134",
       "Shared/Clock/ExtendedClock.cs:165",
-      "Shared/Clock/GameLayouts.cs:49"
+      "Shared/Clock/GameLayouts.cs:49",
+      "Shared/Clock/GameLayouts.cs:94"
     ],
     "0xd9eb808": [
+      "Shared/Clock/GameLayouts.cs:94"
+    ],
+    "0xd9fd898": [
       "Plugin/ControllerSelectCode.cs:7",
       "Plugin/ControllerSelectCode.cs:23",
       "Plugin/ControllerSelectCode.cs:38",
@@ -1136,21 +1251,21 @@
       "Shared/Clock/GameLayouts.cs:49",
       "Shared/Playcall/SplitHookCode.cs:290"
     ],
-    "0xda1dda0": [
+    "0xda2fe40": [
       "Plugin/FormationSubsNative.cs:37",
       "Plugin/FormationSubsNative.cs:109",
       "Plugin/FormationSubsPreview.cs:14"
     ],
-    "0xdaa6758": [
+    "0xdab87d8": [
       "Plugin/GameSettingsMenuRows.cs:9"
     ],
-    "0xdaa6768": [
+    "0xdab87e8": [
       "Plugin/GameSettingsMenuRows.cs:12"
     ],
-    "0xdaa6798": [
+    "0xdab8818": [
       "Plugin/GameSettingsMenuRows.cs:13"
     ],
-    "0xdb06d40": [
+    "0xdb18f50": [
       "Plugin/GameSettingsMenuRows.cs:11"
     ],
     "0xe1963d0": [
@@ -1159,7 +1274,8 @@
       "Shared/Clock/ExtendedClock.cs:106",
       "Shared/Clock/ExtendedClock.cs:139",
       "Shared/Clock/ExtendedClock.cs:169",
-      "Shared/Clock/GameLayouts.cs:51"
+      "Shared/Clock/GameLayouts.cs:51",
+      "Shared/Clock/GameLayouts.cs:96"
     ],
     "0xe1963d8": [
       "Shared/Clock/DynastyPlayClockAction.cs:355",
@@ -1167,24 +1283,35 @@
       "Shared/Clock/ExtendedClock.cs:107",
       "Shared/Clock/ExtendedClock.cs:140",
       "Shared/Clock/ExtendedClock.cs:170",
-      "Shared/Clock/GameLayouts.cs:52"
+      "Shared/Clock/GameLayouts.cs:52",
+      "Shared/Clock/GameLayouts.cs:97"
     ],
     "0xe1963e0": [
       "Shared/Clock/DynastyPlayClockAction.cs:211",
       "Shared/Clock/DynastyPlayClockAction.cs:318",
       "Shared/Clock/DynastyPlayClockAction.cs:351",
-      "Shared/Clock/GameLayouts.cs:40"
+      "Shared/Clock/GameLayouts.cs:40",
+      "Shared/Clock/GameLayouts.cs:85"
     ],
     "0xe2cf3e0": [
-      "Shared/Clock/GameLayouts.cs:51"
+      "Shared/Clock/GameLayouts.cs:96"
     ],
     "0xe2cf3e8": [
-      "Shared/Clock/GameLayouts.cs:52"
+      "Shared/Clock/GameLayouts.cs:97"
     ],
     "0xe2cf3f0": [
+      "Shared/Clock/GameLayouts.cs:85"
+    ],
+    "0xe2e22e0": [
+      "Shared/Clock/GameLayouts.cs:51"
+    ],
+    "0xe2e22e8": [
+      "Shared/Clock/GameLayouts.cs:52"
+    ],
+    "0xe2e22f0": [
       "Shared/Clock/GameLayouts.cs:40"
     ],
-    "0xe2d3918": [
+    "0xe2e6818": [
       "Plugin/FormationSubsCode.cs:62",
       "Plugin/FormationSubsNames.cs:14",
       "Plugin/FormationSubsPreview.cs:21",
@@ -1197,13 +1324,17 @@
       "Shared/Clock/ExtendedClock.cs:102",
       "Shared/Clock/ExtendedClock.cs:135",
       "Shared/Clock/ExtendedClock.cs:166",
-      "Shared/Clock/GameLayouts.cs:50"
+      "Shared/Clock/GameLayouts.cs:50",
+      "Shared/Clock/GameLayouts.cs:95"
     ],
-    "0xf3da7d0": [
+    "0xf3ed7e0": [
       "Plugin/ControllerSelectCode.cs:17",
       "Plugin/ControllerSelectCode.cs:43"
     ],
     "0xf3fddbc": [
+      "Shared/Clock/GameLayouts.cs:95"
+    ],
+    "0xf410dd0": [
       "Plugin/ControllerSelectCode.cs:8",
       "Plugin/ControllerSelectCode.cs:24",
       "Plugin/ControllerSelectCode.cs:39",
@@ -1219,11 +1350,11 @@
       "Shared/Clock/GameLayouts.cs:50",
       "Shared/Playcall/SplitHookCode.cs:291"
     ],
-    "0xf54fa00": [
+    "0xf562ef0": [
       "Plugin/ControllerSelectCode.cs:10",
       "Plugin/ControllerSelectCode.cs:53"
     ],
-    "0xf55c998": [
+    "0xf56fe88": [
       "Plugin/DynastyClockNative.cs:21",
       "Plugin/DynastyClockNative.cs:49",
       "Plugin/DynastyClockNative.cs:66",
@@ -1236,7 +1367,7 @@
       "Shared/Playcall/SplitHookCode.cs:283",
       "Shared/Playcall/SplitHookCode.cs:292"
     ],
-    "0xf63f9f0": [
+    "0xf652ee0": [
       "Plugin/ControllerSelectCode.cs:9",
       "Plugin/ControllerSelectCode.cs:25",
       "Plugin/ControllerSelectCode.cs:40",
@@ -1251,39 +1382,43 @@
       "Shared/Clock/ExtendedClock.cs:103",
       "Shared/Clock/ExtendedClock.cs:136",
       "Shared/Clock/ExtendedClock.cs:167",
-      "Shared/Clock/GameLayouts.cs:47"
+      "Shared/Clock/GameLayouts.cs:47",
+      "Shared/Clock/GameLayouts.cs:92"
     ],
-    "0xf85f120": [
+    "0xf85f308": [
+      "Shared/Clock/GameLayouts.cs:92"
+    ],
+    "0xf879380": [
       "Plugin/ControllerSelectCode.cs:11",
       "Plugin/ControllerSelectCode.cs:41",
       "Plugin/ControllerSelectCode.cs:55"
     ],
-    "0xf85f308": [
+    "0xf879568": [
       "Shared/Clock/GameLayouts.cs:47"
     ],
-    "0xf85f5f0": [
+    "0xf879850": [
       "Plugin/ControllerSelectCode.cs:16",
       "Plugin/ControllerSelectCode.cs:26"
     ],
-    "0xf85f700": [
+    "0xf879960": [
       "Plugin/ControllerSelectCode.cs:13",
       "Plugin/ControllerSelectCode.cs:28"
     ],
-    "0xf8b3ba0": [
+    "0xf8cde00": [
       "Plugin/DefensivePlayClock.cs:25",
       "Plugin/DefensivePlayClock.cs:84",
       "Plugin/DiagnosticLog.cs:119"
     ],
-    "0xfa519b8": [
+    "0xfa6c3f8": [
       "Plugin/FormationSubsCode.cs:46",
       "Plugin/FormationSubsPreview.cs:54",
       "Plugin/PracticeInjuries.cs:34"
     ],
-    "0xfa5b900": [
+    "0xfa76350": [
       "Plugin/ControllerSelectCode.cs:30",
       "Plugin/ControllerSelectCode.cs:54"
     ],
-    "0xfa5ea78": [
+    "0xfa794c8": [
       "Plugin/FormationSubsPreview.cs:15"
     ],
     "0x10000000": [

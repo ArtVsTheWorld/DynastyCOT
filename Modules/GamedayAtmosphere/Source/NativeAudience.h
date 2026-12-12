@@ -22,16 +22,16 @@ struct CaptureTrace {
 // layouts disable only the new turnout model, not ordinary native gameplay.
 inline bool bindingsReady(A image){
     Reader r{image};A name=0;int ordinal=-1;
-    return r.value(image+0xbdd3038,name)&&sustained::named(name,"TeamSeasonStats")&&r.value(image+0xbdd3030,ordinal)&&ordinal==0x184&&
-        r.value(image+0xbdc5188,name)&&sustained::named(name,"LeagueData")&&r.value(image+0xbdc5180,ordinal)&&ordinal==0&&
-        r.value(image+0xbdc5198,name)&&sustained::named(name,"LeagueHistoryManager")&&r.value(image+0xbdc5190,ordinal)&&ordinal==1&&
-        r.value(image+0xbde11f8,name)&&sustained::named(name,"Dynasty")&&r.value(image+0xbde11f0,ordinal)&&ordinal==0&&
-        r.value(image+0xbded468,name)&&sustained::named(name,"League")&&r.value(image+0xbded460,ordinal)&&ordinal==0x1b&&
-        r.value(image+0xbdd2078,name)&&sustained::named(name,"IsTeamBuilder")&&r.value(image+0xbdd2070,ordinal)&&ordinal==0x88&&
-        r.value(image+0xbded478,name)&&sustained::named(name,"LeagueID")&&r.value(image+0xbded470,ordinal)&&ordinal==0x1c&&
-        r.value(image+0xbdeec28,name)&&sustained::named(name,"WINS")&&r.value(image+0xbdeec20,ordinal)&&ordinal==57&&
-        r.value(image+0xbdee9f8,name)&&sustained::named(name,"LOSSES")&&r.value(image+0xbdee9f0,ordinal)&&ordinal==22&&
-        r.value(image+0xbdeebe8,name)&&sustained::named(name,"TIES")&&r.value(image+0xbdeebe0,ordinal)&&ordinal==53;
+    return r.value(image+0xbde0d88,name)&&sustained::named(name,"TeamSeasonStats")&&r.value(image+0xbde0d80,ordinal)&&ordinal==0x184&&
+        r.value(image+0xbdd2ed8,name)&&sustained::named(name,"LeagueData")&&r.value(image+0xbdd2ed0,ordinal)&&ordinal==0&&
+        r.value(image+0xbdd2ee8,name)&&sustained::named(name,"LeagueHistoryManager")&&r.value(image+0xbdd2ee0,ordinal)&&ordinal==1&&
+        r.value(image+0xbdeef58,name)&&sustained::named(name,"Dynasty")&&r.value(image+0xbdeef50,ordinal)&&ordinal==0&&
+        r.value(image+0xbdfb1c8,name)&&sustained::named(name,"League")&&r.value(image+0xbdfb1c0,ordinal)&&ordinal==0x1b&&
+        r.value(image+0xbddfdc8,name)&&sustained::named(name,"IsTeamBuilder")&&r.value(image+0xbddfdc0,ordinal)&&ordinal==0x88&&
+        r.value(image+0xbdfb1d8,name)&&sustained::named(name,"LeagueID")&&r.value(image+0xbdfb1d0,ordinal)&&ordinal==0x1c&&
+        r.value(image+0xbdfc988,name)&&sustained::named(name,"WINS")&&r.value(image+0xbdfc980,ordinal)&&ordinal==57&&
+        r.value(image+0xbdfc758,name)&&sustained::named(name,"LOSSES")&&r.value(image+0xbdfc750,ordinal)&&ordinal==22&&
+        r.value(image+0xbdfc948,name)&&sustained::named(name,"TIES")&&r.value(image+0xbdfc940,ordinal)&&ordinal==53;
 }
 inline bool sameRecord(const Reader& r,A left,A right){
     A a=0,b=0;int ar=-1,br=-1;

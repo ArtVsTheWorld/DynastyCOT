@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DEFS={
  'BeyondTheField':('DynastyEnhancer','Beyond the Field','1.0.24','DynastyEnhancer.LaunchAction',['DynastyEnhancer.dll','PlayerAnalytics.dll']),
  'ExtraSettings':('ExtraDynastySettings','Extra Settings','0.2.12','OfflineDynastySettings.CombinedSettingsAction',['OfflineDynastySettings.dll','DynastyPlayClock.dll','OfflinePlaycall.dll']),
- 'ExpandedPractice':('DrivePractice','Expanded Practice','0.8.24','SituationalPractice.PracticeAction',['SituationalPractice.dll']),
+ 'ExpandedPractice':('DrivePractice','Expanded Practice','0.8.29','SituationalPractice.PracticeAction',['SituationalPractice.dll']),
 }
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def build_social(work,inputs):
@@ -101,7 +101,7 @@ def main():
    sources.append(emit('ExpectedRuntime.cs','namespace OfflineDynastySettings {internal static class ExpectedRuntime {internal const string Hash="'+sha(helper)+'";}}'))
   else:
    src=ROOT/'Modules/DrivePractice/Plugin';sources=[src/file for file in ['PracticeAction.cs','RuntimeFiles.cs','Diagnostics.cs']];additional=[]
-   helper_sources=[src/x for x in ['DriveEngine.cs','NativeRuntime.cs','NativeCompatibility.cs','DynastyControllerCompatibility.cs','NativeDrivePolicy.cs','PracticeRunner.cs','SessionStats.cs','DefenseChoice.cs','Diagnostics.cs']]+[ROOT/'Core/UserStorage.cs']
+   helper_sources=[src/x for x in ['DriveEngine.cs','NativeRuntime.cs','DynastyMiniGames.cs','PreseasonPractice.cs','PracticeTime.cs','NativeCompatibility.cs','DynastyControllerCompatibility.cs','NativeDrivePolicy.cs','PracticeRunner.cs','SessionStats.cs','DefenseChoice.cs','Diagnostics.cs']]+[ROOT/'Core/UserStorage.cs']
    helper=work/'ExpandedPractice.Runtime.exe'
    subprocess.run([str(Path(r'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe')),'/nologo','/target:winexe','/platform:x64','/optimize+','/define:COT_BRANDED_RUNTIME','/reference:System.IO.Compression.dll','/out:'+str(helper),*(str(x) for x in helper_sources)],check=True)
    payload['Plugins/SituationalPractice/ExpandedPractice.Runtime.exe']=helper.read_bytes()

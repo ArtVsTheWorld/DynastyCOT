@@ -1,3 +1,5 @@
+> **FB MM / December game update:** native Game DLL editions are available from [Beyond the Field](https://github.com/ArtVsTheWorld/BeyondTheField/releases), [Gameday Atmosphere](https://github.com/ArtVsTheWorld/DynamicGamedayAtmosphere/releases), [Extra Settings](https://github.com/ArtVsTheWorld/offline-dynasty-settings/releases) and [Expanded Practice](https://github.com/ArtVsTheWorld/drive-based-practice/releases). Import through FB MM **Game DLLs**. The existing collection installer and older MMC releases are separate; this pass does not update the installer.
+
 # Dynasty COT by Ace
 
 **Want one feature? Download its standalone ZIP. Want several? Use the Dynasty COT installer.**

@@ -187,7 +187,7 @@ std::array<std::atomic<unsigned>,2> gridUiAttached{};
 resume::Cache resumeCache;
 using ClassRows=void(__fastcall*)(void*,void*,int,int,void*);
 ClassRows originalClassRows=nullptr;bool classRowsInstalled=false;
-constexpr uintptr_t classTableRva=0xbacd608,classRowsRva=0x7a88d60,classKeyRva=0x7a89210,classParseRva=0x376f760;
+constexpr uintptr_t classTableRva=0xbadb3a0,classRowsRva=0x7a8f380,classKeyRva=0x7a8f830,classParseRva=0x3772e40;
 std::atomic<unsigned> classGridChanges{0};
 using RosterColumns=void(__fastcall*)(void*,void*,int);
 using GridClose=void(__fastcall*)(void*,int);
@@ -196,44 +196,44 @@ RosterColumns originalRosterColumns=nullptr;GridClose originalGridClose=nullptr;
 bool rosterColumnsInstalled=false,gridCloseInstalled=false,rosterPlayerInstalled=false;
 std::atomic<uint64_t> ratingGridState{0};std::atomic<unsigned> rosterCells{0},rosterPanels{0};
 std::atomic<unsigned> rosterColumnCalls{0};
-constexpr uintptr_t rosterColumnsTable=0xbaa7858,rosterColumnsRva=0x78ef7d0,gridCloseRva=0x7a88d20,rosterPlayerTable=0xbab1860,rosterPlayerRva=0x7947340;
+constexpr uintptr_t rosterColumnsTable=0xbab5540,rosterColumnsRva=0x78f2380,gridCloseRva=0x7a8f340,rosterPlayerTable=0xbabf7a0,rosterPlayerRva=0x795a380;
 struct PlayerBinding{uintptr_t table,slot,rva;const char* prefix;playerfog::Surface surface;};
 constexpr PlayerBinding playerBindings[]={
-    {0xbab1ac8,0x228,0x7956050,"405553565741554156488d6c24c84881ec38010000488b05d4c713064833c448",playerfog::Surface::TopAttributes},
-    {0xbab0e00,0xc0,0x793d950,"48895c240855565741564157488d6c24c94881ec900000004c8bf24c8bf9e8ed",playerfog::Surface::Comparison},
-    {0xbac4df0,0xb8,0x7a0f3b0,"405557415441564157488d6c24c94881ec00010000488b05743408064833c448",playerfog::Surface::PlaycallSubstitution},
-    {0xbab5718,0xd0,0x796ef20,"48894c24085553565741554157488d6c24d14881ecf8000000498bd84c8bfa48",playerfog::Surface::RosterNIL},
-    {0xc74ed78,0x28,0xa0b6170,"48895c24085556574154415541564157488dac2420faffff4881ec2007000048",playerfog::Surface::ContextPlayer},
-    {0xbab5b10,0x40,0x7975d00,"488bc448894808554156488d68b84881ec38010000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL},
-    {0xc7522c8,0x38,0xa0de040,"405553574156488d6c24c14881ec88000000498bd8488bfa4c8bf1e800c2e2f9",playerfog::Surface::RosterNIL},
-    {0xc74fd70,0x58,0xa0c0450,"4c8944241848894c2408555357415441554156488d6c24d14881ecd80000004d",playerfog::Surface::RosterNIL},
-    {0xc751ea0,0x58,0xa0daa20,"488bc448894808554157488d68b84881ec38010000488958e84c8bfa488970e0",playerfog::Surface::RosterNIL},
-    {0xc753aa0,0x38,0xa0f2e80,"48894c2408555356574154415541564157488d6c24f84881ec08010000498bf0",playerfog::Surface::RosterNIL},
-    {0xc754328,0x38,0xa0fa010,"488bc448894808554156488d68a14881ecc8000000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL}};
+    {0xbabf840,0x228,0x79589b0,"405553565741554156488d6c24c84881ec38010000488b05f4be14064833c448",playerfog::Surface::TopAttributes},
+    {0xbabeb48,0xc0,0x79429c0,"48895c240855565741564157488d6c24c94881ec900000004c8bf24c8bf9e8dd",playerfog::Surface::Comparison},
+    {0xbad28a8,0xb8,0x7a0d6a0,"405557415441564157488d6c24c94881ec00010000488b05047209064833c448",playerfog::Surface::PlaycallSubstitution},
+    {0xbac3478,0xd0,0x7973fa0,"48894c24085553565741554157488d6c24d14881ecf8000000498bd84c8bfa48",playerfog::Surface::RosterNIL},
+    {0xc75f878,0x28,0xa0c3000,"48895c24085556574154415541564157488dac2420faffff4881ec2007000048",playerfog::Surface::ContextPlayer},
+    {0xbac3870,0x40,0x797ad70,"488bc448894808554156488d68b84881ec38010000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL},
+    {0xc762dc8,0x38,0xa0eaed0,"405553574156488d6c24c14881ec88000000498bd8488bfa4c8bf1e8d028e2f9",playerfog::Surface::RosterNIL},
+    {0xc760870,0x58,0xa0cd2e0,"4c8944241848894c2408555357415441554156488d6c24d14881ecd80000004d",playerfog::Surface::RosterNIL},
+    {0xc7629a0,0x58,0xa0e78b0,"488bc448894808554157488d68b84881ec38010000488958e84c8bfa488970e0",playerfog::Surface::RosterNIL},
+    {0xc7645a0,0x38,0xa0ffd10,"48894c2408555356574154415541564157488d6c24f84881ec08010000498bf0",playerfog::Surface::RosterNIL},
+    {0xc764e28,0x38,0xa106ea0,"488bc448894808554156488d68a14881ecc8000000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL}};
 constexpr size_t playerBindingCount=sizeof(playerBindings)/sizeof(playerBindings[0]);
 std::array<DetailGetter,playerBindingCount> playerOriginal{};std::array<bool,playerBindingCount> playerInstalled{};std::array<std::atomic<unsigned>,playerBindingCount> playerCalls{};
 // These native wrappers take exactly one opaque key after the output pointer.
 // Keep the ABI separate from the four-argument roster/detail wrappers.
 using KeyedPlayerGetter=void*(__fastcall*)(void*,void**,void*);
 constexpr PlayerBinding keyedPlayerBindings[]={
-    {0xc7502f8,0x58,0xa0c51e0,"40555356574154415541564157488d6c24e84881ec180100004d8bf0488bda4c",playerfog::Surface::AnnualAwardsPlayer},
-    {0xc7502f8,0x60,0xa0c7250,"488bc448894808554157488d68b84881ec38010000488958e84c8bfa488970e0",playerfog::Surface::RosterNIL},
-    {0xc7502f8,0x68,0xa0c6410,"488bc448894808554156488d68a14881ecc8000000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL},
-    {0xbaa7858,0x80,0x78efb00,"488bc45557488d68884881ec68010000488958e8488bfa488970e04c8960d84c",playerfog::Surface::RosterNIL},
-    {0xbab13a8,0x48,0x7941540,"40555356574154415541564157488d6c24e14881ece80000004d8bf0488bf24c",playerfog::Surface::RosterNIL},
-    {0xbab13a8,0x50,0x7941e90,"40555356574154415541564157488d6c24e14881ece80000004d8bf0488bfa4c",playerfog::Surface::RosterNIL},
-    {0xbab58f8,0x68,0x7973570,"488bc448894808554156488d68a14881ecb8000000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL}};
+    {0xc760df8,0x58,0xa0d2070,"40555356574154415541564157488d6c24e84881ec180100004d8bf0488bda4c",playerfog::Surface::AnnualAwardsPlayer},
+    {0xc760df8,0x60,0xa0d40e0,"488bc448894808554157488d68b84881ec38010000488958e84c8bfa488970e0",playerfog::Surface::RosterNIL},
+    {0xc760df8,0x68,0xa0d32a0,"488bc448894808554156488d68a14881ecc8000000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL},
+    {0xbab5540,0x80,0x78f26b0,"488bc45557488d68884881ec68010000488958e8488bfa488970e04c8960d84c",playerfog::Surface::RosterNIL},
+    {0xbabed10,0x48,0x7945bd0,"40555356574154415541564157488d6c24e14881ece80000004d8bf0488bf24c",playerfog::Surface::RosterNIL},
+    {0xbabed10,0x50,0x7946520,"40555356574154415541564157488d6c24e14881ece80000004d8bf0488bfa4c",playerfog::Surface::RosterNIL},
+    {0xbac3640,0x68,0x79785e0,"488bc448894808554156488d68a14881ecb8000000488958e84c8bf2488970e0",playerfog::Surface::RosterNIL}};
 constexpr size_t keyedPlayerBindingCount=sizeof(keyedPlayerBindings)/sizeof(keyedPlayerBindings[0]);
 std::array<KeyedPlayerGetter,keyedPlayerBindingCount> keyedPlayerOriginal{};std::array<bool,keyedPlayerBindingCount> keyedPlayerInstalled{};std::array<std::atomic<unsigned>,keyedPlayerBindingCount> keyedPlayerCalls{};
 using PlayerMap=void(__fastcall*)(void*,void*);
 struct MapBinding{uintptr_t slot,rva;const char* prefix;const char* ratingKey;};
 constexpr MapBinding mapBindings[]={
-    {0x58,0x794ba90,"48896c24104889742418574883ec50488bb118040000488bfa488be94885f60f","overall"},
-    {0x118,0x7951610,"48896c2420565741564883ec70488b051c1214064833c44889442468488be948","Overall"}};
+    {0x58,0x79508c0,"48896c24104889742418574883ec50488bb118040000488bfa488be94885f60f","overall"},
+    {0x118,0x7956440,"48896c2420565741564883ec70488b056ce414064833c44889442468488be948","Overall"}};
 std::array<PlayerMap,2> mapOriginal{};std::array<bool,2> mapInstalled{};std::array<std::atomic<unsigned>,2> mapCalls{};
 using PlayerAbilities=void*(__fastcall*)(void*,void**,bool);
 PlayerAbilities originalAbilities=nullptr;bool abilitiesInstalled=false;std::atomic<unsigned> abilityCalls{0};
-constexpr uintptr_t abilitiesTable=0xbab1ac8,abilitiesSlot=0xa0,abilitiesRva=0x794d290;
+constexpr uintptr_t abilitiesTable=0xbabf840,abilitiesSlot=0xa0,abilitiesRva=0x79520c0;
 constexpr std::array<unsigned char,32> abilitiesPrefix={0x44,0x88,0x44,0x24,0x18,0x48,0x89,0x54,0x24,0x10,0x48,0x89,0x4c,0x24,0x08,0x55,0x53,0x56,0x41,0x54,0x41,0x56,0x41,0x57,0x48,0x8d,0x6c,0x24,0x88,0x48,0x81,0xec};
 using ScriptSetup=uintptr_t(__fastcall*)(void*,void*,uintptr_t,uintptr_t,uintptr_t);
 ScriptSetup originalScriptSetup=nullptr;bool notesSetupInstalled=false;
@@ -252,10 +252,10 @@ PresentationDestroy destroyPresentationValue=nullptr;
 PresentationEnvironment presentationEnvironment=nullptr;
 bool presentationInstalled=false;std::atomic<unsigned> presentationChanges{0};
 std::atomic<bool> notesAttachmentFailed{false};
-constexpr uintptr_t scriptSetupRva=0x7c368e0,scriptTableRva=0xbc42f88,scriptSetupSlot=0xc8;
+constexpr uintptr_t scriptSetupRva=0x7c3c110,scriptTableRva=0xbc50ce8,scriptSetupSlot=0xc8;
 constexpr std::array<unsigned char,24> scriptSetupPrefix={0x48,0x89,0x5c,0x24,0x10,0x48,0x89,0x6c,0x24,0x18,0x48,0x89,0x74,0x24,0x20,0x57,0x41,0x56,0x41,0x57,0x48,0x83,0xec,0x20};
 #endif
-constexpr uintptr_t vtableRva=0xc752bc8,slot=0x40,getterRva=0xa0e9200;
+constexpr uintptr_t vtableRva=0xc7636c8,slot=0x40,getterRva=0xa0f6090;
 constexpr std::array<unsigned char,32> prefix={0x48,0x89,0x54,0x24,0x10,0x48,0x89,0x4c,0x24,0x08,0x55,0x53,0x41,0x56,0x48,0x8d,0xac,0x24,0xd0,0xfc,0xff,0xff,0x48,0x81,0xec,0x30,0x04,0x00,0x00,0x48,0x8b,0xda};
 bool read(uintptr_t at,void* out,size_t size){SIZE_T got=0;return at>=0x10000&&ReadProcessMemory(GetCurrentProcess(),reinterpret_cast<const void*>(at),out,size,&got)&&got==size;}
 void note(Json value)noexcept{try{std::lock_guard<std::mutex> lock(queueMutex);if(pending.size()<16)pending.push_back(std::move(value));}catch(...){}}
@@ -314,8 +314,8 @@ PlayingTimeStats applyPlayingTime(uintptr_t root,PlayingTimeSurface surface,unsi
     UiResponse view(read);std::set<unsigned> pitches;
     if(surface==PlayingTimeSurface::PitchGrid||surface==PlayingTimeSurface::Pitches)pitches=pitchMask(object);
     return maskPlayingTime(view,root,surface,selected,pitches,
-        [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);},
-        [&](uintptr_t at,const char* key,unsigned value){reinterpret_cast<void(__fastcall*)(void*,const char*,unsigned)>(base+0x2bf67d0)(reinterpret_cast<void*>(at),key,value);});
+        [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);},
+        [&](uintptr_t at,const char* key,unsigned value){reinterpret_cast<void(__fastcall*)(void*,const char*,unsigned)>(base+0x2c0c3e0)(reinterpret_cast<void*>(at),key,value);});
 }
 std::string smallText(uintptr_t at){
     std::array<unsigned char,16> bytes{};if(!read(at,bytes.data(),bytes.size()))return {};
@@ -351,7 +351,7 @@ struct CallGuard{CallGuard(){++inflight;}~CallGuard(){--inflight;}};
 #if defined(RECRUIT_NOTES_UI)
 #include "AnalyticsRuntime.h"
 #endif
-bool enhancementProfileReady(){uint32_t league=0;return read(base+0xf55c998,&league,4)&&league&&league!=UINT32_MAX&&enhancementSettings.availableFor(league);}
+bool enhancementProfileReady(){uint32_t league=0;return read(base+0xf56fe88,&league,4)&&league&&league!=UINT32_MAX&&enhancementSettings.availableFor(league);}
 void __fastcall enhancementListHook(void* source,void* target,void* category){
     CallGuard guard;
     if(disabled||!target||!category){settingsList(source,target,category);return;}
@@ -423,7 +423,7 @@ void __fastcall presentationFormatHook(void* object,const presentation::Value* i
     if(!presentationRead(presentationObject+0x28,&rendered,sizeof(rendered))||rendered.kind!=3)return;
     auto* environment=presentationEnvironment();uintptr_t table=0,accessor=0;
     if(!presentationRead(reinterpret_cast<uintptr_t>(environment),&table,8)||
-       !presentationRead(table+0x20,&accessor,8)||accessor<base+0x1000||accessor>=base+0xa3b6000)return;
+       !presentationRead(table+0x20,&accessor,8)||accessor<base+0x1000||accessor>=base+0xa3c1a00)return;
     auto* allocator=reinterpret_cast<void*(__fastcall*)(void*)>(accessor)(environment);
     if(!allocator)return;
     double rating=0;if(source.kind==0)rating=static_cast<uint32_t>(source.payload);
@@ -439,20 +439,20 @@ void __fastcall presentationFormatHook(void* object,const presentation::Value* i
 void installPresentation(bool preflightOnly){
     struct Gate{uintptr_t rva;const char* prefix;};
     constexpr Gate helpers[]={
-        {0x9136440,"48895c2408488974241048897c241841564883ec204c8bf1c741080300000048"},
-        {0x91365e0,"48895c2408574883ec208b7a08488bd9488b0283ff03740583ff057508488bc8"},
-        {0x9136550,"40534883ec208b4108488bd983f803740583f805750f488b09e882a4c6fa48c7"},
-        {0x7d96740,"488b0531d7d307c3cccccccccccccccc488b0551d5d307c3cccccccccccccccc"},
-        {0x7d78d40,"48895c240848896c2410488974241848897c24204154415641574883ec30488b"},
-        {0x7d7b5f0,"40534883ec30488bd9488b49184885c9743e488b01ff5018488b4b18488d5424"}};
+        {0x91432c0,"48895c2408488974241048897c241841564883ec204c8bf1c741080300000048"},
+        {0x9143460,"48895c2408574883ec208b7a08488bd9488b0283ff03740583ff057508488bc8"},
+        {0x91433d0,"40534883ec208b4108488bd983f803740583f805750f488b09e8620bc6fa48c7"},
+        {0x7d9bf70,"488b055129d507c3cccccccccccccccc488b057127d507c3cccccccccccccccc"},
+        {0x7d7e570,"48895c240848896c2410488974241848897c24204154415641574883ec30488b"},
+        {0x7d80e20,"40534883ec30488bd9488b49184885c9743e488b01ff5018488b4b18488d5424"}};
     uintptr_t current=0;
     if(!read(base+presentation::textTable+presentation::formatSlot,&current,8)||current!=base+presentation::formatRva)
         throw std::runtime_error("Unsupported or owned football presentation formatter");
     std::vector<unsigned char> body(437);
-    if(!read(current,body.data(),body.size())||notesui::bodyHash(body)!=0x26ab2d488ce1f9e7ull)
+    if(!read(current,body.data(),body.size())||notesui::bodyHash(body)!=0xb0b56e9345c5f9e8ull)
         throw std::runtime_error("Unsupported football presentation formatter body");
-    if(!read(base+presentation::queryTable+0x48,&current,8)||current!=base+0x7d78d40||
-       !read(base+presentation::textTable+0x18,&current,8)||current!=base+0x7d7b5f0)
+    if(!read(base+presentation::queryTable+0x48,&current,8)||current!=base+0x7d7e570||
+       !read(base+presentation::textTable+0x18,&current,8)||current!=base+0x7d80e20)
         throw std::runtime_error("Unsupported football presentation expression layout");
     for(const auto& helper:helpers){
         std::array<unsigned char,32> bytes{};
@@ -463,10 +463,10 @@ void installPresentation(bool preflightOnly){
     }
     if(preflightOnly)return;
     originalPresentationFormat=reinterpret_cast<PresentationFormat>(base+presentation::formatRva);
-    makePresentationString=reinterpret_cast<PresentationString>(base+0x9136440);
-    assignPresentationValue=reinterpret_cast<PresentationAssign>(base+0x91365e0);
-    destroyPresentationValue=reinterpret_cast<PresentationDestroy>(base+0x9136550);
-    presentationEnvironment=reinterpret_cast<PresentationEnvironment>(base+0x7d96740);
+    makePresentationString=reinterpret_cast<PresentationString>(base+0x91432c0);
+    assignPresentationValue=reinterpret_cast<PresentationAssign>(base+0x9143460);
+    destroyPresentationValue=reinterpret_cast<PresentationDestroy>(base+0x91433d0);
+    presentationEnvironment=reinterpret_cast<PresentationEnvironment>(base+0x7d9bf70);
     if(!replace(reinterpret_cast<void*>(originalPresentationFormat),reinterpret_cast<void*>(presentationFormatHook),presentation::textTable,presentation::formatSlot))
         throw std::runtime_error("Football presentation formatter ownership changed");
     presentationInstalled=true;
@@ -570,7 +570,7 @@ void* __fastcall rosterPlayerHook(void* source,void** out,void* argument){
     result=originalRosterPlayer(source,out,argument);
     if(!disabled&&(enhancements::options().roster||enhancements::options().colors)&&out&&*out){
         UiResponse view(read);
-        const auto changed=playerfog::convert(view,reinterpret_cast<uintptr_t>(*out),playerfog::Surface::RosterNIL,[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);});
+        const auto changed=playerfog::convert(view,reinterpret_cast<uintptr_t>(*out),playerfog::Surface::RosterNIL,[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);});
         if(changed&&rosterPanels.fetch_add(1)<3)note({{"event","player_fog_roster_panel"},{"changed",changed}});
     }
     return result;
@@ -578,7 +578,7 @@ void* __fastcall rosterPlayerHook(void* source,void** out,void* argument){
 template<size_t Index>void* __fastcall playerResponseHook(void* source,void** out,uintptr_t first,uintptr_t second){
     CallGuard guard;auto* result=playerOriginal[Index](source,out,first,second);
     if(!disabled&&(enhancements::options().roster||enhancements::options().colors)&&out&&*out){UiResponse view(read);
-        const auto changed=playerfog::convert(view,reinterpret_cast<uintptr_t>(*out),playerBindings[Index].surface,[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);});
+        const auto changed=playerfog::convert(view,reinterpret_cast<uintptr_t>(*out),playerBindings[Index].surface,[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);});
         if(playerCalls[Index].fetch_add(1)<3)note({{"event","player_fog_response"},{"surface",Index},{"changed",changed}});
     }return result;
 }
@@ -589,7 +589,7 @@ template<size_t Index>void* __fastcall keyedPlayerResponseHook(void* source,void
     // their native DTOs and keys, without synthetic side-card substitution.
     result=keyedPlayerOriginal[Index](source,out,key);
     if(!disabled&&(enhancements::options().roster||enhancements::options().colors)&&out&&*out){UiResponse view(read);
-        const auto changed=playerfog::convert(view,reinterpret_cast<uintptr_t>(*out),keyedPlayerBindings[Index].surface,[&](uintptr_t at,const char* field,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),field,text);});
+        const auto changed=playerfog::convert(view,reinterpret_cast<uintptr_t>(*out),keyedPlayerBindings[Index].surface,[&](uintptr_t at,const char* field,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),field,text);});
         if(keyedPlayerCalls[Index].fetch_add(1)<3)note({{"event","player_fog_keyed_response"},{"surface",Index},{"changed",changed}});
     }return result;
 }
@@ -598,7 +598,7 @@ static_assert(sizeof(keyedPlayerHooks)/sizeof(keyedPlayerHooks[0])==keyedPlayerB
 void* __fastcall playerAbilitiesHook(void* source,void** out,bool mentals){
     CallGuard guard;auto* result=originalAbilities(source,out,mentals);
     if(!disabled&&enhancements::options().roster&&out&&*out){UiResponse view(read,4096);
-        const auto changed=playerfog::convertAbilityDescriptions(view,reinterpret_cast<uintptr_t>(*out),[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);});
+        const auto changed=playerfog::convertAbilityDescriptions(view,reinterpret_cast<uintptr_t>(*out),[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);});
         if(abilityCalls.fetch_add(1)<3)note({{"event","player_fog_ability_descriptions"},{"mentals",mentals},{"changed",changed}});
     }return result;
 }
@@ -654,8 +654,8 @@ template<size_t Index>void* __fastcall detailHook(void* object,void** out,uintpt
 #if defined(RECRUIT_NOTES_UI)
             if constexpr(Index==detailCount-1){
                 UiResponse prospectView(read,4096);features::prospectResponse(prospectView,value,
-                    [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);},
-                    [&](uintptr_t at,const char* key,bool flag){reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2bf6720)(reinterpret_cast<void*>(at),key,flag);},
+                    [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);},
+                    [&](uintptr_t at,const char* key,bool flag){reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2cb3df0)(reinterpret_cast<void*>(at),key,flag);},
                     [](uintptr_t at,double number){features::writeUiNumber(at,number);},
                     [&](uintptr_t at,const std::vector<uintptr_t>& order){features::reorderUi(at,order,read);});
                 const auto cache=resumeCache.current(base,read);UiResponse view(read);std::map<std::string,uintptr_t> fields;
@@ -667,7 +667,7 @@ template<size_t Index>void* __fastcall detailHook(void* object,void** out,uintpt
                             std::string label;
                             if(found->second.juniorCollege&&!found->second.classYear.empty())label=found->second.saved.at("competitionClass").get<std::string>()+" "+found->second.classYear;
                             else label=resume::nativeTransferClass(found->second);
-                            if(!label.empty())reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(value),"className",label.c_str());
+                            if(!label.empty())reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(value),"className",label.c_str());
                         }
                     }
                 }
@@ -689,8 +689,8 @@ void* __fastcall getterHook(void* object,void** out){
             UiResponse view(read);
 #if defined(RECRUIT_NOTES_UI)
             UiResponse interestView(read,1024);recruitingfog::features::response(interestView,value,
-                [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);},
-                [&](uintptr_t at,const char* key,bool flag){reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2bf6720)(reinterpret_cast<void*>(at),key,flag);},
+                [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);},
+                [&](uintptr_t at,const char* key,bool flag){reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2cb3df0)(reinterpret_cast<void*>(at),key,flag);},
                 [](uintptr_t at,double number){recruitingfog::features::writeUiNumber(at,number);},
                 [&](uintptr_t at,const std::vector<uintptr_t>& order){recruitingfog::features::reorderUi(at,order,read);});
             const auto cached=resumeCache.current(base,read);bool notesLoading=false;
@@ -700,8 +700,8 @@ void* __fastcall getterHook(void* object,void** out){
                 interest::effective(selected.recruiting,unsigned(selected.recruitingScale),unsigned(selected.interest))!=unsigned(interest::Mode::Blind);
             std::map<uint32_t,bool> checkedOfferTables;
             const auto notesCount=appendRecruitNotes(view,value,[&](uintptr_t at,const char* key,const char* text){
-                reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);
-                reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2bf6720)(reinterpret_cast<void*>(at),"DENotesLoading",notesLoading);
+                reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);
+                reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2cb3df0)(reinterpret_cast<void*>(at),"DENotesLoading",notesLoading);
             },[&](NotesProspect& p,double id,const std::string& first,const std::string& last){try{return resumeCache.compose(cached,p,id,first,last,notesLoading);}catch(...){notesLoading=false;return std::string("SCOUTING NOTES\n- Report unavailable. Rating concealment remains active.");}},[&](uintptr_t at,const auto& fields,double id,const std::string& first,const std::string& last){
                 std::string caption;
                 if(showOffers&&fields.count("RecordId")&&id>0&&id<=UINT32_MAX&&std::floor(id)==id){
@@ -716,17 +716,17 @@ void* __fastcall getterHook(void* object,void** out){
                 }
                 std::string previous;
                 if(const auto old=fields.find("BTFOfferTotalCaption");old!=fields.end())view.string(old->second,previous);
-                if(caption!=previous)reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),"BTFOfferTotalCaption",caption.c_str());
+                if(caption!=previous)reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),"BTFOfferTotalCaption",caption.c_str());
             });
             if(call<=5)note({{"event","recruit_notes_prepared"},{"recruits",notesCount},{"resumes",bool(cached)}});
 #elif defined(RECRUIT_NOTES_PROBE)
-            const auto notesCount=appendRecruitNotes(view,value,[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);});
+            const auto notesCount=appendRecruitNotes(view,value,[&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);});
             if(call<=5)note({{"event","recruit_notes_prepared"},{"recruits",notesCount}});
 #endif
             if(enhancements::options().recruiting||enhancements::options().measurables){
             auto stats=convertRecruitingResponse(view,value,
-                [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a3e60)(reinterpret_cast<void*>(at),key,text);},
-                [&](uintptr_t at,const char* key,bool flag){reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2bf6720)(reinterpret_cast<void*>(at),key,flag);},[&](auto& ui,const auto& fields,auto& revealed){resumeCache.completeMeasurements(ui,fields,revealed);});
+                [&](uintptr_t at,const char* key,const char* text){reinterpret_cast<void(__fastcall*)(void*,const char*,const char*)>(base+0x25a7b30)(reinterpret_cast<void*>(at),key,text);},
+                [&](uintptr_t at,const char* key,bool flag){reinterpret_cast<void(__fastcall*)(void*,const char*,bool)>(base+0x2cb3df0)(reinterpret_cast<void*>(at),key,flag);},[&](auto& ui,const auto& fields,auto& revealed){resumeCache.completeMeasurements(ui,fields,revealed);});
             if(call<=10||stats.unsupported)note({{"event","grades_applied"},{"call",call},{"recruits",stats.recruits},{"attributes",stats.attributes},{"revealed",stats.revealed},{"ranges",stats.ranges},{"unknown",stats.unknown},{"unsupported",stats.unsupported},{"ms",GetTickCount64()-began}});
             const auto mask=enhancements::options().recruiting?applyPlayingTime(value,PlayingTimeSurface::RecruitList,0,reinterpret_cast<uintptr_t>(object)):PlayingTimeStats{};
             if(call<=10)note({{"event","dealbreakers_masked"},{"fields",mask.dealbreakers},{"unsupported",mask.unsupported}});
@@ -745,7 +745,7 @@ void installRosterProviders(bool preflightOnly=false){
     struct Binding{uintptr_t table,offset,rva;const char* prefix;void* hook;};
     const Binding bindings[]={
         {rosterColumnsTable,0x70,rosterColumnsRva,"488bc455488bec4881ec80000000488958084881c11804000048897010488bda",reinterpret_cast<void*>(rosterColumnsHook)},
-        {classTableRva,0x60,gridCloseRva,"40534883ec204863dae89285c5fb488bd3488bc8e8679bc5fb4885c0740a4c8b",reinterpret_cast<void*>(gridCloseHook)},
+        {classTableRva,0x60,gridCloseRva,"40534883ec204863dae85256c5fb488bd3488bc8e8276cc5fb4885c0740a4c8b",reinterpret_cast<void*>(gridCloseHook)},
         {rosterPlayerTable,0x50,rosterPlayerRva,"4055535741554156488d6c24c94881ec00010000498bd84c8bf24c8be933ffe8",reinterpret_cast<void*>(rosterPlayerHook)}};
     for(const auto& binding:bindings){
         uintptr_t current=0;std::array<unsigned char,32> actual{};
@@ -758,7 +758,7 @@ void installRosterProviders(bool preflightOnly=false){
         const auto digit=[](char c){return c<='9'?c-'0':c-'a'+10;};for(size_t b=0;b<32;++b)if(actual[b]!=(digit(binding.prefix[2*b])*16+digit(binding.prefix[2*b+1])))throw std::runtime_error("Unsupported player response fingerprint");
     }
     for(size_t i=0;i<mapOriginal.size();++i){const auto& binding=mapBindings[i];uintptr_t current=0;std::array<unsigned char,32> actual{};
-        if(!read(base+0xbab1ac8+binding.slot,&current,8)||current!=base+binding.rva||!read(current,actual.data(),32))throw std::runtime_error("Unsupported or owned card map provider");
+        if(!read(base+0xbabf840+binding.slot,&current,8)||current!=base+binding.rva||!read(current,actual.data(),32))throw std::runtime_error("Unsupported or owned card map provider");
         const auto digit=[](char c){return c<='9'?c-'0':c-'a'+10;};for(size_t b=0;b<32;++b)if(actual[b]!=(digit(binding.prefix[2*b])*16+digit(binding.prefix[2*b+1])))throw std::runtime_error("Unsupported card map fingerprint");
     }
     uintptr_t currentAbilities=0;std::array<unsigned char,32> actualAbilities{};
@@ -776,7 +776,7 @@ void installRosterProviders(bool preflightOnly=false){
         if(!replace(reinterpret_cast<void*>(playerOriginal[i]),reinterpret_cast<void*>(playerHooks[i]),binding.table,binding.slot))throw std::runtime_error("Player response ownership changed");playerInstalled[i]=true;
     }
     for(size_t i=0;i<mapOriginal.size();++i){const auto& binding=mapBindings[i];mapOriginal[i]=reinterpret_cast<PlayerMap>(base+binding.rva);
-        if(!replace(reinterpret_cast<void*>(mapOriginal[i]),reinterpret_cast<void*>(mapHooks[i]),0xbab1ac8,binding.slot))throw std::runtime_error("Card map ownership changed");mapInstalled[i]=true;
+        if(!replace(reinterpret_cast<void*>(mapOriginal[i]),reinterpret_cast<void*>(mapHooks[i]),0xbabf840,binding.slot))throw std::runtime_error("Card map ownership changed");mapInstalled[i]=true;
     }
     originalAbilities=reinterpret_cast<PlayerAbilities>(base+abilitiesRva);
     if(!replace(reinterpret_cast<void*>(originalAbilities),reinterpret_cast<void*>(playerAbilitiesHook),abilitiesTable,abilitiesSlot))throw std::runtime_error("Player abilities ownership changed");abilitiesInstalled=true;
@@ -811,7 +811,7 @@ DWORD stop(){
     if(presentationInstalled){if(replace(reinterpret_cast<void*>(presentationFormatHook),reinterpret_cast<void*>(originalPresentationFormat),presentation::textTable,presentation::formatSlot))presentationInstalled=false;else ownershipFailed=true;}
     for(size_t i=0;i<keyedPlayerOriginal.size();++i)if(keyedPlayerInstalled[i]){const auto& binding=keyedPlayerBindings[i];if(replace(reinterpret_cast<void*>(keyedPlayerHooks[i]),reinterpret_cast<void*>(keyedPlayerOriginal[i]),binding.table,binding.slot))keyedPlayerInstalled[i]=false;else ownershipFailed=true;}
     if(abilitiesInstalled){if(replace(reinterpret_cast<void*>(playerAbilitiesHook),reinterpret_cast<void*>(originalAbilities),abilitiesTable,abilitiesSlot))abilitiesInstalled=false;else ownershipFailed=true;}
-    for(size_t i=0;i<mapOriginal.size();++i)if(mapInstalled[i]){const auto& binding=mapBindings[i];if(replace(reinterpret_cast<void*>(mapHooks[i]),reinterpret_cast<void*>(mapOriginal[i]),0xbab1ac8,binding.slot))mapInstalled[i]=false;else ownershipFailed=true;}
+    for(size_t i=0;i<mapOriginal.size();++i)if(mapInstalled[i]){const auto& binding=mapBindings[i];if(replace(reinterpret_cast<void*>(mapHooks[i]),reinterpret_cast<void*>(mapOriginal[i]),0xbabf840,binding.slot))mapInstalled[i]=false;else ownershipFailed=true;}
     for(size_t i=0;i<playerOriginal.size();++i)if(playerInstalled[i]){const auto& binding=playerBindings[i];if(replace(reinterpret_cast<void*>(playerHooks[i]),reinterpret_cast<void*>(playerOriginal[i]),binding.table,binding.slot))playerInstalled[i]=false;else ownershipFailed=true;}
     if(rosterPlayerInstalled){if(replace(reinterpret_cast<void*>(rosterPlayerHook),reinterpret_cast<void*>(originalRosterPlayer),rosterPlayerTable,0x50))rosterPlayerInstalled=false;else ownershipFailed=true;}
     if(gridCloseInstalled){if(replace(reinterpret_cast<void*>(gridCloseHook),reinterpret_cast<void*>(originalGridClose),classTableRva,0x60))gridCloseInstalled=false;else ownershipFailed=true;}
@@ -821,7 +821,7 @@ DWORD stop(){
     if(notesSetupInstalled){if(replace(reinterpret_cast<void*>(notesSetupHook),reinterpret_cast<void*>(originalScriptSetup),scriptTableRva,scriptSetupSlot))notesSetupInstalled=false;else ownershipFailed=true;}
 #endif
 #if defined(RECRUIT_NOTES_PROBE)
-    if(notesProbeInstalled){if(replace(reinterpret_cast<void*>(notesLengthHook),reinterpret_cast<void*>(originalScriptLength),0xbc42f88,0xb0))notesProbeInstalled=false;else ownershipFailed=true;}
+    if(notesProbeInstalled){if(replace(reinterpret_cast<void*>(notesLengthHook),reinterpret_cast<void*>(originalScriptLength),0xbc50ce8,0xb0))notesProbeInstalled=false;else ownershipFailed=true;}
 #endif
     for(size_t i=0;i<detailCount;++i)if(detailInstalled[i]){const auto& gate=playingTimeGates[i];if(replace(reinterpret_cast<void*>(hooks[i]),reinterpret_cast<void*>(detailOriginal[i]),gate.vtable,gate.slot))detailInstalled[i]=false;else ownershipFailed=true;}
     if(installed){if(!replace(reinterpret_cast<void*>(getterHook),reinterpret_cast<void*>(original)))return 2;installed=false;}
@@ -877,7 +877,7 @@ DWORD WINAPI worker(void*){
 #endif
         if(!read(base+getterRva,actual.data(),actual.size())||actual!=prefix)throw std::runtime_error("Unsupported recruiting getter fingerprint");
         for(const auto& gate:recruitingUiGates){if(!read(base+gate.rva,actual.data(),actual.size()))throw std::runtime_error("Unreadable UI-value setter");if(actual!=gate.bytes)cotcompat::practice::normalize(base,gate.rva,actual.data(),gate.bytes.data(),actual.size(),read);if(actual!=gate.bytes)throw std::runtime_error("Unsupported UI-value setter fingerprint");}
-        for(const auto& gate:playingTimeGates){if(!read(base+gate.rva,actual.data(),actual.size())||actual!=gate.bytes||!read(base+gate.vtable+gate.slot,&current,8)||current!=base+gate.rva)throw std::runtime_error("Unsupported or already-owned playing-time getter");}
+        for(const auto& gate:playingTimeGates){if(!read(base+gate.rva,actual.data(),actual.size())||actual!=gate.bytes)throw std::runtime_error(std::string("Unsupported playing-time getter bytes: ")+gate.name);if(!read(base+gate.vtable+gate.slot,&current,8)||current!=base+gate.rva)throw std::runtime_error(std::string("Unreadable or already-owned playing-time getter slot: ")+gate.name);}
         if(!read(base+vtableRva+slot,&current,8)||current!=base+getterRva)throw std::runtime_error("Recruiting getter already owned; no hook installed");
         HMODULE pinned=nullptr;if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_PIN,reinterpret_cast<LPCWSTR>(&worker),&pinned))throw std::runtime_error("Cannot pin recruiting runtime");
         original=reinterpret_cast<Getter>(current);
@@ -889,10 +889,10 @@ DWORD WINAPI worker(void*){
         if(!replace(reinterpret_cast<void*>(originalScriptSetup),reinterpret_cast<void*>(notesSetupHook),scriptTableRva,scriptSetupSlot))throw std::runtime_error("Notes invocation setup ownership changed");
         notesSetupInstalled=true;
         constexpr unsigned char colorLengthPrefix[]={0x48,0x8b,0x41,0x58,0x8b,0x40,0x18,0xc3};
-        if(!read(base+scriptTableRva+0xb0,&current,8)||current!=base+0x7c34ed0||!read(current,actual.data(),sizeof(colorLengthPrefix))||memcmp(actual.data(),colorLengthPrefix,sizeof(colorLengthPrefix)))throw std::runtime_error("Unsupported or already-owned color focus accessor");
+        if(!read(base+scriptTableRva+0xb0,&current,8)||current!=base+0x7c3a700||!read(current,actual.data(),sizeof(colorLengthPrefix))||memcmp(actual.data(),colorLengthPrefix,sizeof(colorLengthPrefix)))throw std::runtime_error("Unsupported or already-owned color focus accessor");
         originalColorLength=reinterpret_cast<ColorLength>(current);
         if(!replace(reinterpret_cast<void*>(originalColorLength),reinterpret_cast<void*>(colorLengthHook),scriptTableRva,0xb0))throw std::runtime_error("Color focus accessor ownership changed");colorLengthInstalled=true;
-        constexpr unsigned char classRowsPrefix[]={0x40,0x53,0x55,0x56,0x41,0x56,0x41,0x57,0x48,0x81,0xec,0x70,0x01,0x00,0x00,0x48,0x8b,0x05,0xca,0x9a,0x00,0x06,0x48,0x33,0xc4,0x48,0x89,0x84,0x24,0x60,0x01,0x00};
+        constexpr unsigned char classRowsPrefix[]={0x40,0x53,0x55,0x56,0x41,0x56,0x41,0x57,0x48,0x81,0xec,0x70,0x01,0x00,0x00,0x48,0x8b,0x05,0x2a,0x55,0x01,0x06,0x48,0x33,0xc4,0x48,0x89,0x84,0x24,0x60,0x01,0x00};
         constexpr unsigned char classKeyPrefix[]={0x48,0x89,0x5c,0x24,0x08,0x48,0x89,0x74,0x24,0x20,0x57,0x48,0x81,0xec,0x70,0x01,0x00,0x00};
         constexpr unsigned char classParsePrefix[]={0x48,0x89,0x5c,0x24,0x08,0x57,0x48,0x83,0xec,0x20,0x48,0x8b,0xf9};
         if(!read(base+classRowsRva,actual.data(),sizeof(classRowsPrefix))||memcmp(actual.data(),classRowsPrefix,sizeof(classRowsPrefix))||!read(base+classKeyRva,actual.data(),sizeof(classKeyPrefix))||memcmp(actual.data(),classKeyPrefix,sizeof(classKeyPrefix))||!read(base+classParseRva,actual.data(),sizeof(classParsePrefix))||memcmp(actual.data(),classParsePrefix,sizeof(classParsePrefix))||!read(base+classTableRva+0x78,&current,8)||current!=base+classKeyRva||!read(base+classTableRva+0x68,&current,8)||current!=base+classRowsRva)throw std::runtime_error("Unsupported or already-owned recruit Class grid provider");
@@ -907,8 +907,8 @@ DWORD WINAPI worker(void*){
 #endif
 #if defined(RECRUIT_NOTES_PROBE)
         constexpr unsigned char lengthPrefix[]={0x48,0x8b,0x41,0x58,0x8b,0x40,0x18,0xc3};
-        if(!read(base+0xbc42f88+0xb0,&current,8)||current!=base+0x7c34ed0||!read(current,actual.data(),sizeof(lengthPrefix))||memcmp(actual.data(),lengthPrefix,sizeof(lengthPrefix)))throw std::runtime_error("Unsupported script length accessor; Notes probe stopped");
-        originalScriptLength=reinterpret_cast<ScriptLength>(current);if(!replace(reinterpret_cast<void*>(originalScriptLength),reinterpret_cast<void*>(notesLengthHook),0xbc42f88,0xb0))throw std::runtime_error("Script length accessor ownership changed");notesProbeInstalled=true;
+        if(!read(base+0xbc50ce8+0xb0,&current,8)||current!=base+0x7c3a700||!read(current,actual.data(),sizeof(lengthPrefix))||memcmp(actual.data(),lengthPrefix,sizeof(lengthPrefix)))throw std::runtime_error("Unsupported script length accessor; Notes probe stopped");
+        originalScriptLength=reinterpret_cast<ScriptLength>(current);if(!replace(reinterpret_cast<void*>(originalScriptLength),reinterpret_cast<void*>(notesLengthHook),0xbc50ce8,0xb0))throw std::runtime_error("Script length accessor ownership changed");notesProbeInstalled=true;
 #endif
         installEnhancementSettings();
         note({{"event","active"},{"summary","Recruiting runtime and display hooks verified. Each feature follows the active Dynasty settings and supported menu."},{"mode","letter grades, ranges and Playing Time masking"},{"scope","player and recruiting display values; numeric models preserved"}});
@@ -937,7 +937,7 @@ DWORD WINAPI worker(void*){
                 try{
                     auto query=[](uintptr_t at){uintptr_t value=0;if(!read(at,&value,8))throw std::runtime_error("Dynasty ownership is changing");return value;};
                     const auto binding=dynasty::live::activeSession(base,query);uint32_t league=0;
-                    if(read(base+0xf55c998,&league,4)&&dynasty::live::activeSession(base,query)==binding){haveSettingsContext=true;enhancementSettings.bind(std::to_string(league));}
+                    if(read(base+0xf56fe88,&league,4)&&dynasty::live::activeSession(base,query)==binding){haveSettingsContext=true;enhancementSettings.bind(std::to_string(league));}
                     enhancementSettings.flush();lastSettingsError.clear();
                 }catch(const std::exception& error){if(haveSettingsContext&&lastSettingsError!=error.what()){lastSettingsError=error.what();note({{"event","enhancement_settings_deferred"},{"reason",lastSettingsError}});}}
                 try{auto report=features::tick(base,read);if(!report.is_null())note(std::move(report));}catch(const std::exception& error){note({{"event","scouted_indicator_deferred"},{"reason",error.what()}});}
@@ -947,7 +947,7 @@ DWORD WINAPI worker(void*){
 #endif
 #if defined(RECRUIT_NOTES_PROBE)
             if(notesProbeInstalled&&notesObservedAsset){aceio::ofstream out(folder/L"recruit-notes-observed.json");out<<Json({{"pid",GetCurrentProcessId()},{"asset",notesObservedAsset.load()},{"owner",notesObservedOwner.load()}}).dump();
-                if(replace(reinterpret_cast<void*>(notesLengthHook),reinterpret_cast<void*>(originalScriptLength),0xbc42f88,0xb0))notesProbeInstalled=false;}
+                if(replace(reinterpret_cast<void*>(notesLengthHook),reinterpret_cast<void*>(originalScriptLength),0xbc50ce8,0xb0))notesProbeInstalled=false;}
 #endif
             flush();Sleep(200);}flush();
     }catch(const std::exception& error){stop();flush();note({{"event","failed"},{"summary",std::string("Recruiting activation stopped: ")+error.what()+". Check the game version and other recruiting or settings plugins, then retry in a fresh game."},{"reason",error.what()}});flush();}

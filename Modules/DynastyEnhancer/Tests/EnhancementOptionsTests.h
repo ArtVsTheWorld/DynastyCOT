@@ -31,7 +31,7 @@ inline void run(){
     constexpr std::pair<int,const char*> boundaries[]={{59,"F"},{60,"D-"},{62,"D-"},{63,"D"},{66,"D"},{67,"D+"},{69,"D+"},{70,"C-"},{73,"C"},{77,"C+"},{80,"B-"},{83,"B"},{87,"B+"},{90,"A-"},{93,"A"},{97,"A+"},{100,"A+"}};
     for(const auto& [n,label]:boundaries)require(!strcmp(gradeLabel(n,GradeScale::PlusMinus),label),"Plus/minus cutoff differs from the approved scale");
     require(!strcmp(gradeLabel(94,GradeScale::STier),"A")&&!strcmp(gradeLabel(95,GradeScale::STier),"S"),"S threshold differs");
-    require(gradeColor("Fair,TrendWithDelta,(+2)")==0xEDB34F&&gradeColor("S")==0x409EFF&&gradeColor("Elite")==0xBB70EF,"Descriptive/S colors differ");
+    require(gradeColor("Fair,TrendWithDelta,(+2)")==0xedec6f&&gradeColor("S")==0x409EFF&&gradeColor("Elite")==0xbbab2f,"Descriptive/S colors differ");
     for(int value=0;value<=100;++value){
         const char* expected=value<60?"POOR":value<70?"FAIR":value<80?"GOOD":value<90?"GREAT":"ELITE";
         require(!strcmp(gradeLabel(value,GradeScale::Descriptive),expected),"Descriptive grades must be uppercase on every native display path");

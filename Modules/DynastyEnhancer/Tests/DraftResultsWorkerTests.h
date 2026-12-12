@@ -14,7 +14,7 @@ inline void run(){
     constexpr uintptr_t image=0x10000000,service=0x20000000,career=0x30000000,ui=0x40000000,owner=0x50000000,database=0x60000000,object=0x70000000,binding=0x71000000,context=0x72000000;
     constexpr uintptr_t year=0x80000000,league=0x80000008,stage=0x80000010,metadata=0x80000018;
     Memory m;auto set=[&](uintptr_t at,uintptr_t value){m.put(at,value);};
-    set(image+0xfa519b8,service);set(service,image+0xbaa8998);set(service+0x468,career);set(service+0x470,ui);set(service+0x460,owner);set(service+0x7b1,1);
+    set(image+0xfa6c3f8,service);set(service,image+0xbaa8998);set(service+0x468,career);set(service+0x470,ui);set(service+0x460,owner);set(service+0x7b1,1);
     set(career,image+0xbce9b08);set(ui,image+0xbd7a538);set(career+0x20,owner);set(career+0x238,database);set(database,image+0xbd0d2d8);
     set(career+0x230,object);set(object,image+0xb4dbb18);set(career+0x240,binding);set(binding,object);set(binding+8,context);set(context,image+0xbd0d378);set(context+0x1a8,database);
     m.put(year,uint32_t(0xabcd0000|2028));m.put(league,uint32_t(123));m.put(stage,uint32_t(1));m.put(metadata,uint64_t(0x90000000));
@@ -31,7 +31,7 @@ inline void run(){
     m.put(metadata,uint64_t(0x90000100));require(!proofMatches(proof,image,read),"Moved schema/data/offset metadata passed the draft proof");m.put(metadata,uint64_t(0x90000000));
     const auto changing=[&](uintptr_t at,void* out,size_t size){const auto result=m.read(at,out,size);if(at==year)set(binding+8,context+0x1000);return result;};
     require(!proofMatches(proof,image,changing),"Same-binding child context changed during the UI proof");set(binding+8,context);
-    m.bytes.erase(image+0xfa519b8);require(!proofMatches(proof,image,read),"Unreadable identity proof was treated as ready");set(image+0xfa519b8,service);
+    m.bytes.erase(image+0xfa6c3f8);require(!proofMatches(proof,image,read),"Unreadable identity proof was treated as ready");set(image+0xfa6c3f8,service);
     auto invalid=fields;invalid[0]["checks"][0]["size"]=16;bool rejected=false;try{parseProof(raw,invalid,active);}catch(...){rejected=true;}require(rejected,"Oversized status check escaped its stack-read bound");
     invalid=fields;invalid[1]["name"]="SeasonInfo";rejected=false;try{parseProof(raw,invalid,active);}catch(...){rejected=true;}require(rejected,"Duplicate identity table was accepted");
     invalid=fields;invalid[0]["checks"][0]["mask"]=uint64_t(1)<<40;rejected=false;try{parseProof(raw,invalid,active);}catch(...){rejected=true;}require(rejected,"Packed field mask exceeded its read width");

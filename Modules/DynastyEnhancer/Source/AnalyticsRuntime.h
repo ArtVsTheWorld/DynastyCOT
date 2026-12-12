@@ -11,7 +11,7 @@ bool currentProfile(){
     try{
         auto query=[](uintptr_t at){uintptr_t value=0;if(!read(at,&value,8))throw std::runtime_error("Dynasty identity unavailable");return value;};
         const auto active=dynasty::live::activeSession(base,query);uint32_t league=0;
-        return read(base+0xf55c998,&league,4)&&league==snapshotLeague&&active.career==snapshotCareer&&active.database==snapshotDatabase&&dynasty::live::activeSession(base,query)==active;
+        return read(base+0xf56fe88,&league,4)&&league==snapshotLeague&&active.career==snapshotCareer&&active.database==snapshotDatabase&&dynasty::live::activeSession(base,query)==active;
     }catch(...){return false;}
 }
 bool supported(){return !disabled&&nativeReady;}
@@ -45,7 +45,7 @@ void tick(){
         dynasty::live::PackedChangeWatch observed;
         auto raw=dynasty::live::Capture(base,GetCurrentProcess(),analytics::live::fields,analytics::live::roots).run(&observed);
         auto dataset=analytics::live::dataset(raw);const auto league=dataset.at("leagueId").get<uint32_t>();auto prepared=prepareSnapshot(std::move(dataset));
-        uint32_t activeLeague=0;if(disabled||!read(base+0xf55c998,&activeLeague,4)||activeLeague!=league||!(dynasty::live::activeSession(base,query)==binding)||!observed.unchanged(read))throw std::runtime_error("Dynasty changed during analytics preparation");
+        uint32_t activeLeague=0;if(disabled||!read(base+0xf56fe88,&activeLeague,4)||activeLeague!=league||!(dynasty::live::activeSession(base,query)==binding)||!observed.unchanged(read))throw std::runtime_error("Dynasty changed during analytics preparation");
         const auto rowCount=prepared.dataset.at("rows").size(),issues=prepared.dataset.at("issues").size();
         {std::lock_guard<std::mutex> lock(pendingMutex);nextSnapshot=std::move(prepared);}
         captureWatch=std::move(observed);snapshotLeague=league;snapshotCareer=binding.career;snapshotDatabase=binding.database;snapshotReady=!captureRequested;

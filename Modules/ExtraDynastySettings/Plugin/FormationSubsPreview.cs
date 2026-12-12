@@ -9,21 +9,21 @@ namespace DynastyPlayClock { public sealed partial class DynastyPlayClockAction 
     private static byte[] BuildFormationPreview(long image,long remote)
     {
         Code c=new Code();
-        c.MovR10(image+0x7b43251);c.Hex("4c391424");c.Branch("0f85","native");
+        c.MovR10(image+0x7b48a81);c.Hex("4c391424");c.Branch("0f85","native");
         c.Hex("4584c9");c.Branch("0f85","native"); // Defense presentation only.
-        c.MovR10(image+0xda1dda0);c.Hex("4c39d2");c.Branch("0f85","native");
-        c.MovR10(image+0xfa5ea78);c.Hex("49390a");c.Branch("0f85","native");
-        c.MovR10(image+0xbae21b8);c.Hex("4c3911");c.Branch("0f85","native");
+        c.MovR10(image+0xda2fe40);c.Hex("4c39d2");c.Branch("0f85","native");
+        c.MovR10(image+0xfa794c8);c.Hex("49390a");c.Branch("0f85","native");
+        c.MovR10(image+0xbaefef8);c.Hex("4c3911");c.Branch("0f85","native");
         FormationPreviewScope(c,image);
         FormationSubsCount(c,remote,6,0);
         // Seven saved registers, then 256 bytes: aligned at every native call.
         c.Hex("53565741544155415641574881ec00010000488bd9488bf2418bf8458be14c8bac2460010000");
-        c.MovR10(image+0xe2d3918);c.Hex("498b0a4881c1181d00008bd7");
+        c.MovR10(image+0xe2e6818);c.Hex("498b0a4881c1181d00008bd7");
         c.Call(remote+0x5800);c.Hex("84c0");c.Branch("0f84","savedNative");
         FormationSubsCount(c,remote,6,4);
         c.MovR10(remote+0x6000);c.Hex("4c895424404889742448c744245800000000");
         // Original fifth argument is forwarded unchanged, including flip state.
-        c.Hex("4c896c2420488bcb488d542440448bc7458bcc");c.Call(image+0x7b5f6a0);
+        c.Hex("4c896c2420488bcb488d542440448bc7458bcc");c.Call(image+0x7b64ed0);
         c.Hex("48898424f0000000817c2458ff070000");c.Branch("0f85","flush");
         c.Hex("f30f10442460f30f10c833ff");c.Label("bounds");
         c.Hex("8b44bc6025ffffff7f3d00008044");c.Branch("0f87","flush"); // Nonfinite/implausible map coordinates: retain native values.
@@ -36,39 +36,39 @@ namespace DynastyPlayClock { public sealed partial class DynastyPlayClockAction 
         FormationSubsCount(c,remote,6,8);
         c.Label("flush");c.Hex("33ff");c.Label("field");
         c.Hex("0fa37c2458");c.Branch("0f83","next");
-        c.Hex("488bce8bd7");c.Hex("49b8");c.Long(image+0xad964e4);
+        c.Hex("488bce8bd7");c.Hex("49b8");c.Long(image+0xada38d4);
         c.Hex("f30f105cbc60488b06ff5028");
         c.Label("next");c.Hex("ffc783ff0b");c.Branch("0f82","field");
         c.Hex("488b8424f0000000");PreviewPop(c);c.Hex("c3");
         c.Label("savedNative");c.Hex("488bcb488bd6448bc7458bcc4c89ac2460010000");PreviewPop(c);
-        c.Label("native");c.Bytes(Jump(image+0x7b5f6a0));return c.Finish();
+        c.Label("native");c.Bytes(Jump(image+0x7b64ed0));return c.Finish();
     }
     private static void PreviewPop(Code c){c.Hex("4881c400010000415f415e415d415c5f5e5b");}
 
     private static void FormationPreviewScope(Code c,long image)
     {
-        c.MovR10(image+0xd9eb808);c.Hex("41833aff");c.Branch("0f85","native");
-        c.MovR10(image+0xf55c998);c.Hex("41833a00");c.Branch("0f84","native");
+        c.MovR10(image+0xd9fd898);c.Hex("41833aff");c.Branch("0f85","native");
+        c.MovR10(image+0xf56fe88);c.Hex("41833a00");c.Branch("0f84","native");
         c.Hex("41833aff");c.Branch("0f84","native");
-        c.MovR10(image+0xf3fddbc);c.Hex("41833a03");c.Branch("0f85","native");
-        c.MovR10(image+0xfa519b8);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
-        c.Hex("49bb");c.Long(image+0xbaa8938);c.Hex("4d391a");c.Branch("0f85","native");
+        c.MovR10(image+0xf410dd0);c.Hex("41833a03");c.Branch("0f85","native");
+        c.MovR10(image+0xfa6c3f8);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
+        c.Hex("49bb");c.Long(image+0xbab6698);c.Hex("4d391a");c.Branch("0f85","native");
         c.Hex("4180bab107000000");c.Branch("0f84","native");
         c.Hex("498b82680400004885c0");c.Branch("0f84","native");
-        c.MovR10(image+0xbce9a78);c.Hex("4c3910");c.Branch("0f85","native");
+        c.MovR10(image+0xbcf77f8);c.Hex("4c3910");c.Branch("0f85","native");
         c.Hex("4c8b90300200004d85d2");c.Branch("0f84","native");
-        c.Hex("49bb");c.Long(image+0xb4dbab8);c.Hex("4d391a");c.Branch("0f85","native");
+        c.Hex("49bb");c.Long(image+0xb4e95f8);c.Hex("4d391a");c.Branch("0f85","native");
         c.Hex("4c8b98400200004d85db");c.Branch("0f84","native");
         c.Hex("4d3913");c.Branch("0f85","native");
         c.Hex("4d8b5b084d85db");c.Branch("0f84","native");
-        c.MovR10(image+0xbd0d2f8);c.Hex("4d3913");c.Branch("0f85","native");
+        c.MovR10(image+0xbd1b078);c.Hex("4d3913");c.Branch("0f85","native");
         c.Hex("4c8b90380200004d85d2");c.Branch("0f84","native");
         c.Hex("4d3993a8010000");c.Branch("0f85","native");
-        c.Hex("49bb");c.Long(image+0xbd0d258);c.Hex("4d391a");c.Branch("0f85","native");
-        c.MovR10(image+0xf63f9f0);c.Hex("4d8b124d85d2");c.Branch("0f84","scopeReady");
+        c.Hex("49bb");c.Long(image+0xbd1afd8);c.Hex("4d391a");c.Branch("0f85","native");
+        c.MovR10(image+0xf652ee0);c.Hex("4d8b124d85d2");c.Branch("0f84","scopeReady");
         c.Hex("4180ba8400000000");c.Branch("0f85","native");c.Label("scopeReady");
-        c.MovR10(image+0xe2d3918);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
-        c.Hex("49bb");c.Long(image+0xb3324d0);c.Hex("4d391a");c.Branch("0f85","native");
+        c.MovR10(image+0xe2e6818);c.Hex("4d8b124d85d2");c.Branch("0f84","native");
+        c.Hex("49bb");c.Long(image+0xb33fbd0);c.Hex("4d391a");c.Branch("0f85","native");
     }
 
     // Bounded searches of the current library, not a hardcoded set-ID allowlist.
@@ -86,7 +86,7 @@ namespace DynastyPlayClock { public sealed partial class DynastyPlayClockAction 
         c.Hex("8b784885ff");c.Branch("0f84","nextForm");
         c.Hex("4c8b78384533ed");c.Label("set");
         c.Hex("498bcf418bd5");c.Call(remote+0x5b00);c.Hex("4885c0");c.Branch("0f84","nextSet");
-        c.MovR10(image+0xb2e82e0);c.Hex("4c395028");c.Branch("0f85","missing");
+        c.MovR10(image+0xb2f59b0);c.Hex("4c395028");c.Branch("0f85","missing");
         c.Hex("39a848020000");c.Branch("0f84","found");
         c.Label("nextSet");c.Hex("41ffc5443bef");c.Branch("0f82","set");
         c.Label("nextForm");c.Hex("41ffc4443be3");c.Branch("0f82","form");
@@ -104,7 +104,7 @@ namespace DynastyPlayClock { public sealed partial class DynastyPlayClockAction 
     }
     private static byte[] BuildPreviewFloat(long image)
     {
-        Code c=new Code();c.MovR10(image+0xad964e4);c.Hex("4d39d0");c.Branch("0f85","native");
+        Code c=new Code();c.MovR10(image+0xada38d4);c.Hex("4d39d0");c.Branch("0f85","native");
         c.Hex("83fa0a");c.Branch("0f87","native");
         c.Hex("f30f115c91200fab5118c3"); // y[index], present bit; no shared scratch memory.
         c.Label("native");c.Hex("488b4908488b01ff6028");return c.Finish();

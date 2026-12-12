@@ -23,7 +23,7 @@ if a.reserve_near:
     assert k.VirtualAlloc(B-0x60000000,0x60000000,0x2000,4)==B-0x60000000
     assert k.VirtualAlloc(B+0x10000000,0x50000000,0x2000,4)==B+0x10000000
 assert k.VirtualAlloc(R,0x8000,0x3000,0x40)==R
-assert k.VirtualAlloc(D,0x800000,0x3000,4)==D
+assert k.VirtualAlloc(D,0x803a10,0x3000,4)==D
 pages=set()
 def put(at,data):
     for page in range(at&~4095,(at+len(data)+4095)&~4095,4096):
@@ -40,7 +40,7 @@ cursor=D+0x20000
 def alloc(size):
     global cursor
     at=cursor;cursor=(cursor+size+15)&~15
-    assert cursor<D+0x800000
+    assert cursor<D+0x803a10
     C.memset(at,0,size);return at
 
 pe=a.reference.read_bytes();e=struct.unpack_from('<I',pe,60)[0];opt=e+24
@@ -66,23 +66,23 @@ put(R+0x6100,(a.exports/'FormationGroup.bin').read_bytes())
 put(R+0x6500,(a.exports/'GroupedFormationSet.bin').read_bytes())
 # Reproduce the real six-entry hook shape in this fake process: the unchanged
 # menu CALL reaches the lookup entry, whose native fallback is the exact clone.
-put(B+0x3479750,hx('ff2500000000')+struct.pack('<Q',R+0x1000)+b'\x90'*6)
+put(B+0x347cc80,hx('ff2500000000')+struct.pack('<Q',R+0x1000)+b'\x90'*6)
 # Native ordinary set wrappers are also executed. Their dependencies above are exact.
-for rva,size in [(0x3489720,67),(0x348c720,85)]:put(B+rva,body(rva,size))
+for rva,size in [(0x348cc50,67),(0x348fc50,85)]:put(B+rva,body(rva,size))
 # No real allocator or game object is invoked by these fake objects.
-for rva in [0x7acca0,0x347e1a0]:put(B+rva,hx('c3'))
-put(B+0x347e620,hx('33c0c3'))
-put(B+0x3489380,hx('b8d2040000c3')) # recognizable ordinary-path play count
+for rva in [0x7b06b0,0x34816d0]:put(B+rva,hx('c3'))
+put(B+0x3481b50,hx('33c0c3'))
+put(B+0x348c8b0,hx('b8d2040000c3')) # recognizable ordinary-path play count
 
 library=D; core=library+0x1d18; vt=D+0x10000; output=D+0x12000
 q(library,vt)
-for slot,rva in [(0xc0,0x2f24d50),(0x318,0x3489030),(0x340,0x3488850),(0x350,0x3489720),(0x370,0x348c720),(0x390,0x3489380),(0x520,0x2f25700)]:q(vt+slot,B+rva)
+for slot,rva in [(0xc0,0x2f27630),(0x318,0x348c560),(0x340,0x348bd80),(0x350,0x348cc50),(0x370,0x348fc50),(0x390,0x348c8b0),(0x520,0x2f27fe0)]:q(vt+slot,B+rva)
 outvt=D+0x11000;q(output,outvt);q(outvt+0x20,R+0x3b00);put(R+0x3b00,hx('488d4108c3'))
-q(B+0xe2d3918,library);n(B+0xd9eb808,-1);n(B+0xf3fddbc,3);n(B+0xf55c998,123);q(B+0xf63f9f0,0)
+q(B+0xe2e6818,library);n(B+0xd9fd898,-1);n(B+0xf410dd0,3);n(B+0xf56fe88,123);q(B+0xf652ee0,0)
 front=alloc(0x800);career=alloc(0x500);owner=alloc(0x100);binding=alloc(0x30);child=alloc(0x200);db=alloc(0x30)
-q(B+0xfa519b8,front);q(front,B+0xbaa8938);put(front+0x7b1,b'\1');q(front+0x468,career)
-q(career,B+0xbce9a78);q(career+0x230,owner);q(career+0x240,binding);q(career+0x238,db)
-q(owner,B+0xb4dbab8);q(binding,owner);q(binding+8,child);q(child,B+0xbd0d2f8);q(child+0x1a8,db);q(db,B+0xbd0d258)
+q(B+0xfa6c3f8,front);q(front,B+0xbab6698);put(front+0x7b1,b'\1');q(front+0x468,career)
+q(career,B+0xbcf77f8);q(career+0x230,owner);q(career+0x240,binding);q(career+0x238,db)
+q(owner,B+0xb4e95f8);q(binding,owner);q(binding+8,child);q(child,B+0xbd1b078);q(child+0x1a8,db);q(db,B+0xbd1afd8)
 
 def tree(header,items,write):
     items=sorted(items)
@@ -113,12 +113,12 @@ def make_books(ordinary,extra,collision=False):
     put(core,b'\1')
     return typ
 
-callbacks=[0x37609f4,0x3760a63,0x3760779,0x3760799,0x37607c8,0x37607f5]
+callbacks=[0x37640d4,0x3764143,0x3763e59,0x3763e79,0x3763ea8,0x3763ed5]
 def thunk(kind,wrong_outer=False,wrong_inner=False,arg5=0,arg6=-1,enumeration=False,initial=False,unrelated=False):
     immediate=callbacks[kind]
     isenum=kind in [0,1] or enumeration
-    if enumeration and kind>=3:immediate=[0,0,0,0x3760abf,0x3760afd,0x3760b52][kind]
-    outerret=B+((0x37117ab if unrelated else 0x7fc9d2b if initial else 0x7fdd27f) if isenum else 0x7fc9d92)
+    if enumeration and kind>=3:immediate=[0,0,0,0x376419f,0x37641dd,0x3764232][kind]
+    outerret=B+((0x37117ab if unrelated else 0x7fcf58b if initial else 0x7fe2adf) if isenum else 0x7fcf5f2)
     frame=0x3d8 if isenum else 0x398
     innerret=B+immediate
     if wrong_inner:innerret+=0x2000
@@ -126,7 +126,7 @@ def thunk(kind,wrong_outer=False,wrong_inner=False,arg5=0,arg6=-1,enumeration=Fa
     code=hx('4881ec')+struct.pack('<I',frame)
     code+=hx('48b8')+struct.pack('<Q',arg5)+hx('4889442420')
     code+=hx('c7442428')+struct.pack('<I',arg6&0xffffffff)
-    code+=hx('48b8')+struct.pack('<Q',B+0x3479750 if kind==2 else R+kind*0x800)+hx('ffd0')
+    code+=hx('48b8')+struct.pack('<Q',B+0x347cc80 if kind==2 else R+kind*0x800)+hx('ffd0')
     inner=innerret-len(code);put(inner,code+hx('4881c4')+struct.pack('<I',frame)+hx('c3'))
     outer=outerret-16
     put(outer,hx('4883ec2848b8')+struct.pack('<Q',inner)+hx('ffd04883c428c3'))
@@ -164,7 +164,7 @@ for ordinary,extra in [(1,2),(11,3)]:
         ok=call(2,core,0,typ,fid,arg5=output)&0xff
         check(bool(ok)==bool(wanted),'lookup success/missing')
         if wanted:check(iv(output+0x318)==wanted and iv(output+0x310)==fid,'lookup retains ID/type')
-    ordinary_lookup=C.WINFUNCTYPE(C.c_uint64,C.c_uint64,C.c_int,C.c_int,C.c_int,C.c_uint64)(B+0x3479750)
+    ordinary_lookup=C.WINFUNCTYPE(C.c_uint64,C.c_uint64,C.c_int,C.c_int,C.c_int,C.c_uint64)(B+0x347cc80)
     for fid,wanted in [(103,True),(803,False),(987654,False)]:
         ok=ordinary_lookup(core,0,typ,fid,output)&0xff
         check(bool(ok)==wanted,'non-menu original lookup fallback')
@@ -178,11 +178,11 @@ for ordinary,extra in [(1,2),(11,3)]:
     check(call(5,library,0,0,0)==1234,'ordinary play path unchanged')
     check(call(5,library,0,0x10000000,0,arg6=0)==1234,'non-native filter fallback')
     for kw in [dict(wrong_outer=True),dict(wrong_inner=True)]:check(call(0,library,0,typ,0,**kw)==ordinary,'caller isolation')
-    for at,value,width in [(B+0xd9eb808,14,4),(B+0xf3fddbc,4,4),(B+0xf55c998,0,4),(B+0xf55c998,0xffffffff,4),(front+0x7b1,0,1),(front,0,8),(career,0,8),(binding,0,8),(child+0x1a8,0,8),(db,0,8)]:
+    for at,value,width in [(B+0xd9fd898,14,4),(B+0xf410dd0,4,4),(B+0xf56fe88,0,4),(B+0xf56fe88,0xffffffff,4),(front+0x7b1,0,1),(front,0,8),(career,0,8),(binding,0,8),(child+0x1a8,0,8),(db,0,8)]:
         original=C.string_at(at,width);put(at,value.to_bytes(width,'little'))
         check(call(0,library,0,typ,0)==ordinary,'scope fallback '+hex(at));put(at,original)
-    config=alloc(0x100);put(config+0x84,b'\1');q(B+0xf63f9f0,config)
-    check(call(0,library,0,typ,0)==ordinary,'online configuration fallback');q(B+0xf63f9f0,0)
+    config=alloc(0x100);put(config+0x84,b'\1');q(B+0xf652ee0,config)
+    check(call(0,library,0,typ,0)==ordinary,'online configuration fallback');q(B+0xf652ee0,0)
 
 for extra in [0,9]:
     make_books(1,extra);check(call(0,library,0,1,0)==1,'absent/oversize extension fallback')
@@ -195,13 +195,13 @@ check(call(0,library,1,1,0)==1,'nonzero library slot retains native count')
 check(call(0,library,0,2,0)==2,'different count type retains native result')
 for ordinal in [0x10000008,0x20000000]:
     check(call(5,library,0,ordinal,0)==1234,'out-of-range tagged index fallback')
-config=alloc(0x100);q(B+0xf63f9f0,config)
-check(call(0,library,0,1,0)==3,'verified offline configuration is accepted');q(B+0xf63f9f0,0)
+config=alloc(0x100);q(B+0xf652ee0,config)
+check(call(0,library,0,1,0)==3,'verified offline configuration is accepted');q(B+0xf652ee0,0)
 find=C.WINFUNCTYPE(C.c_uint64,C.c_uint64,C.c_int,C.c_int)(R+0x3800)
 check(find(core,2,803)!=0 and find(core,2,987654)==0 and find(core,7,803)==0,'bounded metadata lookup')
 root=qv(core+0xd0+0x10);original=C.string_at(root,8);q(root,root)
 check(find(core,999,1)==0,'cyclic tree bound');put(root,original)
-f=thunk(0);native=C.WINFUNCTYPE(C.c_uint64,C.c_uint64,C.c_uint64,C.c_uint64,C.c_uint64)(B+0x3489030)
+f=thunk(0);native=C.WINFUNCTYPE(C.c_uint64,C.c_uint64,C.c_uint64,C.c_uint64,C.c_uint64)(B+0x348c560)
 timings={}
 for name,fn in [('native',native),('candidate',f)]:
     rows=[]

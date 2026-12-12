@@ -13,9 +13,9 @@ k.VirtualAlloc.argtypes=[c.c_void_p,c.c_size_t,c.c_ulong,c.c_ulong];k.VirtualAll
 
 B=0x140000000;D=0x200000000;M=0x50000000
 
-sites=[0x4ff714e,0x4ff717b,0x4ff74e6]; skips=[0x4ff717b,0x4ff7217,0x4ff7583]; sizes=[16,20,20]
+sites=[0x4ffa30e,0x4ffa33b,0x4ffa6a6]; skips=[0x4ffa33b,0x4ffa3d7,0x4ffa743]; sizes=[16,20,20]
 
-pages={ (B+r)&~0xffff for r in sites+skips+[0x35ff9d0,0x36012d0,0xd9eb808,0xf3fddbc,0xf85f700,0xf85f5f0,0xf63f9f0,0xf54fa00,0xf54f540,0x36a14e0,0x5d5d090,0x5d5d0d0,0x5d5d120,0x35e48e0,0x377e3d0,0x7b9d9c0,0x5d4d990,0x5d4db8f,0x5d75f61,0x5d5e9b1,0x36018f0,0x7b82410,0x7baf760,0xfa602a0,0xdae5480,0x5d124b0,0x7bafa00,0x3f0a390,0x2ad9200,0xf8b3ba0,0x5d5da80,0x7bce980,0x7c1b950,0xbaebe18,0x25a3e60,0x5d4e1c0] }
+pages={ (B+r)&~0xffff for r in sites+skips+[0x3602ef0,0x36047f0,0xd9fd898,0xf410dd0,0xf879960,0xf879850,0xf652ee0,0xf562ef0,0xf562a30,0x36a4b90,0x5d60420,0x5d60460,0x5d604b0,0x35e7e10,0x3781ab0,0x7ba31f0,0x5d50d20,0x5d50f1f,0x5d75f61,0x5d61d41,0x3604e10,0x7b87c40,0x7bb4f90,0xfa7acf0,0xdaf7500,0x5d15840,0x7bb5230,0x3f0d8f0,0x2add1f0,0xf8cde00,0x5d60e10,0x7bd41b0,0x7c21180,0xbaf9b68,0x25a7b30,0x5d51550] }
 
 for a,n in [(M,0x10000),(D,0x10000)]+[(a,0x10000) for a in pages]:
 
@@ -37,12 +37,12 @@ def jump(n):return imm('ff2500000000',n)
 
 obj=M+0x2000;match=M+0x3000;wrapper=M+0x4000;states=M+0x5000;telemetry=M+0x6000;play=M+0x8000
 
-q(B+0xf85f700,wrapper);q(wrapper+16,match);q(B+0xf85f5f0,states)
+q(B+0xf879960,wrapper);q(wrapper+16,match);q(B+0xf879850,states)
 
 q(D+16,match);i(states+0xa0,1);i(states+0xa4,4)
 
 configuration=M+0x9000
-q(B+0xf63f9f0,configuration)
+q(B+0xf652ee0,configuration)
 c.c_ubyte.from_address(configuration+0x84).value=1
 
 checks=0
@@ -73,7 +73,7 @@ for gate in range(3):
 
          for flag in [0,1]:
 
-          i(D,enabled);i(D+4,0);i(B+0xd9eb808,mode);i(B+0xf3fddbc,kind);q(D+16,bound)
+          i(D,enabled);i(D+4,0);i(B+0xd9fd898,mode);i(B+0xf410dd0,kind);q(D+16,bound)
 
           c.c_ubyte.from_address(obj+(0x96 if gate==0 else 0x94)).value=flag
 
@@ -91,7 +91,7 @@ put(M+0x100,Path('Evidence/Gate2.bin').read_bytes())
 
 put(M,bytes.fromhex('53564883ec28')+imm('48bb',obj)+bytes.fromhex('33f6')+jump(M+0x100))
 
-put(B+skips[2],ending(1));i(D,1);q(D+16,match);i(B+0xd9eb808,SCOPE_MODE);i(B+0xf3fddbc,3);q(states+0x50,play)
+put(B+skips[2],ending(1));i(D,1);q(D+16,match);i(B+0xd9fd898,SCOPE_MODE);i(B+0xf410dd0,3);q(states+0x50,play)
 
 for phase in [1,3,4]:
 
@@ -117,15 +117,15 @@ q(states+0x50,0);i(states+0xa0,1)
 
 # Execute initial scenario commands at the safe gate using mocked native setters.
 
-put(B+0x5d5d090,bytes.fromhex('8991d0010000c3'))
+put(B+0x5d60420,bytes.fromhex('8991d0010000c3'))
 
-put(B+0x5d5d0d0,bytes.fromhex('f30f1189c0010000c3'))
+put(B+0x5d60460,bytes.fromhex('f30f1189c0010000c3'))
 
-put(B+0x5d5d120,bytes.fromhex('488b02488981680100008b4208898170010000c3'))
+put(B+0x5d604b0,bytes.fromhex('488b02488981680100008b4208898170010000c3'))
 
 put(M+0x100,Path('Evidence/Gate0.bin').read_bytes());put(M,bytes.fromhex('53564883ec28')+imm('48bb',obj)+bytes.fromhex('33f6')+jump(M+0x100))
 
-put(B+skips[0],ending(1));i(D,1);i(D+4,1);q(D+16,match);i(D+24,19);i(B+0xd9eb808,SCOPE_MODE);i(B+0xf3fddbc,3)
+put(B+skips[0],ending(1));i(D,1);i(D+4,1);q(D+16,match);i(D+24,19);i(B+0xd9fd898,SCOPE_MODE);i(B+0xf410dd0,3)
 
 f(D+32,0);f(D+36,35);f(D+40,0);i(D+44,3);f(D+48,42)
 
@@ -137,9 +137,9 @@ assert get(D+4)==0 and get(D+28)==19;checks+=1
 
 # The full HUD selector receives the existing UI manager and native auto-state.
 
-ui=M+0x9000;q(B+0xf54f540,ui)
+ui=M+0x9000;q(B+0xf562a30,ui)
 
-put(B+0x36a14e0,bytes.fromhex('89512044884124c3'))
+put(B+0x36a4b90,bytes.fromhex('89512044884124c3'))
 
 i(D+80,1);i(D+4,1);i(ui+0x20,-1);i(ui+0x24,0)
 
@@ -147,7 +147,7 @@ c.WINFUNCTYPE(None)(M)()
 
 assert get(ui+0x20)==20 and c.c_ubyte.from_address(ui+0x24).value==1;checks+=1
 
-q(B+0xf54f540,0);i(D+4,1)
+q(B+0xf562a30,0);i(D+4,1)
 
 c.WINFUNCTYPE(None)(M)();assert get(D+4)==0;checks+=1
 
@@ -155,7 +155,7 @@ i(D+80,0)
 
 # Absolute score updates execute once with the scenario on the game thread.
 
-put(B+0x35e48e0,bytes.fromhex('44898491d8010000c3'))
+put(B+0x35e7e10,bytes.fromhex('44898491d8010000c3'))
 
 i(D+4,1);i(D+84,1);i(D+88,6);i(D+92,10)
 
@@ -171,7 +171,7 @@ assert get(match+0x1dc)==10;checks+=1
 
 put(M+0x100,Path('Evidence/Trace.bin').read_bytes())
 
-put(B+0x5d5d120+19,bytes.fromhex('4881c4d00000005f488b5c2408488b742410c3'))
+put(B+0x5d604b0+19,bytes.fromhex('4881c4d00000005f488b5c2408488b742410c3'))
 
 v=M+0x7000;f(v,2);f(v+4,24);i(match+0x1d0,2);f(match+0x168,0);f(match+0x16c,20)
 
@@ -187,9 +187,9 @@ assert get(D+64)==1 and get(slot)==1 and c.c_float.from_address(slot+28).value==
 
 put(M+0x100,Path('Evidence/HudEntry.bin').read_bytes())
 
-put(B+0x36a14e0+14,bytes.fromhex('8911488b9c24800000004883c4605dc3'))
+put(B+0x36a4b90+14,bytes.fromhex('8911488b9c24800000004883c4605dc3'))
 
-cfg=M+0xa000;pause=M+0xb000;q(B+0xf63f9f0,cfg);q(B+0xf54fa00,pause)
+cfg=M+0xa000;pause=M+0xb000;q(B+0xf652ee0,cfg);q(B+0xf562ef0,pause)
 
 for enabled in [0,1]:
 
@@ -209,7 +209,7 @@ for enabled in [0,1]:
 
         for requested in [0,2,20]:
 
-         i(D,enabled);i(D+80,hud);i(B+0xd9eb808,mode);i(B+0xf3fddbc,kind);q(D+16,bound)
+         i(D,enabled);i(D+80,hud);i(B+0xd9fd898,mode);i(B+0xf410dd0,kind);q(D+16,bound)
 
          c.c_ubyte.from_address(cfg+0x84).value=practice;c.c_ubyte.from_address(pause).value=paused;i(states+0xa0,phase)
 
@@ -229,11 +229,11 @@ for enabled in [0,1]:
 
 put(M+0x100,Path('Evidence/LineGuard.bin').read_bytes())
 
-put(B+0x5d5d0d0,jump(M+0x100))
+put(B+0x5d60460,jump(M+0x100))
 
-put(B+0x5d5d0d0+16,bytes.fromhex('f30f1189c0010000c5f8287424304883c448c3'))
+put(B+0x5d60460+16,bytes.fromhex('f30f1189c0010000c5f8287424304883c448c3'))
 
-put(B+0x4ff78ae,b'\xe8'+struct.pack('<i',0x5d5d0d0-0x4ff78ae-5)+b'\xc3')
+put(B+0x4ffaa6e,b'\xe8'+struct.pack('<i',0x5d60460-0x4ffaa6e-5)+b'\xc3')
 
 for enabled in [0,1]:
 
@@ -245,9 +245,9 @@ for enabled in [0,1]:
 
     for practice_caller in [False,True]:
 
-     i(D,enabled);i(B+0xd9eb808,mode);i(B+0xf3fddbc,kind);q(D+16,bound);f(match+0x1c0,44)
+     i(D,enabled);i(B+0xd9fd898,mode);i(B+0xf410dd0,kind);q(D+16,bound);f(match+0x1c0,44)
 
-     target=B+0x4ff78ae if practice_caller else B+0x5d5d0d0
+     target=B+0x4ffaa6e if practice_caller else B+0x5d60460
 
      # The extra call frame at the fake practice site must remain aligned.
 
@@ -267,7 +267,7 @@ for enabled in [0,1]:
 
 put(M+0x100,Path('Evidence/StatsVisibility.bin').read_bytes())
 
-put(B+0x377e3d0+14,bytes.fromhex('31c04883c4405bc3'))
+put(B+0x3781ab0+14,bytes.fromhex('31c04883c4405bc3'))
 
 expression=M+0xd000;q(expression,M+0xd100);q(D+120,expression)
 
@@ -283,7 +283,7 @@ for enabled in [0,1]:
 
      for selected in [expression,expression+16]:
 
-      i(D,enabled);i(B+0xd9eb808,mode);i(B+0xf3fddbc,kind);q(D+16,bound);c.c_ubyte.from_address(cfg+0x84).value=practice
+      i(D,enabled);i(B+0xd9fd898,mode);i(B+0xf410dd0,kind);q(D+16,bound);c.c_ubyte.from_address(cfg+0x84).value=practice
 
       entry=bytes.fromhex('4883ec28')+imm('48b9',selected)+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3')
 
@@ -309,7 +309,7 @@ rows=D+4608;put(rows,b'Practice plays\0');put(rows+64,b'7\0');put(rows+96,b'0\0'
 
 put(rows+128,b'Defensive points\0');put(rows+128+64,b'0\0');put(rows+128+96,b'10\0');q(D+144,rows);i(D+152,2)
 
-i(D,1);i(B+0xd9eb808,SCOPE_MODE);i(B+0xf3fddbc,3);q(D+16,match);c.c_ubyte.from_address(cfg+0x84).value=1
+i(D,1);i(B+0xd9fd898,SCOPE_MODE);i(B+0xf410dd0,3);q(D+16,match);c.c_ubyte.from_address(cfg+0x84).value=1
 
 put(M+0x100,Path('Evidence/SessionStats.bin').read_bytes())
 
@@ -317,21 +317,21 @@ put(M,bytes.fromhex('4883ec28')+imm('48ba',stat_ui)+imm('48b8',M+0x100)+bytes.fr
 
 c.WINFUNCTYPE(None)(M)()
 
-assert out==[(0,B+0xbab6fc0,'Practice plays'),(0,B+0xbab6fd0,'7'),(0,B+0xbab6fe0,'0'),(0,B+0xbab6ff0,0),(1,B+0xbab6fc0,'Defensive points'),(1,B+0xbab6fd0,'0'),(1,B+0xbab6fe0,'10'),(1,B+0xbab6ff0,0)];checks+=1
+assert out==[(0,B+0xbac4d20,'Practice plays'),(0,B+0xbac4d30,'7'),(0,B+0xbac4d40,'0'),(0,B+0xbac4d50,0),(1,B+0xbac4d20,'Defensive points'),(1,B+0xbac4d30,'0'),(1,B+0xbac4d40,'10'),(1,B+0xbac4d50,0)];checks+=1
 
 # Outside the practice scope, the original native provider remains selected.
 
-put(B+0x7b9d9c0+15,imm('48b8',telemetry)+bytes.fromhex('c70003000000488b5c2408488b6c2410488b742418c3'))
+put(B+0x7ba31f0+15,imm('48b8',telemetry)+bytes.fromhex('c70003000000488b5c2408488b6c2410488b742418c3'))
 
 for disabled in ['enabled','mode','kind','match','practice','rows']:
 
- i(D,1);i(B+0xd9eb808,SCOPE_MODE);i(B+0xf3fddbc,3);q(D+16,match);c.c_ubyte.from_address(cfg+0x84).value=1;q(D+144,rows)
+ i(D,1);i(B+0xd9fd898,SCOPE_MODE);i(B+0xf410dd0,3);q(D+16,match);c.c_ubyte.from_address(cfg+0x84).value=1;q(D+144,rows)
 
  if disabled=='enabled':i(D,0)
 
- elif disabled=='mode':i(B+0xd9eb808,13)
+ elif disabled=='mode':i(B+0xd9fd898,13)
 
- elif disabled=='kind':i(B+0xf3fddbc,4)
+ elif disabled=='kind':i(B+0xf410dd0,4)
 
  elif disabled=='match':q(D+16,match+16)
 
@@ -347,27 +347,27 @@ for disabled in ['enabled','mode','kind','match','practice','rows']:
 
 put(M+0x100,Path('Evidence/ReturnGuard.bin').read_bytes())
 
-put(B+0x5d4d990,jump(M+0x100))
+put(B+0x5d50d20,jump(M+0x100))
 
-put(B+0x5d4d9a1,imm('48b8',telemetry)+bytes.fromhex('c700010000004883c438c3'))
+put(B+0x5d50d31,imm('48b8',telemetry)+bytes.fromhex('c700010000004883c438c3'))
 
-put(B+0x5d4db8f,imm('48b8',telemetry)+bytes.fromhex('c700020000004883c438c3'))
+put(B+0x5d50f1f,imm('48b8',telemetry)+bytes.fromhex('c700020000004883c438c3'))
 
-for caller in [0x5d75eb6,0x5d5e876]:
+for caller in [0x5d79246,0x5d61c06]:
 
- put(B+caller-5,b'\xe8'+struct.pack('<i',0x5d4d990-caller)+b'\xc3')
+ put(B+caller-5,b'\xe8'+struct.pack('<i',0x5d50d20-caller)+b'\xc3')
 
 def practice_scope(disabled=None):
 
  i(D+12012,0);i(D+12016,0)
 
- i(D,1);i(B+0xd9eb808,SCOPE_MODE);i(B+0xf3fddbc,3);q(D+16,match);c.c_ubyte.from_address(cfg+0x84).value=1
+ i(D,1);i(B+0xd9fd898,SCOPE_MODE);i(B+0xf410dd0,3);q(D+16,match);c.c_ubyte.from_address(cfg+0x84).value=1
 
  if disabled=='enabled':i(D,0)
 
- elif disabled=='mode':i(B+0xd9eb808,13)
+ elif disabled=='mode':i(B+0xd9fd898,13)
 
- elif disabled=='kind':i(B+0xf3fddbc,4)
+ elif disabled=='kind':i(B+0xf410dd0,4)
 
  elif disabled=='match':q(D+16,match+16)
 
@@ -381,7 +381,7 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
    for changed in [False,True]:
 
-    for caller in [0x5d75eb6,0x5d5e876,None]:
+    for caller in [0x5d79246,0x5d61c06,None]:
 
      for already_ending in [0,1]:
 
@@ -391,13 +391,13 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
       i(telemetry,0);i(D+160,0)
 
-      target=B+caller-5 if caller else B+0x5d4d990;adjust=0x20 if caller else 0x28
+      target=B+caller-5 if caller else B+0x5d50d20;adjust=0x20 if caller else 0x28
 
       put(M,bytes.fromhex('4883ec')+bytes([adjust])+imm('48b9',match)+imm('48b8',target)+bytes.fromhex('ffd04883c4')+bytes([adjust])+b'\xc3')
 
       c.WINFUNCTYPE(None)(M)()
 
-      suppressed=disabled is None and phase==3 and not scored and (caller==0x5d5e876 or caller==0x5d75eb6 and changed)
+      suppressed=disabled is None and phase==3 and not scored and (caller==0x5d61c06 or caller==0x5d79246 and changed)
 
       assert get(D+160)==int(suppressed)
 
@@ -411,9 +411,9 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
 put(M+0x100,Path('Evidence/PlayCallTick.bin').read_bytes())
 
-put(B+0x36018f0+19,bytes.fromhex('4881c4d8000000415d5e5b5dc3'))
+put(B+0x3604e10+19,bytes.fromhex('4881c4d8000000415d5e5b5dc3'))
 
-play_manager=M+0xa800;q(B+0xfa602a0,play_manager)
+play_manager=M+0xa800;q(B+0xfa7acf0,play_manager)
 
 cpu_calls=[];ui_calls=[]
 
@@ -437,9 +437,9 @@ ui_mock=UiShow(lambda this,delay:ui_calls.append((this,delay)))
 
 # The callbacks also validate actual Win64 argument passing and stack alignment.
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value));put(B+0x7baf760,jump(c.cast(ui_mock,c.c_void_p).value))
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value));put(B+0x7bb4f90,jump(c.cast(ui_mock,c.c_void_p).value))
 
-put(B+0x5d124b0,jump(c.cast(transition_mock,c.c_void_p).value))
+put(B+0x5d15840,jump(c.cast(transition_mock,c.c_void_p).value))
 
 for disabled in [None,'enabled','mode','kind','match','practice']:
 
@@ -463,7 +463,7 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
      assert cpu_calls==[]
 
-     assert ui_calls==([(B+0xdae5480,0)] if active else [])
+     assert ui_calls==([(B+0xdaf7500,0)] if active else [])
 
      assert transition_calls==([(states,5)] if active else [])
 
@@ -481,7 +481,7 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
 put(M+0x100,Path('Evidence/EarlyPlayCall.bin').read_bytes())
 
-put(B+0x5d4e1c0+15,imm('48b8',telemetry)+bytes.fromhex('ff4010c3'))
+put(B+0x5d51550+15,imm('48b8',telemetry)+bytes.fromhex('ff4010c3'))
 
 for disabled in [None,'enabled','mode','kind','match','practice']:
 
@@ -509,7 +509,7 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
       assert get(telemetry+16)==int(not active),(disabled,phase,paused,scenario,request,user)
 
-      assert ui_calls==([(B+0xdae5480,0)] if active else [])
+      assert ui_calls==([(B+0xdaf7500,0)] if active else [])
 
       assert transition_calls==([(states,5)] if active else [])
 
@@ -543,13 +543,13 @@ for name in ['ReturnGuard','PlayCallTick','EarlyPlayCall']:
 
 saved=M+0x7000;vectors=M+0xb000;manager=M+0xa800
 
-q(B+0xfa602a0,manager)
+q(B+0xfa7acf0,manager)
 
 clobber=bytes.fromhex('31c031c931d24531c04531c94531d24531db')
 
 for x in range(6):clobber+=bytes.fromhex('660fef')+bytes([0xc0+x*9])
 
-for site,offset in [(0x7b82410,0x200),(0x7baf760,0x220)]:
+for site,offset in [(0x7b87c40,0x200),(0x7bb4f90,0x220)]:
 
  put(B+site,imm('48b8',saved+offset)+bytes.fromhex('4889088950084889e14883e10f89480c')+clobber+b'\xc3')
 
@@ -589,7 +589,7 @@ for picker in ['PlayCallTick','EarlyPlayCall']:
 
   assert c.string_at(saved+64,96)==bytes(range(96))
 
-  assert c.c_uint64.from_address(saved+0x220).value==B+0xdae5480 and get(saved+0x228)==0
+  assert c.c_uint64.from_address(saved+0x220).value==B+0xdaf7500 and get(saved+0x228)==0
 
   assert get(saved+0x22c)==8;checks+=1
 
@@ -599,17 +599,17 @@ for picker in ['PlayCallTick','EarlyPlayCall']:
 
 put(M+0x100,Path('Evidence/PracticePlayCallUi.bin').read_bytes())
 
-put(B+0x7baf760,imm('48b8',telemetry)+bytes.fromhex('c70001000000895004c3'))
+put(B+0x7bb4f90,imm('48b8',telemetry)+bytes.fromhex('c70001000000895004c3'))
 
-put(B+0x3f0a390,imm('48b8',telemetry)+bytes.fromhex('ff4008c3'))
+put(B+0x3f0d8f0,imm('48b8',telemetry)+bytes.fromhex('ff4008c3'))
 
-put(B+0x7bafa00+16,imm('48b8',telemetry)+bytes.fromhex('c700020000004883c438c3'))
+put(B+0x7bb5230+16,imm('48b8',telemetry)+bytes.fromhex('c700020000004883c438c3'))
 
 for disabled in [None,'enabled','mode','kind','match','practice']:
 
  for phase in [1,3,4,5]:
 
-  for adapter in [B+0xdae5480,M+0xa800]:
+  for adapter in [B+0xdaf7500,M+0xa800]:
 
    practice_scope(disabled);i(D+12448,0);i(states+0xa0,phase);i(telemetry,0);i(telemetry+4,99);i(telemetry+8,0);i(D+176,0)
 
@@ -617,7 +617,7 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
    c.WINFUNCTYPE(None)(M)()
 
-   active=disabled is None and phase==5 and adapter==B+0xdae5480
+   active=disabled is None and phase==5 and adapter==B+0xdaf7500
 
    assert get(telemetry)==(1 if active else 2)
 
@@ -638,7 +638,7 @@ for enabled in [0,1]:
   for phase in [1,5]:
    practice_scope();i(D,enabled);i(D+12368,1);i(D+12448,request);i(states+0xa0,phase)
    i(telemetry,0);i(telemetry+8,0);i(D+176,0)
-   put(M,bytes.fromhex('4883ec28')+imm('48b9',B+0xdae5480)+bytes.fromhex('33d2')+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3'))
+   put(M,bytes.fromhex('4883ec28')+imm('48b9',B+0xdaf7500)+bytes.fromhex('33d2')+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3'))
    c.WINFUNCTYPE(None)(M)()
    suppressed=phase==5 and request in [1,2]
    custom=not suppressed and enabled==1 and phase==5
@@ -650,7 +650,7 @@ i(D+12448,0);i(D+12368,0)
 
 # Published filtered choice and matching offense payload for the phase-5 hook.
 
-service=M+0xc000;q(B+0xf8b3ba0,service);q(D+12000,B+0x7b82410)
+service=M+0xc000;q(B+0xf8cde00,service);q(D+12000,B+0x7b87c40)
 
 def ready_choice(user,defending=False):
 
@@ -668,13 +668,13 @@ def ready_choice(user,defending=False):
 
 put(M+0x100,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 
-put(B+0x35ff9d0+14,bytes.fromhex('415f5dc3'))
+put(B+0x3602ef0+14,bytes.fromhex('415f5dc3'))
 
-initial_state=M+0xa600;q(states+0x58,initial_state);q(B+0xfa602a0,manager)
+initial_state=M+0xa600;q(states+0x58,initial_state);q(B+0xfa7acf0,manager)
 
 i(manager+0x50c,0x101)
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value))
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value))
 
 for disabled in [None,'enabled','mode','kind','match','practice']:
 
@@ -716,7 +716,7 @@ for owner in [False,True]:
 
    practice_scope();i(states+0xa0,5);i(initial_state+0x10,2);i(D+4,1);i(D+180,0);i(D+184,0);i(D+168,user_team);i(match+0x1c8,user_team);ready_choice(user_team)
 
-   q(B+0xfa602a0,manager if manager_ready else 0);cpu_calls.clear()
+   q(B+0xfa7acf0,manager if manager_ready else 0);cpu_calls.clear()
 
    put(M,bytes.fromhex('4883ec28')+imm('48b9',initial_state if owner else M+0xa800)+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3'))
 
@@ -734,7 +734,7 @@ for owner in [False,True]:
 
 # No CPU choice is lost to that reset; repeated waiting ticks do not reroll it.
 
-practice_scope();i(states+0xa0,5);i(D+4,1);i(D+180,0);i(D+184,0);i(D+168,0);i(match+0x1c8,0);ready_choice(0);q(B+0xfa602a0,manager);cpu_calls.clear()
+practice_scope();i(states+0xa0,5);i(D+4,1);i(D+180,0);i(D+184,0);i(D+168,0);i(match+0x1c8,0);ready_choice(0);q(B+0xfa7acf0,manager);cpu_calls.clear()
 
 put(M,bytes.fromhex('4883ec28')+imm('48b9',initial_state)+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3'))
 
@@ -752,7 +752,7 @@ checks+=1
 
 for user_team in [0,1]:
 
- practice_scope();i(states+0xa0,5);i(initial_state+0x10,2);i(D+4,1);i(D+180,0);i(D+184,0);i(D+168,1-user_team);i(match+0x1c8,user_team);ready_choice(user_team);q(B+0xfa602a0,manager);cpu_calls.clear()
+ practice_scope();i(states+0xa0,5);i(initial_state+0x10,2);i(D+4,1);i(D+180,0);i(D+184,0);i(D+168,1-user_team);i(match+0x1c8,user_team);ready_choice(user_team);q(B+0xfa7acf0,manager);cpu_calls.clear()
 
  i(manager+0x50c,1<<(8*(1-user_team)))
 
@@ -776,7 +776,7 @@ i(manager+0x50c,0x101)
 
 # and native VMOVSS prologue survive both user-team indices.
 
-put(B+0x7b82410,imm('48b8',saved+0x200)+bytes.fromhex('4889088950084889e14883e10f89480c')+clobber+b'\xc3')
+put(B+0x7b87c40,imm('48b8',saved+0x200)+bytes.fromhex('4889088950084889e14883e10f89480c')+clobber+b'\xc3')
 
 for user_team in [0,1]:
 
@@ -814,13 +814,13 @@ assert len(Path('Evidence/InitialPlayCallTick.bin').read_bytes())<=1024
 
 put(M+0x100,Path('Evidence/InitialSetupTick.bin').read_bytes())
 
-put(B+0x36012d0+18,bytes.fromhex('4883c4785e5dc3'))
+put(B+0x36047f0+18,bytes.fromhex('4883c4785e5dc3'))
 
-put(B+0x2ad9200,b'\x50'+imm('48b8',telemetry)+bytes.fromhex('ff0058c3'))
+put(B+0x2add1f0,b'\x50'+imm('48b8',telemetry)+bytes.fromhex('ff0058c3'))
 
-setup_state=M+0xa700;q(states+0x60,setup_state);q(B+0xfa602a0,manager)
+setup_state=M+0xa700;q(states+0x60,setup_state);q(B+0xfa7acf0,manager)
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value))
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value))
 
 for disabled in [None,'enabled','mode','kind','match','practice']:
 
@@ -864,7 +864,7 @@ for owner in [False,True]:
 
    practice_scope();i(states+0xa0,6);i(setup_state+0x38,2);i(D+4,1);i(D+192,0);i(D+184,0);i(D+188,0);i(D+168,user_team)
 
-   q(B+0xfa602a0,manager if manager_ready else 0);cpu_calls.clear()
+   q(B+0xfa7acf0,manager if manager_ready else 0);cpu_calls.clear()
 
    put(M,bytes.fromhex('4883ec28')+imm('48b9',setup_state if owner else M+0xa800)+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3'))
 
@@ -878,9 +878,9 @@ for owner in [False,True]:
 
    checks+=1
 
-put(B+0x7b82410,imm('48b8',saved+0x200)+bytes.fromhex('4889088950084889e14883e10f89480c')+clobber+b'\xc3')
+put(B+0x7b87c40,imm('48b8',saved+0x200)+bytes.fromhex('4889088950084889e14883e10f89480c')+clobber+b'\xc3')
 
-q(B+0xfa602a0,manager)
+q(B+0xfa7acf0,manager)
 
 for user_team in [0,1]:
 
@@ -916,13 +916,13 @@ assert len(Path('Evidence/InitialSetupTick.bin').read_bytes())<=1024
 
 put(M+0x1000,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value))
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value))
 
 for user_team in [0,1]:
 
  practice_scope();i(D+4,1);i(D+180,0);i(D+192,0);i(D+184,0);i(D+188,0);i(D+168,1-user_team);i(match+0x1c8,1-user_team);cpu_calls.clear()
 
- q(B+0xfa602a0,manager);i(setup_state+0x38,2);i(initial_state+0x10,2);i(manager+0x50c,0)
+ q(B+0xfa7acf0,manager);i(setup_state+0x38,2);i(initial_state+0x10,2);i(manager+0x50c,0)
 
  i(states+0xa0,6)
 
@@ -950,13 +950,13 @@ i(manager+0x50c,0x101)
 
 put(M+0x1000,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value))
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value))
 
 for user_team in [0,1]:
 
  practice_scope();i(D+4,1);i(D+180,0);i(D+192,0);i(D+184,0);i(D+188,0);i(D+168,user_team);i(match+0x1c8,user_team);ready_choice(user_team);cpu_calls.clear()
 
- q(B+0xfa602a0,manager);i(setup_state+0x38,2);i(initial_state+0x10,2)
+ q(B+0xfa7acf0,manager);i(setup_state+0x38,2);i(initial_state+0x10,2)
 
  for phase,obj,target in [(6,setup_state,M+0x100),(5,initial_state,M+0x1000),(6,setup_state,M+0x100),(5,initial_state,M+0x1000)]:
 
@@ -982,9 +982,9 @@ recovery_state=M+0xa600
 
 put(M+0x100,recovery_build(D,B,recovery_state))
 
-put(B+0x35ff9d0+14,bytes.fromhex('415f5dc3'))
+put(B+0x3602ef0+14,bytes.fromhex('415f5dc3'))
 
-put(B+0x7bafa00,imm('48b8',telemetry)+bytes.fromhex('ff00')+clobber+b'\xc3')
+put(B+0x7bb5230,imm('48b8',telemetry)+bytes.fromhex('ff00')+clobber+b'\xc3')
 
 for phase in [1,3,4,5]:
 
@@ -1034,7 +1034,7 @@ checks+=1
 
 put(M+0x100,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value));q(B+0xfa602a0,manager)
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value));q(B+0xfa7acf0,manager)
 
 for user in [0,1]:
 
@@ -1056,7 +1056,7 @@ for user in [0,1]:
 
 # Execute the real filtered submission wrapper with native registration mocked.
 
-for rva in [0xe2d3918,0xae3a1b0,0x4ff8ca0,0x5f0d650]:
+for rva in [0xe2e6818,0xae47590,0x4ffbe60,0x5f10d10]:
 
  page=(B+rva)&~0xffff
 
@@ -1064,7 +1064,7 @@ for rva in [0xe2d3918,0xae3a1b0,0x4ff8ca0,0x5f0d650]:
 
   assert k.VirtualAlloc(page,0x10000,0x3000,0x40)==page;pages.add(page)
 
-bus=M+0xd000;vtable=M+0xd800;q(bus,vtable);q(B+0xe2d3918,bus)
+bus=M+0xd000;vtable=M+0xd800;q(bus,vtable);q(B+0xe2e6818,bus)
 
 register_calls=[];submit_calls=[];configure_calls=[]
 
@@ -1092,9 +1092,9 @@ configuration_mock=Configure(lambda this,team,mode,form,set:configure_calls.appe
 
 q(vtable+0x418,c.cast(registration_mock,c.c_void_p).value)
 
-put(B+0x5f0d650,jump(c.cast(submission_mock,c.c_void_p).value));put(B+0x4ff8ca0,jump(c.cast(configuration_mock,c.c_void_p).value))
+put(B+0x5f10d10,jump(c.cast(submission_mock,c.c_void_p).value));put(B+0x4ffbe60,jump(c.cast(configuration_mock,c.c_void_p).value))
 
-put(B+0xae3a1b0,struct.pack('<iiii',-1,-1,-1,0))
+put(B+0xae47590,struct.pack('<iiii',-1,-1,-1,0))
 
 put(M+0x100,Path('Evidence/DefenseCommit.bin').read_bytes())
 
@@ -1128,7 +1128,7 @@ put(M+0x100,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 
 put(M+0x1000,Path('Evidence/PlayCallRefresh.bin').read_bytes());q(D+12392,M+0x1000)
 
-put(B+0x7baf760,imm('48b8',saved+0x200)+bytes.fromhex('4889088950084889e14883e10f89480c')+clobber+b'\xc3')
+put(B+0x7bb4f90,imm('48b8',saved+0x200)+bytes.fromhex('4889088950084889e14883e10f89480c')+clobber+b'\xc3')
 
 practice_scope();i(states+0xa0,5);i(initial_state+0x10,2);i(D+12016,1);i(D+164,1);i(D+180,1)
 
@@ -1148,7 +1148,7 @@ assert [c.c_uint64.from_address(saved+x*8).value for x in range(6)]==refresh_exp
 
 assert c.string_at(saved+64,96)==bytes(range(96))
 
-assert c.c_uint64.from_address(saved+0x200).value==B+0xdae5480 and get(saved+0x208)==0 and get(saved+0x20c)==8
+assert c.c_uint64.from_address(saved+0x200).value==B+0xdaf7500 and get(saved+0x208)==0 and get(saved+0x20c)==8
 
 assert get(D+12016)==get(D+164)==0 and get(D+180)==1
 
@@ -1160,7 +1160,7 @@ i(saved+0x208,999);c.WINFUNCTYPE(None)(M)();assert get(saved+0x208)==999;checks+
 
 put(M+0x100,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value))
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value))
 
 for user in [0,1]:
 
@@ -1222,7 +1222,7 @@ for user in [0,1]:
 
 put(M+0x100,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 
-put(B+0x7b82410,jump(c.cast(cpu_mock,c.c_void_p).value))
+put(B+0x7b87c40,jump(c.cast(cpu_mock,c.c_void_p).value))
 
 for user in [0,1]:
 
@@ -1270,11 +1270,11 @@ for user in [0,1]:
 
 put(M+0x100,Path('Evidence/PlayCallTick.bin').read_bytes())
 
-put(B+0x5d5d090,bytes.fromhex('8991d0010000c3'))
+put(B+0x5d60420,bytes.fromhex('8991d0010000c3'))
 
-put(B+0x5d5d0d0,bytes.fromhex('f30f1189c0010000c3'))
+put(B+0x5d60460,bytes.fromhex('f30f1189c0010000c3'))
 
-put(B+0x5d5d120,bytes.fromhex('488b02488981680100008b4208898170010000c3'))
+put(B+0x5d604b0,bytes.fromhex('488b02488981680100008b4208898170010000c3'))
 
 for disabled in [None,'enabled','mode','kind','match','practice']:
 
@@ -1312,9 +1312,9 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
 # together on the game thread; a second tick cannot apply the handoff again.
 
-put(B+0x5d5da80,bytes.fromhex('8991c8010000')+imm('48b8',telemetry)+bytes.fromhex('ff00c3'))
+put(B+0x5d60e10,bytes.fromhex('8991c8010000')+imm('48b8',telemetry)+bytes.fromhex('ff00c3'))
 
-put(B+0x35e48e0,bytes.fromhex('44898491d8010000c3'))
+put(B+0x35e7e10,bytes.fromhex('44898491d8010000c3'))
 
 for target in [0,1]:
 
@@ -1358,9 +1358,9 @@ assert len(Path('Evidence/PlayCallTick.bin').read_bytes())<=1024
 
 put(M+0x100,Path('Evidence/PlayCallTick.bin').read_bytes())
 
-put(B+0x5d124b0,jump(c.cast(transition_mock,c.c_void_p).value))
+put(B+0x5d15840,jump(c.cast(transition_mock,c.c_void_p).value))
 
-put(B+0x7baf760,jump(c.cast(ui_mock,c.c_void_p).value))
+put(B+0x7bb4f90,jump(c.cast(ui_mock,c.c_void_p).value))
 
 for team in [0,1]:
 
@@ -1404,9 +1404,9 @@ for team in [0,1]:
 
 put(M+0x100,Path('Evidence/PlayCallTick.bin').read_bytes())
 
-put(B+0x5d124b0,jump(c.cast(transition_mock,c.c_void_p).value))
+put(B+0x5d15840,jump(c.cast(transition_mock,c.c_void_p).value))
 
-put(B+0x7baf760,jump(c.cast(ui_mock,c.c_void_p).value))
+put(B+0x7bb4f90,jump(c.cast(ui_mock,c.c_void_p).value))
 
 for target in [0,1]:
 
@@ -1424,13 +1424,13 @@ for target in [0,1]:
 
     i(match+0x1c8,1-target);i(match+0x1cc,1-target);f(D+36,15);f(D+48,25);i(D+44,1)
 
-    q(B+0xfa602a0,manager);ui_calls.clear();transition_calls.clear()
+    q(B+0xfa7acf0,manager);ui_calls.clear();transition_calls.clear()
 
     put(M,bytes.fromhex('4883ec28')+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3'))
 
     c.WINFUNCTYPE(None)(M)();active=phase==1 and not paused
 
-    assert ui_calls==([(B+0xdae5480,0)] if active else [])
+    assert ui_calls==([(B+0xdaf7500,0)] if active else [])
 
     assert transition_calls==([(states,5)] if active else [])
 
@@ -1452,9 +1452,9 @@ for target in [0,1]:
 
 put(M+0x100,Path('Evidence/ModeDispatch.bin').read_bytes())
 
-put(B+0x7c1b950,bytes.fromhex('b86f000000c3'))
+put(B+0x7c21180,bytes.fromhex('b86f000000c3'))
 
-put(B+0x7bce980+19,imm('48b8',telemetry)+bytes.fromhex('488908c700de0000004883c4205bc3'))
+put(B+0x7bd41b0+19,imm('48b8',telemetry)+bytes.fromhex('488908c700de0000004883c4205bc3'))
 
 for disabled in [None,'enabled','mode','kind','match','practice']:
 
@@ -1472,7 +1472,7 @@ for disabled in [None,'enabled','mode','kind','match','practice']:
 
   if active:assert result==111
 
-  else:assert c.c_uint64.from_address(telemetry).value==((B+0xbaebe18)&~0xffffffff)|222
+  else:assert c.c_uint64.from_address(telemetry).value==((B+0xbaf9b68)&~0xffffffff)|222
 
   checks+=1
 
@@ -1484,7 +1484,7 @@ assert len(Path('Evidence/ModeDispatch.bin').read_bytes())<=1024
 
 put(M+0x100,Path('Evidence/ModeText.bin').read_bytes())
 
-put(B+0x25a3e60+15,bytes.fromhex('4c89c04883c4405f488b5c2410488b742418c3'))
+put(B+0x25a7b30+15,bytes.fromhex('4c89c04883c4405f488b5c2410488b742418c3'))
 
 q(D+12056,M+0xd038);q(D+12064,M+0xd238)
 
@@ -1538,15 +1538,15 @@ assert len(restore_body)<=2048
 put(restore_address,restore_body)
 native_ui_calls=[]
 native_ui_mock=UiShow(lambda this,delay:native_ui_calls.append((this,delay)))
-put(B+0x7bafa00,jump(c.cast(native_ui_mock,c.c_void_p).value))
-put(B+0x7baf760,jump(c.cast(ui_mock,c.c_void_p).value))
-put(B+0x5d124b0,jump(c.cast(transition_mock,c.c_void_p).value))
-put(B+0x5d5d090,bytes.fromhex('8991d0010000c3'))
-put(B+0x5d5d0d0,bytes.fromhex('f30f1189c0010000c3'))
-put(B+0x5d5d120,bytes.fromhex('488b02488981680100008b4208898170010000c3'))
-put(B+0x35e48e0,bytes.fromhex('44898491d8010000c3'))
-put(B+0x36a14e0,bytes.fromhex('89512044884124c3'))
-q(B+0xf54f540,ui);q(B+0xf54fa00,pause)
+put(B+0x7bb5230,jump(c.cast(native_ui_mock,c.c_void_p).value))
+put(B+0x7bb4f90,jump(c.cast(ui_mock,c.c_void_p).value))
+put(B+0x5d15840,jump(c.cast(transition_mock,c.c_void_p).value))
+put(B+0x5d60420,bytes.fromhex('8991d0010000c3'))
+put(B+0x5d60460,bytes.fromhex('f30f1189c0010000c3'))
+put(B+0x5d604b0,bytes.fromhex('488b02488981680100008b4208898170010000c3'))
+put(B+0x35e7e10,bytes.fromhex('44898491d8010000c3'))
+put(B+0x36a4b90,bytes.fromhex('89512044884124c3'))
+q(B+0xf562a30,ui);q(B+0xf562ef0,pause)
 for request in [0,1,2,3]:
  for enabled in [0,1]:
   for disabled in [None,'mode','kind','match','practice','menus']:
@@ -1593,8 +1593,8 @@ for request in [0,1,2,3]:
        assert not native_ui_calls and not ui_calls and get(D+28)==0 and get(D+12384)==0
       i(initial_state+0x10,2);c.WINFUNCTYPE(None)(M)()
       assert get(D+28)==119 and get(D+12448)==0 and get(D+12384)==1
-      assert native_ui_calls==([(B+0xdae5480,0)] if request==1 else [])
-      assert ui_calls==([(B+0xdae5480,0)] if request==2 else [])
+      assert native_ui_calls==([(B+0xdaf7500,0)] if request==1 else [])
+      assert ui_calls==([(B+0xdaf7500,0)] if request==2 else [])
      c.WINFUNCTYPE(None)(M)();assert get(D+12384)==int(active)
      checks+=1
 
@@ -1637,7 +1637,7 @@ for team in [0,1]:
    assert get(D+28)==0 and get(D+12384)==0
   i(initial_state+0x10,2);c.WINFUNCTYPE(None)(M)()
   assert get(states+0xa0)==5 and get(D+28)==141 and get(D+12384)==1 and get(D+12448)==0
-  assert get(manager+0x50c)==0 and ui_calls==[(B+0xdae5480,0)] and not native_ui_calls and not cpu_calls
+  assert get(manager+0x50c)==0 and ui_calls==[(B+0xdaf7500,0)] and not native_ui_calls and not cpu_calls
   assert get(D+12416)==team and get(D+12420)==1
   c.WINFUNCTYPE(None)(M)();assert get(D+12384)==1
   checks+=1
@@ -1661,12 +1661,12 @@ for team in [0,1]:
     i(initial_state+0x10,stage);c.WINFUNCTYPE(None)(M)()
     assert get(D+28)==0 and not native_ui_calls
    i(initial_state+0x10,2);c.WINFUNCTYPE(None)(M)()
-   assert native_ui_calls==[(B+0xdae5480,0)] and not ui_calls and not cpu_calls
+   assert native_ui_calls==[(B+0xdaf7500,0)] and not ui_calls and not cpu_calls
    assert transition_calls==[(states,5)] and get(states+0xa0)==5
    assert get(manager+0x50c)==0x5a6b0000 # clear only the stale readiness bytes
    assert get(D+28)==142 and get(D+12384)==1 and get(D+12448)==0
    c.WINFUNCTYPE(None)(M)()
-   assert native_ui_calls==[(B+0xdae5480,0)] and get(D+12384)==1
+   assert native_ui_calls==[(B+0xdaf7500,0)] and get(D+12384)==1
    checks+=1
 i(manager+0x50c,0)
 
@@ -1699,7 +1699,7 @@ def finish_first_snap(this,delay):
  q(states+0x50,play);i(play+0x250,0);c.c_ubyte.from_address(play+0x3a8).value=0;f(play+0x234,4)
  c.WINFUNCTYPE(None)(first_snap_entry)()
 first_snap_mock=UiShow(finish_first_snap)
-put(B+0x7baf760,jump(c.cast(first_snap_mock,c.c_void_p).value))
+put(B+0x7bb4f90,jump(c.cast(first_snap_mock,c.c_void_p).value))
 for team in [0,1]:
  practice_scope();i(D+12368,1);i(D+12372,2);i(D+12384,0)
  i(D+24,151);i(D+28,0);i(D+72,17);i(initial_state+0x10,0);i(D+12448,0);i(states+0xa0,1);c.c_ubyte.from_address(pause).value=0
@@ -1710,7 +1710,7 @@ for team in [0,1]:
  c.WINFUNCTYPE(None)(M)()
  assert not first_snap_calls and get(D+28)==0
  i(initial_state+0x10,2);c.WINFUNCTYPE(None)(M)()
- assert first_snap_calls==[(B+0xdae5480,0)] and get(D+28)==151
+ assert first_snap_calls==[(B+0xdaf7500,0)] and get(D+28)==151
  assert get(D+12440)==17 and get(D+72)==18 and c.c_float.from_address(D+76).value==4
  assert get(D+12416)==team and get(D+12420)==1 and get(match+0x1d0)==2
  assert c.c_float.from_address(D+12424).value==-15 and c.c_float.from_address(match+0x16c).value==-11
@@ -1731,19 +1731,19 @@ for team in [0,1]:
  c.WINFUNCTYPE(None)(M)()
  assert not first_snap_calls and get(D+28)==0 and get(states+0xa0)==5
  i(initial_state+0x10,2);c.WINFUNCTYPE(None)(M)()
- assert first_snap_calls==[(B+0xdae5480,0)] and get(D+28)==151 and get(D+12448)==0
+ assert first_snap_calls==[(B+0xdaf7500,0)] and get(D+28)==151 and get(D+12448)==0
  assert get(D+12440)==17 and get(D+72)==18 and c.c_float.from_address(D+76).value==4
  assert get(D+12416)==team and get(D+12420)==1 and get(match+0x1d0)==2
  assert c.c_float.from_address(D+12424).value==-15 and c.c_float.from_address(match+0x16c).value==-11
  assert get(manager+0x50c)==0 and not cpu_calls
  checks+=1
-put(B+0x5d124b0,jump(c.cast(transition_mock,c.c_void_p).value))
+put(B+0x5d15840,jump(c.cast(transition_mock,c.c_void_p).value))
 
 # CPU possession is a 32-bit field. It must never overwrite the high half of
 # the 64-bit refresh-helper pointer, including after both teams have called plays.
 refresh_high=D+0x5000
 put(refresh_high,Path('Evidence/PlayCallRefresh.bin').read_bytes())
-put(B+0x7baf760,jump(c.cast(ui_mock,c.c_void_p).value))
+put(B+0x7bb4f90,jump(c.cast(ui_mock,c.c_void_p).value))
 put(M+0x100,Path('Evidence/InitialPlayCallTick.bin').read_bytes())
 for team in [0,1,0,1]:
  practice_scope();i(states+0xa0,5);i(initial_state+0x10,2)
@@ -1752,7 +1752,7 @@ for team in [0,1,0,1]:
  put(M,bytes.fromhex('4883ec28')+imm('48b9',initial_state)+imm('48b8',M+0x100)+bytes.fromhex('ffd04883c428c3'))
  c.WINFUNCTYPE(None)(M)()
  assert c.c_uint64.from_address(D+12392).value==refresh_high
- assert get(D+12016)==0 and ui_calls==[(B+0xdae5480,0)] and not cpu_calls
+ assert get(D+12016)==0 and ui_calls==[(B+0xdaf7500,0)] and not cpu_calls
  checks+=1
 
 print('PASS: %d native hook execution checks (no game access)'%checks)

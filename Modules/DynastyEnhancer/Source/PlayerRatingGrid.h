@@ -62,7 +62,7 @@ inline std::string trainingRatingLabel(const char* value,bool fog=enhancements::
     return enhancements::scopedRatingDisplay(rating,fog)+std::string(suffix);
 }
 inline int gradeColor(char value){
-    switch(value){case 'A':return 0x1FE840;case 'B':return 0xA8D943;case 'C':return 0xFFD34D;case 'D':return 0xF68C2E;default:return 0xF04444;}
+    switch(value){case 'A':return 0x1fe740;case 'B':return 0xa91383;case 'C':return 0x1000c6d;case 'D':return 0xf6c54e;default:return 0xf07d64;}
 }
 inline bool knownAttributeColumns(const std::array<std::string,90>& names,unsigned first,unsigned count){
     // Position views retain the roster identity fields but select/reorder a

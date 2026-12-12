@@ -1,10 +1,16 @@
-# **November 17 Update**
+# **December Game Update · FB MM**
 
-## **Update 5 Hotfix 3**
+## **Update 5 Hotfix 4**
 
 **Game Update Compatibility**
-- Restored Gameday Atmosphere's crowd and presentation features for the November 17 game update in supported offline Dynasty and Play Now games.
-- Updated crowd seating, attendance, audio, camera, replay and settings support for the new game build. Existing crowd plans and settings carry forward.
+- Restored crowd seating, attendance, sound, camera and replay support for the game build verified on December 11.
+- Fixed a replay check that could leave attendance working while camera effects, the cannon observer and the pause-menu crowd label stayed unavailable.
+
+**FB MM & Saved Crowds**
+- Now supplied as a native **Game DLL** for Football Mod Manager.
+- Updated support files use their own cache. Existing settings, crowd plans and history carry forward; no crowd regeneration is required.
+- Attendance and atmosphere thresholds stay unchanged. A small opening crowd will still be quieter than a packed stadium.
 
 **Install**
-- Close MMC and the game, then update to **2.1.41** in Dynasty COT or replace **GamedayAtmosphere.dll** in your usual MMC **Plugins** folder.
+- Close the game and both managers. Import **GamedayAtmosphere.dll** into FB MM's **Game DLLs**, replace the previous COT copy and enable it. Keep MMC Mod Manager closed when launching through FB MM.
+- This download is for **FB MM**; the older MMC releases remain available below.

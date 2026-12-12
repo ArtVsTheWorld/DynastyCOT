@@ -74,7 +74,7 @@ for typ in [1,11]:
     check(call(3,library,0,0x20000001,0)==7,'new book rebuild recovers without cached identities')
 
 timings={}
-for name,fn,args in [('ordinary',C.WINFUNCTYPE(C.c_uint64,C.c_uint64,C.c_int,C.c_int,C.c_int)(B+0x34776b0),(core,0,1,11)),('grouped',resolver,(library,11,1,-1,scratch))]:
+for name,fn,args in [('ordinary',C.WINFUNCTYPE(C.c_uint64,C.c_uint64,C.c_int,C.c_int,C.c_int)(B+0x347abe0),(core,0,1,11)),('grouped',resolver,(library,11,1,-1,scratch))]:
     rows=[]
     for _ in range(5):
         t=time.perf_counter_ns()

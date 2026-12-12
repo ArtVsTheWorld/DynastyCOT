@@ -32,6 +32,18 @@ def layout():
                 value = int(match.group(1), 16)
                 if 0x100000 <= value < 0x13000000:
                     references.setdefault(hex(value), []).append(f'{relative}:{line}')
+    mini = ROOT / 'Plugin/DynastyMiniGames.cs'
+    if mini.exists():
+        source=mini.read_text()
+        for sites_name,bytes_name in [('MiniGameSites','MiniGamePrefixes'),('MiniGameProofSites','MiniGameProofs')]:
+            sites=re.search(sites_name+r'=\{([^}]+)\}',source).group(1)
+            prefix=re.search(bytes_name+r'=\{(.*?)\};',source,re.S).group(1)
+            addresses=re.findall(r'0x[\da-f]+',sites,re.I)
+            blocks=re.findall(r'Hex\("([\da-f]+)"\)',prefix,re.I)
+            assert len(addresses)==len(blocks)
+            for index,(address,block) in enumerate(zip(addresses,blocks)):
+                data=bytes.fromhex(block)
+                regions.append(dict(name=sites_name+' '+str(index),source='Plugin/DynastyMiniGames.cs',rva=address,length=len(data),sha256=hashlib.sha256(data).hexdigest()))
     defensive = ROOT / 'Plugin/DefensivePlayClock.cs'
     if defensive.exists():
         source = defensive.read_text()
@@ -42,7 +54,7 @@ def layout():
         data = bytes.fromhex('c5fa10052435db04c3')
         regions.append(dict(name='Defensive duration getter', source='Plugin/DefensivePlayClock.cs', rva='0x5ff6100', length=len(data), sha256=hashlib.sha256(data).hexdigest()))
     version = re.search(r'PluginVersion\("([^"]+)"\)', (ROOT / 'Plugin/AssemblyInfo.cs').read_text()).group(1)
-    return dict(pluginVersion=version, layout='November 19, 2026', wholeExeHashGate=False,
+    return dict(pluginVersion=version, layout='December 11, 2026 private', wholeExeHashGate=False,
                 regions=regions, references=dict(sorted(references.items(), key=lambda item: int(item[0], 16))))
 
 
@@ -57,7 +69,9 @@ def main():
             raise SystemExit('Native layout changed. Run python Tools/export_layout.py and review the diff.')
         print(f'PASS native manifest: {len(result["regions"])} regions, {len(result["references"])} referenced RVAs')
     else:
-        destination.write_text(json.dumps(result, indent=2) + '\n')
+        output=(json.dumps(result, indent=2) + '\n').encode('utf8')
+        if destination.exists() and b'\r\n' in destination.read_bytes():output=output.replace(b'\n',b'\r\n')
+        destination.write_bytes(output)
         print(destination)
 
 

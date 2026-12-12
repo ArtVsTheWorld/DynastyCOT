@@ -20,7 +20,7 @@ def execute(program, kind, marked, extra):
         calls.append((row,columns))
         result={'display':['B','A','2,347'][columns[0]],'intValue':[83,90,2347][columns[0]]}
         if marked and columns[0]<2:
-            result.update(DEPlayerRating=True, DEGradeColor=[0xA8D943,0x1FE840][columns[0]])
+            result.update(DEPlayerRating=True, DEGradeColor=[0xa91383,0x1fe740][columns[0]])
         return [result]
     def template(binding, type_):
         assert binding=='primary' and type_==kind
@@ -39,7 +39,7 @@ for kind in ['column','row']:
         colored,colored_calls=execute(custom,kind,True,extra)
         assert colored_calls==calls, 'Color adapter repeated a native data request'
         if kind=='column':
-            for i,color in enumerate([0xA8D943,0x1FE840]):
+            for i,color in enumerate([0xa91383,0x1fe740]):
                 assert colored[i]['ExtraInfo'].pop('fontColor')==color
                 expected=copy.deepcopy(native[i]);expected['ExtraInfo'].pop('fontColor',None)
                 assert colored[i]==expected
@@ -53,7 +53,7 @@ legacy_pool=legacy.decode(0x107F70)[0][2]
 native_color=Program(legacy.data[0x109018:0x109026],[],[])
 for column_marked in [True,False]:
     for row_marked in [True,False]:
-        for color in [0x1FE840,0xA8D943,0xFFD34D,0xF68C2E,0xF04444]:
+        for color in [0x1fe740,0xa91383,0x1000c6d,0xf6c54e,0xf07d64]:
             calls=[]
             def row_data(row,cols):
                 calls.append(('row',row,cols));return [{'display':'D','DEPlayerRating':row_marked,'DEGradeColor':color}]

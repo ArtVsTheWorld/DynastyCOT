@@ -201,13 +201,19 @@ def fixtures(args):
     manifest = json.loads(Path(args.manifest).read_text())
     chunks = []
     for item in manifest['regions']:
+        if not item['source'].endswith('NativeCompatibility.cs'):continue
         at = pe.off(int(item['rva'], 0))
         data = pe.d[at:at + item['length']]
         if hashlib.sha256(data).hexdigest() != item['sha256']:
             raise SystemExit(f'Baseline mismatch at {item["rva"]}; fixtures were not written.')
         chunks.append(data)
     (ROOT / 'Tools/compatibility-reference.bin').write_bytes(b''.join(chunks))
-    calls = b''.join(pe.d[pe.off(rva):pe.off(rva) + 5] for rva in [0x3601e2f, 0x7b82504])
+    source=(ROOT/'Plugin/NativeCompatibility.cs').read_text(encoding='utf-8-sig')
+    spans=sorted((int(at,16),int(size)) for at,size in re.findall(r'new Region\((0x[0-9a-f]+), (\d+),',source))
+    gaps=[left+size for (left,size),(right,_) in zip(spans,spans[1:]) if right-left-size==5]
+    if len(gaps)!=2:raise SystemExit('Expected two explicitly bounded native Call Sheet gaps; review production regions.')
+    calls = b''.join(pe.d[pe.off(rva):pe.off(rva) + 5] for rva in gaps)
+    if calls[0]!=0xe8 or calls[5]!=0xe8:raise SystemExit('Native Call Sheet gaps are not complete CALL instructions.')
     (ROOT / 'Tools/callsheet-call-reference.bin').write_bytes(calls)
     print('Generated local compatibility fixtures. These files are gitignored.')
 

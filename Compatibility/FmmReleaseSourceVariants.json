@@ -1,0 +1,35 @@
+{
+  "BeyondTheField": {
+    "versionMap": {
+      "BeyondTheField": "1.0.48",
+      "GamedayAtmosphere": "2.1.42",
+      "ExtraSettings": "0.2.24",
+      "ExpandedPractice": "0.8.46"
+    },
+    "builderInputSha256": "38be7976ec56a6d1aebac936496fcae57f6d2182409e65386eb0ad2da396de70",
+    "reconstructedSha256": "38be7976ec56a6d1aebac936496fcae57f6d2182409e65386eb0ad2da396de70",
+    "verified": true
+  },
+  "GamedayAtmosphere": {
+    "versionMap": {
+      "BeyondTheField": "1.0.48",
+      "GamedayAtmosphere": "2.1.43",
+      "ExtraSettings": "0.2.24",
+      "ExpandedPractice": "0.8.46"
+    },
+    "builderInputSha256": "b7700dc782caf3812ad0062f244401aa1e1217c1f02629a793f7a00f87dc54ac",
+    "reconstructedSha256": "b7700dc782caf3812ad0062f244401aa1e1217c1f02629a793f7a00f87dc54ac",
+    "verified": true
+  },
+  "ExpandedPractice": {
+    "versionMap": {
+      "BeyondTheField": "1.0.47",
+      "GamedayAtmosphere": "2.1.42",
+      "ExtraSettings": "0.2.23",
+      "ExpandedPractice": "0.8.46"
+    },
+    "builderInputSha256": "0cfc0003d55b5f939a0be96e88d3ded16f5146727e9d95978f528ee7a8f8b88d",
+    "reconstructedSha256": "0cfc0003d55b5f939a0be96e88d3ded16f5146727e9d95978f528ee7a8f8b88d",
+    "verified": true
+  }
+}

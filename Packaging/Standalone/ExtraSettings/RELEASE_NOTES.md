@@ -1,15 +1,13 @@
-# **November 17 Update**
+# **December Game Update · FB MM**
 
-**Practice Injuries**
-- Added **Practice Injuries** under **League Settings > Game Settings**:
-  - **Default** keeps the game's normal practice-injury rules.
-  - **Off for QBs** prevents new weekly-practice injuries for quarterbacks on every team.
-  - **Off** prevents new weekly-practice injuries for everyone.
-- Each Dynasty keeps its own choice. Existing and new profiles start on **Default**; your clocks and other settings carry forward.
-- The Weekly Practice Plan injury-risk preview follows the selected protection. Existing injuries, game injuries, reps, XP and fatigue stay unchanged.
+**Game Update Compatibility**
+- Restored the extra Dynasty settings rows, play clocks, playcall controls, Controller Select, practice-injury choices and Special Teams Formation Subs for the game build verified on December 11.
 
-**Testing**
-- Automated checks passed for all 21 positions, the risk preview, saving/reloading, menu choices and existing formation substitutions. Actual weekly-advance and installed-menu acceptance for this feature remain pending.
+**FB MM & Saving**
+- Now supplied as a native **Game DLL** for Football Mod Manager.
+- Fixed startup of the separate settings-save helper. Each Dynasty keeps its own choices; existing settings files remain in place.
+- Updated support files use their own cache so older builds do not block startup.
 
 **Install**
-- Close MMC and the game, then update to **0.2.22** in Dynasty COT or replace **ExtraSettings.dll** in your usual MMC **Plugins** folder. Keep the other standalone modules and your existing user data.
+- Close the game and both managers. Import **ExtraSettings.dll** into FB MM's **Game DLLs**, replace the previous COT copy and enable it. Keep MMC Mod Manager closed when launching through FB MM.
+- This download is for **FB MM**; the older MMC releases remain available below.

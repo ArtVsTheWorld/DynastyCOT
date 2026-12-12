@@ -390,7 +390,7 @@ int main(){try{
         GridTestOutput output{gridTestTable};GridSink cells{gridTable,&output};cells.count=5;cells.columns={6,61,5,8,2};
         gridString(&cells,0,"display","92");gridString(&cells,1,"display","59");gridString(&cells,2,"display","83,TrendUp");gridString(&cells,3,"tooltip","90");gridString(&cells,4,"display","91");
         require(output.values[0]["value"]=="92"&&output.values[1]["value"]=="F"&&output.values[4]["value"]=="B,TrendUp"&&output.values[7]["value"]=="90"&&output.values[8]["value"]=="91","Subset/reordered roster columns changed NIL, names or tooltip unexpectedly");
-        require(output.values[2]["key"]=="DEPlayerRating"&&output.values[2]["value"]==true&&output.values[3]["value"]==0xF04444&&output.values[6]["value"]==0xA8D943,"Roster color markers lost grade palette");
+        require(output.values[2]["key"]=="DEPlayerRating"&&output.values[2]["value"]==true&&output.values[3]["value"]==0xf07d64&&output.values[6]["value"]==0xa91383,"Roster color markers lost grade palette");
         ColumnSink columns{columnTable};columnReserve(&columns,62);columnString(&columns,5,"display","OVR");columnInt(&columns,5,"formatType",4);columnBool(&columns,5,"isTrend",true);columnInt(&columns,6,"formatType",4);columnFloat(&columns,5,"width",42.5f);
         output.values=nlohmann::json::array();replayColumns(columns,&output,true);
         require(output.values[2]["value"]==4&&output.values[3]["value"]==true&&output.values[4]["value"]==4&&output.values[5]["value"]==42.5,"Roster columns changed unrelated metadata");

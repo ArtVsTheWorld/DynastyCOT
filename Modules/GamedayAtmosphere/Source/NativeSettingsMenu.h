@@ -10,8 +10,8 @@
 
 namespace attendance::settingsmenu::native {
 using A=uintptr_t;
-inline constexpr A ListSite=0x7f34090,ProviderGlobal=0xfb46b58,ProviderVtable=0xbcfbc68,FileManagerGlobal=0xfa62218;
-inline constexpr A PauseListSite=0x7f34250,PauseProviderGlobal=0xfb46b60,PauseProviderVtable=0xbcfc370;
+inline constexpr A ListSite=0x7f398f0,ProviderGlobal=0xfb615b8,ProviderVtable=0xbd099e8,FileManagerGlobal=0xfa7cc68;
+inline constexpr A PauseListSite=0x7f39ab0,PauseProviderGlobal=0xfb615c0,PauseProviderVtable=0xbd0a0f0;
 inline constexpr std::array<unsigned char,16> ListPrefix={0x40,0x56,0x41,0x56,0x41,0x57,0x48,0x83,0xec,0x30,0x49,0x8b,0,0x48,0x8b,0xf1};
 inline constexpr std::array<unsigned char,16> PauseListPrefix={0x41,0x55,0x41,0x56,0x48,0x83,0xec,0x48,0x48,0x83,0x79,0x08,0x00,0x4c,0x8b,0xea};
 template<class T>inline T peek(A p){T v{};__try{std::memcpy(&v,reinterpret_cast<const void*>(p),sizeof(v));}__except(EXCEPTION_EXECUTE_HANDLER){return T{};}return v;}
@@ -60,12 +60,12 @@ template<bool Pause> class BasicMenu {
         scriptReady_=false;
         A manager=peek<A>(image_+FileManagerGlobal),cache=peek<A>(manager+0x20);
         if(!cache)return false;
-        auto enter=peek<A>(image_+0x1178c01c),leave=peek<A>(image_+0x1178c024);
+        auto enter=peek<A>(image_+0x117ae024),leave=peek<A>(image_+0x117ae02c);
         if(!enter||!leave||!invoke(enter,cache+8))return false;
         bool ready=false;A node=peek<A>(cache);
         for(unsigned i=0;node&&i<2048;++i){
             A file=peek<A>(node),name=peek<A>(file+0x10);
-            if(same(name+12,"fb_node_com/Scriptpod")&&peek<A>(file)==image_+0xbc40378){
+            if(same(name+12,"fb_node_com/Scriptpod")&&peek<A>(file)==image_+0xbc4e0c8){
                 A data=peek<A>(file+0x30),root=peek<A>(file+0x38);
                 const auto replacement=categoryFallback();size_t offset=0;
                 auto read=[&](size_t at,void* out,size_t size){return data&&data<=UINTPTR_MAX-routing::MaxOffset&&root==data+0x14a8&&at<=routing::MaxOffset&&size<=routing::MaxOffset-at&&copy(data+at,out,size);};
@@ -114,7 +114,7 @@ template<bool Pause> class BasicMenu {
             if(!layoutNoted_&&note_)note_("Settings tab not added: the active frontend routing or provider did not match. Native tabs and INI editing remain available.");
             layoutNoted_=true;return false;
         }
-        uint64_t mask=0;if(!obtain(mask,image_+(Pause?0x7f2d8f0:0x7f2d400),p))return false;
+        uint64_t mask=0;if(!obtain(mask,image_+(Pause?0x7f33150:0x7f32c60),p))return false;
         ArrayWriter out{output};int i=0;
         for(const auto& row:rows){
             if(row.hidden&mask)continue;
@@ -147,12 +147,12 @@ template<bool Pause> class BasicMenu {
     }
 public:
     bool bindings()const{
-        constexpr A entries[]={0x7f27cf0,0x7f31d30,0x7f32070,0x7f33d20,0x7f34090,0x7f35040,0x7f30630,0x7f34aa0,0x7f2f890,0x7f33a40,0x7f2f810,0x7f44100,0x7f346d0,0x7f346b0,0x7f34650,0x7f34670,0x7f34690,0x7f2d3c0,0x7f40e20,0x7f47be0,0x7f47220,0x7f47210,0x7f47230,0x7f47bf0,0x7f47770,0x7f47240,0x7f32d50,0x7f436e0,0x7f42ce0,0x7f27fa0,0x78cd6ca,0x78cd6ca,0x7f27f40,0x78cd6ca,0x78cd6ca,0x78cd6ca,0x78cd6ca,0x78cd6ca,0x78cd6ca,0x78cd6ca,0x78cd6ca,0x78cd6ca};
-        constexpr A pauseEntries[]={0x7f27df0,0x7f31fb0,0x7f32210,0x7f33d30,0x7f34250,0x7f352a0,0x7f30e70,0x7f34c70,0x7f2fe00,0x7f33a90,0x7f2f880,0x7f44110,0x7f346e0,0x7f346c0,0x7f34660,0x7f34680,0x7f346a0,0x7f43040,0x7f27f70};
-        for(size_t i=0;i<stock_.size();++i){A expected=Pause?(i<std::size(pauseEntries)?pauseEntries[i]:0x78cd6ca):entries[i];if(peek<A>(image_+ConcreteVtable+8*i)!=image_+expected)return false;}
+        constexpr A entries[]={0x7f2d550,0x7f37590,0x7f378d0,0x7f39580,0x7f398f0,0x7f3a8a0,0x7f35e90,0x7f3a300,0x7f350f0,0x7f392a0,0x7f35070,0x7f49960,0x7f39f30,0x7f39f10,0x7f39eb0,0x7f39ed0,0x7f39ef0,0x7f32c20,0x7f46680,0x7f4d440,0x7f4ca80,0x7f4ca70,0x7f4ca90,0x7f4d450,0x7f4cfd0,0x7f4caa0,0x7f385b0,0x7f48f40,0x7f48540,0x7f2d800,0x78d270a,0x78d270a,0x7f2d7a0,0x78d270a,0x78d270a,0x78d270a,0x78d270a,0x78d270a,0x78d270a,0x78d270a,0x78d270a,0x78d270a};
+        constexpr A pauseEntries[]={0x7f2d650,0x7f37810,0x7f37a70,0x7f39590,0x7f39ab0,0x7f3ab00,0x7f366d0,0x7f3a4d0,0x7f35660,0x7f392f0,0x7f350e0,0x7f49970,0x7f39f40,0x7f39f20,0x7f39ec0,0x7f39ee0,0x7f39f00,0x7f488a0,0x7f2d7d0};
+        for(size_t i=0;i<stock_.size();++i){A expected=Pause?(i<std::size(pauseEntries)?pauseEntries[i]:0x78d270a):entries[i];if(peek<A>(image_+ConcreteVtable+8*i)!=image_+expected)return false;}
         return true;
     }
-    void configure(A moduleBase,const std::filesystem::path& path,Note note){image_=moduleBase;path_=path;note_=note;instance_=this;initNotify_=moduleBase+0x7a6b9e0;shutdownNotify_=moduleBase+0x7a6bc20;}
+    void configure(A moduleBase,const std::filesystem::path& path,Note note){image_=moduleBase;path_=path;note_=note;instance_=this;initNotify_=moduleBase+0x7a70a40;shutdownNotify_=moduleBase+0x7a70c80;}
     void original(A p){original_=p;}
     static A callback(){return reinterpret_cast<A>(list);}
     bool ready()const{return scriptReady_&&!failed_;}
@@ -171,12 +171,12 @@ public:
         for(size_t i=0;i<Count;++i){current_[i]=readOption(i);choices_[i]=Choices(Options[i],current_[i]).values;}
         if constexpr(Pause)*reinterpret_cast<unsigned char*>(p+0x34)=1;
         else *reinterpret_cast<unsigned char*>(p+0x62)=1;
-        invoke(initNotify_,image_+0xdab8be0);
+        invoke(initNotify_,image_+0xdacac60);
     }
     void finish(A p,A in){
         if(!active_){invoke(stock_[2],p,in);return;}
         active_=false;if constexpr(!Pause)*reinterpret_cast<unsigned char*>(p+0x62)=0;*reinterpret_cast<unsigned char*>(p+0x34)=0;
-        invoke(shutdownNotify_,image_+0xdab8be0,Category,true,"");
+        invoke(shutdownNotify_,image_+0xdacac60,Category,true,"");
     }
     void getToggle(A p,A out,A category,A key){
         int id=number(key);

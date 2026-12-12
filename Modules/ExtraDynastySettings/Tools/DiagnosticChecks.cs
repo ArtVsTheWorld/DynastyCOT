@@ -44,8 +44,8 @@ class DiagnosticChecks
             read=(address,size)=> {
                 if(address==context.ClockData+0x828)return clock;
                 if(address==context.SplitData+0x1800)return BitConverter.GetBytes(4);
-                if(address==context.ImageBase+0xd9eb808)return BitConverter.GetBytes(14);
-                if(address==context.ImageBase+0xf3fddbc)return BitConverter.GetBytes(3);
+                if(address==context.ImageBase+0xd9fd898)return BitConverter.GetBytes(14);
+                if(address==context.ImageBase+0xf410dd0)return BitConverter.GetBytes(3);
                 if(size==8)return BitConverter.GetBytes((long)0x30000);
                 byte[] timer=new byte[10];Array.Copy(BitConverter.GetBytes(60f),0,timer,0,4);Array.Copy(BitConverter.GetBytes(44.5f),0,timer,4,4);timer[9]=1;return timer;
             };

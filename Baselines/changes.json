@@ -8,8 +8,8 @@
     },
     {
       "path": "Modules/DrivePractice/Plugin/AssemblyInfo.cs",
-      "sha256": "86ac81aa20ae77065b23cf458e4b9e2c62c2f2c0029f7d586bff1b6cc11fba44",
-      "reason": "Reviewed public releases: retain readiness fixes; MMC display branding, complete guides and exact archive compatibility; test catalog reflects current 12-yard default and one-shot action"
+      "sha256": "19920aa3794646319b823cec186f4b89b8ffa5a3d5704effe250320eda24a975",
+      "reason": "Retire user-cancelled 7-on-7 and expanded Pass Skeleton experiments; preserve working native mini-games, normal CPU selection, timing, preseason availability and exact ownership rollback."
     },
     {
       "path": "Modules/DrivePractice/Plugin/DefenseChoice.cs",
@@ -18,8 +18,8 @@
     },
     {
       "path": "Modules/DrivePractice/Plugin/Diagnostics.cs",
-      "sha256": "bb4f5fd0921ce73edfd58912cbc35a310157f3088be928c942c54cff0a354a9b",
-      "reason": "Keep the private Expanded Practice helper and host on the same verified runtime version"
+      "sha256": "b530af7b2a488720b0ea58016fc349a05e6d43a64ef013e4161572995ca20d21",
+      "reason": "Retire user-cancelled 7-on-7 and expanded Pass Skeleton experiments; preserve working native mini-games, normal CPU selection, timing, preseason availability and exact ownership rollback."
     },
     {
       "path": "Modules/DrivePractice/Plugin/DriveEngine.cs",
@@ -28,13 +28,18 @@
     },
     {
       "path": "Modules/DrivePractice/Plugin/DynastyControllerCompatibility.cs",
-      "sha256": "f4a18b4c1f9e17c7b2d4c795a247ef2c33f511cf77fb519e9be77b694cce8b68",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "325a454501df39754493160fae4ebbb014b10b1dc263837c3fa4f11cbc083497",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/DrivePractice/Plugin/DynastyMiniGames.cs",
+      "sha256": "78832b0230089fb33edf964f4924aac6ca74e4ee92ed27edd508f5dff27b99d4",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DrivePractice/Plugin/NativeCompatibility.cs",
-      "sha256": "545648f4c7e8ebb240b16d864d58708ea2cc180d24e3fc6c5f4f2ca32aed65de",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "880fd90e4e9cd43284073377f99fd563a9f5b2d39c560933ae589e1788327689",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DrivePractice/Plugin/NativeDrivePolicy.cs",
@@ -43,8 +48,8 @@
     },
     {
       "path": "Modules/DrivePractice/Plugin/NativeRuntime.cs",
-      "sha256": "df8794f5ba4d690217d3891d4081873c2c18ebe0da686e6606d3cd24b1fe2174",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "550d0827bb6b61209b9347cdad04e9fc0226ec0816d426a2488a470d839a82b7",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DrivePractice/Plugin/PracticeAction.cs",
@@ -53,8 +58,8 @@
     },
     {
       "path": "Modules/DrivePractice/Plugin/PracticeRunner.cs",
-      "sha256": "edede4734c51b700754a20d9fdf107c7aac36acf0788f0df46b37c1023e9c61d",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "9478841c5ce7e0ca1c7e03849f0f91da075d4e5bbb74f04e04cbf0f6fda8e419",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DrivePractice/Plugin/RuntimeFiles.cs",
@@ -67,14 +72,24 @@
       "reason": "Bounded long-path I/O audit: preserve logical identities, verified helper leases, atomic persistence, native ownership and fixture-only tests."
     },
     {
+      "path": "Modules/DrivePractice/Plugin/SevenOnSevenRules.cs",
+      "sha256": "d4fed2a1b2fe367526916e942145a2322250cd6afb5927175e41fc3046279cd0",
+      "reason": "Private 7 on 7 preparation: user-confirmed four-DL-only policy, atomic two-lineup validation, captured Normal package/assigned-role agreement and 3,056 policy checks; native integration and live acceptance remain pending; no selectable placeholder or live changes"
+    },
+    {
+      "path": "Modules/DrivePractice/Plugin/build.ps1",
+      "sha256": "d899573bcf764f61077fbd02954c67995d2e71440a61b7246cd5dae1b4edd845",
+      "reason": "Remove retired practice experiments from build and preserve valid PowerShell entry/header."
+    },
+    {
       "path": "Modules/DrivePractice/Test.ps1",
-      "sha256": "5f9078c0cfe3cebf817496ced76a493af8272c6d288abe919ff0235e1b376626",
-      "reason": "Add verified offline main-menu practice mode 17 alongside Dynasty mode 14; preserve native fingerprints, exact offline and bound-match guards; execute hook regressions in both contexts."
+      "sha256": "beae795a6bc56db758fa052b939145be1fad34412e8ae69a69841f75efffd75e",
+      "reason": "Retire user-cancelled 7-on-7 and expanded Pass Skeleton experiments; preserve working native mini-games, normal CPU selection, timing, preseason availability and exact ownership rollback."
     },
     {
       "path": "Modules/DrivePractice/Tools/CompatibilityChecks.cs",
-      "sha256": "1f821836ec6e5e56ced923717310e7a722abc5bd95eee14b4f2f43602e0c4d59",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "7320e06faabfbedceb8bea4f4bf5e2cdf6f34418af18e3144eb1cfd93dadf3d7",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
     },
     {
       "path": "Modules/DrivePractice/Tools/DiagnosticsChecks.cs",
@@ -83,8 +98,13 @@
     },
     {
       "path": "Modules/DrivePractice/Tools/FirstDownLineChecks.cs",
-      "sha256": "1971165efe04e1d951a3f0c22b8288c9b650b0e03ce6888a4653ef6c533f8994",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "4b37fa27415103b0d0d55ebafb969415637f6b912a7b57bdc38bfbe2b650c2a1",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
+    },
+    {
+      "path": "Modules/DrivePractice/Tools/MiniGameChecks.cs",
+      "sha256": "dd0aa9e8a86fde4c2a2d0706282497d0355ed956c484c09603d95506e24e7675",
+      "reason": "Private Expanded Practice 0.8.30: correct Rushing Attack/native Cancel key collision; execute original popup response before scoped enum conversion; preserve Pass Skeleton, native contracts and saved data"
     },
     {
       "path": "Modules/DrivePractice/Tools/ModeChecks.cs",
@@ -92,29 +112,49 @@
       "reason": "Add verified offline main-menu practice mode 17 alongside Dynasty mode 14; preserve native fingerprints, exact offline and bound-match guards; execute hook regressions in both contexts."
     },
     {
+      "path": "Modules/DrivePractice/Tools/SevenOnSevenChecks.cs",
+      "sha256": "9ab609d70554f813c6bb11d10f1eba0ffd4d60d9577b0ac5aa467a9c1c3db01a",
+      "reason": "Private 7 on 7 preparation: user-confirmed four-DL-only policy, atomic two-lineup validation, captured Normal package/assigned-role agreement and 3,056 policy checks; native integration and live acceptance remain pending; no selectable placeholder or live changes"
+    },
+    {
       "path": "Modules/DrivePractice/Tools/export_layout.py",
-      "sha256": "a1ef6e3617b601656f2075ffdfdc831dd1a44a87090cee3d53cc16c27cc5b3c3",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "8b53233f27ed0eaea228cec71ca726086cdfb779b2f3f16be305c2040ff60c27",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
     },
     {
       "path": "Modules/DrivePractice/Tools/recovery_fixture.py",
-      "sha256": "c965a9e2bfa8017247d732544726ce2e7c56f664484781541983c4fd2efbc284",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "ea66f128bae3f27744398b46610bf2f43ecd1fc4d4cf2607cfd6914873b0a8ca",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DrivePractice/Tools/test_hooks.py",
-      "sha256": "058a8c380aca46445315b29707af902eea7f1757b8fc9bf134ee308e86216e13",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "db6cca6badbbaa648528ca800ea9c2d9eefce69ceaa30d332a4db9269813ca10",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/DrivePractice/Tools/test_minigames.py",
+      "sha256": "fbfea2429c01275554d7bf01e4903c232109a6eb82fa0b61aee3d93a3f13ba07",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
+    },
+    {
+      "path": "Modules/DrivePractice/docs/dynasty-minigames-private.md",
+      "sha256": "1174057ed8da148658495ed12fc52efed7e44bd4d02ca596af0d675f4224fbea",
+      "reason": "Private Expanded Practice 0.8.30: correct Rushing Attack/native Cancel key collision; execute original popup response before scoped enum conversion; preserve Pass Skeleton, native contracts and saved data"
     },
     {
       "path": "Modules/DrivePractice/docs/native-layout.json",
-      "sha256": "70ee4880a5705a390d77158190dcd4b7a0d3e99acfb0cd9c23348a3f1b544495",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "4eaae5ee82d1967b77b0f622e687e1554d604636130becc635743e75c6269144",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/DrivePractice/docs/seven-on-seven-private.md",
+      "sha256": "82bf25ad472e7a040dd7a4ea71a15870abee73a4695de0f1413b2cec10511dce",
+      "reason": "Private 7 on 7 preparation: user-confirmed four-DL-only policy, atomic two-lineup validation, captured Normal package/assigned-role agreement and 3,056 policy checks; native integration and live acceptance remain pending; no selectable placeholder or live changes"
     },
     {
       "path": "Modules/DrivePractice/docs/updating.md",
-      "sha256": "60397201f90865d3a87cfaebf24119014eb5b47e0c88df63b571ba42ee7c79dc",
-      "reason": "Release-readiness provenance and approved integrated regression coverage"
+      "sha256": "c642a58caad3a3ddb3235e7f2717b15678c60793b09c9ecf221a9ea3a5292141",
+      "reason": "Retire user-cancelled 7-on-7 and expanded Pass Skeleton experiments; preserve working native mini-games, normal CPU selection, timing, preseason availability and exact ownership rollback."
     },
     {
       "path": "Modules/DynastyEnhancer/Content/Runtime/account-refresh-pack.json",
@@ -318,8 +358,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/AnalyticsNative.h",
-      "sha256": "6c1bb968f02b7e774638bbb562f4d69e1ba88e61e41d7c90149f9e92c659d32a",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "c1072d252bc736b61e146c9207e0b8d53e556e02eb00fcb8e0fb9e172ca7680d",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/AnalyticsPage.h",
@@ -358,8 +398,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/CurrentBindings.h",
-      "sha256": "9eaa6fff3cd7e52e6c9c0a714760687519a029fb20fe91a65620646282ef3bb2",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "97639a4d084acaf656a6816698a3cfb4f300ed489c194432faab369c680f68ab",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/DraftOvrUiPrograms.h",
@@ -368,8 +408,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/DraftResultsBinding.h",
-      "sha256": "a5ba2a177f224cf91ad359e448d9d96685fcb3203bb3767d8d2cb475374bc958",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "6b06ea0805c93af7252bc3ace647d7b79a70f021f5116781be3601c3a1a10b06",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/DraftResultsCapture.h",
@@ -393,8 +433,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/EnhancementOptions.h",
-      "sha256": "b39f7585826459dd659b683d8ac069ba73cd6cc60d575a8ec017bfc2b23ad8f6",
-      "reason": "Approved integrated release-readiness fixes; native contracts and saved data preserved"
+      "sha256": "5c3df3d086f88bef608b73a6e7a9943b8992302ec8295dadbb401205b02ffc90",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/EnhancementOptionsRuntime.h",
@@ -403,8 +443,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/EnhancementSettingsMenu.h",
-      "sha256": "9f2a2f507278346442e61d17ec569a2e8b41aa22c34f246d14d5c827b37006dc",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "de39bc274f15b497e5e7a74751bc6f881ad231a96fc5d8d248cacee279396a85",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/FeedData.h",
@@ -423,8 +463,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/HubStatsTrace.cpp",
-      "sha256": "1a5109ddb47f4d247510c983fc9945d0a056b7fd4a278cac3f0c219dad9b07ad",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "fbde7e8724c0dec08dc1cf522ac07bc431769158c11231f34a4dbfe8edad5a53",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/HubStatsTraceCatalog.h",
@@ -448,8 +488,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/LiveTables.h",
-      "sha256": "183f848daace3fffa6131ffcd0681497ea7c7bff328399ab6185b6bcd93d2861",
-      "reason": "Use verified full-card projected school totals for Recruit Feedback, and display the authoritative scholarship total under the native Offer heading where supported."
+      "sha256": "ea19bacb66f8783fe31df18f4ca1afc878d55595ab71fbb2fb75177684dbea9c",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/LoadRuntime.cpp",
@@ -468,13 +508,13 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/NativeMapValue.h",
-      "sha256": "b11fb9272c25e868f75515817393bbc6f07dc97a3890142c579666c263b7d344",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "c69040249411395f114459444c4cecba4ab616a8ce74c822190a1152ab1d88ba",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/NativeSocialMedia.cpp",
-      "sha256": "90eb24908c4a4f5470fe8c985db1b564e66e38763c44f1b76a49838eda21e833",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "0a6954482f7f8963c4c7f923fca2dddda144848f052a9b914d9575d00807d190",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/NewsAssetDiscovery.h",
@@ -558,8 +598,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerAbilityProbe.cpp",
-      "sha256": "05665791e2a5d7d6906ee27cc7889b7d10c1a88d7c93e5d3c624c5c89df6f0e9",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "15d2025d59e1c7bdfa0d4961ed016dd57807ae000a8fd9982b6a30ca88cf7155",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerBlueprintUiPrograms.h",
@@ -573,8 +613,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerDepthProbe.cpp",
-      "sha256": "6c7315a0b8cb77bb773be3972bd575451f0d6b74214b23292c95f7d108543eaf",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "aa785aaa9d1f3255812e8df2acc7f04e8544a6fabc414bd2e12064742086741e",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerFogPerformance.h",
@@ -618,13 +658,13 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerPresentationPolicy.h",
-      "sha256": "430dfa391b6a1023dd171f3c910a8f950926155ca30d8b9d928147517f72dea5",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "7974309a55a6ba7181d798117710cb5467473b90f05f980799b36dcf31a7cff6",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerRatingGrid.h",
-      "sha256": "e1239b69616f049d131f6ff6e8402f62f23913fee9f7f324061789285398857d",
-      "reason": "Approved integrated release-readiness fixes; native contracts and saved data preserved"
+      "sha256": "78dc78d9797f312f09a6a984f7b19c7aa72decd6f80e333060016e5fcbc4d100",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerRatingMap.h",
@@ -643,28 +683,28 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerRimeProbe.cpp",
-      "sha256": "31b9ff1ab3b31a05a98f6c94f156ce4859fab1f458dc64f7983a05fa3074db2c",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "775dd0fe8ea798ab7d73bf2ee4670312e94e9f88436099547d20e77041090acf",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerTooltipProbe.cpp",
-      "sha256": "6a1d5837d86709b88d1f9d7270ca4c052c5032f62c9ca1edabc0002e26cc533d",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "3d601457eb67a9b244c67278484c12874ac6b1fc423e67411acbd47cac2d2039",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerUiPreview.cpp",
-      "sha256": "0ec0d3cd4927d450e41accec742759f04cd7a510e08673bef687be9b1ad4648b",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "79d2d606e416a913fafa10816ccc631336a5e8e3adfef465c9b31d488c63d29a",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayerUiTrace.cpp",
-      "sha256": "f61a1f8ba3db618403dc4000c68d0b98fc843a37e31eaeabe6aecd23d0dd9ecf",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "89970cae63be5df31999cfc7e9fc1ae2ddfd578189063a586a9090ce7a419359",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayingTimeGates.h",
-      "sha256": "806fbabbe12d660687394343213ef7a93f9d1223cb799eaeefd94162eb7af546",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "73ff4d8ab6157e85de613ebcc21b2b93687f1799246eb680c2621323aa7d0a29",
+      "reason": "Private December activation follow-up: reviewed visit-summary security-cookie RIP displacement, exact clock startup CALL bytes, and named per-getter diagnostics; preserve full fingerprints, ownership and game rules."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/PlayingTimePolicy.h",
@@ -698,8 +738,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitListProbe.cpp",
-      "sha256": "b630b7b981ff561a7dc907e971502e0d3e401923afe7cd394d65e13bbec4bea7",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "357af399342a2cf7107ce617a8601aff2a7ba3ecbe39e14ec7661606ec0b4537",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitNotes.h",
@@ -723,8 +763,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitPreviewProbe.cpp",
-      "sha256": "cd9b5da875611e337e56658c6cf6948fe7c1079045aad9cd3a441f71e8309d90",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "a0368bb87ec61b00822323f4c4c879ee2c8f02081a0ea269706f7fa3b38f6717",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitResume.h",
@@ -783,8 +823,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitingFog.cpp",
-      "sha256": "3b7937bdc01e833ea79fca2ecc00e6fb794bd2def925f9c0b050aced526fcba0",
-      "reason": "Private Stats Attributes position-leak fix: verified native skill producer, player/source-bound presentation ownership, position-independent captions, bounded six-slot checks and exact source contracts; existing Feedback/offer work preserved."
+      "sha256": "1893038ce1297cfe42aa1a17c4c9686c222b5a1cde0a2db73ae0bb1af7281aa3",
+      "reason": "Private December activation follow-up: reviewed visit-summary security-cookie RIP displacement, exact clock startup CALL bytes, and named per-getter diagnostics; preserve full fingerprints, ownership and game rules."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitingGradePolicy.h",
@@ -793,8 +833,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitingUiGates.h",
-      "sha256": "f36d41013d14bed19b9bd9e55ea5d2045f9485c668d8df2a7baffd125021e804",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "5137eaddd3b057ff3d247ae81223cece1068474afeffaaf22285d634f63459de",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RecruitingUiResponse.h",
@@ -803,8 +843,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RosterViewProbe.cpp",
-      "sha256": "724a116699698675914ad317b0e837ab2a0b291a5cf5112582cf328dc8374d81",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "6bd3c2ee826afc2328371334d974ad8b01bed8cd01ff24ff98d46deed1d0bdfc",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Source/RuntimeFeed.h",
@@ -858,13 +898,13 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/DraftResultsWorkerTests.h",
-      "sha256": "d215d74fd8186d4a6e3a4b89f50b786d50b51696d425993dcabafff24d3cbe02",
-      "reason": "Approved integrated release-readiness fixes; native contracts and saved data preserved"
+      "sha256": "8db276eb282644fa22ccf512cab5194d427184d4b8de9c8fa6257d45180e1652",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/EnhancementOptionsTests.h",
-      "sha256": "d56519eff24230a3bbec886d93b0c5a8ff2607c9caab037ce93a44a01a1e2a96",
-      "reason": "Reviewed public releases: retain readiness fixes; MMC display branding, complete guides and exact archive compatibility; test catalog reflects current 12-yard default and one-shot action"
+      "sha256": "fabbeb3bb0619acaf305745c7964d224f74fdda39de9cb7459270c6acfdd2240",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/IndependentGradeOptionsTests.h",
@@ -873,8 +913,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/NativeSocialMediaTests.cpp",
-      "sha256": "8129f389020f8d20aa8ea5e2567b20775eea236c3f6f399cc18c308f9b43ea49",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "ec39780f8c89e64ee645cca2f33a7e4d1d20a8fc2b837a3a1dd806dad5deab24",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/RecruitInterestTests.cpp",
@@ -893,13 +933,13 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/RecruitingFogTests.cpp",
-      "sha256": "0b369bbdb8f64454e8ab07e1f4f414422b548f926a1c7ad63c43a74750efb5e8",
-      "reason": "Approved integrated release-readiness fixes; native contracts and saved data preserved"
+      "sha256": "e0ed1e2f28616afcc5eef05f88784ef50bd1c4e0af64b31c678c20eb6d50ca17",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/UniversalUiBindingsTests.cpp",
-      "sha256": "5795d91c94ca3777483a34d7b4422211e3f575a2ee28c970ba2faab386c32c14",
-      "reason": "Private Stats Attributes position-leak fix: verified native skill producer, player/source-bound presentation ownership, position-independent captions, bounded six-slot checks and exact source contracts; existing Feedback/offer work preserved."
+      "sha256": "65fa19d08d8a6bb0cfaa5d427a9b8aff65589cfd0c544a364493fc670a6d1d3d",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/account_refresh.test.mjs",
@@ -943,8 +983,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/currency_topbar_ui_test.py",
-      "sha256": "1e4fceb4b44658a5af1ee4b1e4c8e9ae70a6deb86be04f89f0eb92d634ce94ad",
-      "reason": "COT 0.1.3: independent Weekly Advance adapters with exact loader-pointer normalization, creation-page per-Dynasty options, requested defaults and fitted dollar prefixes"
+      "sha256": "633267b21e11ff3944efddeff0b72768b4925fbbe094cd239804cf9e6345aa77",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/currency_ui_test.py",
@@ -983,8 +1023,8 @@
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/fog_gap_ui_test.py",
-      "sha256": "c321fae2b237f19ad31a083fc6aa8e3461225847493deaea12bd768a96cf6a05",
-      "reason": "0.1.16 bounded season-review fixes and source/fixture verification; retain native scopes, fingerprints, published identities/history, four-module selection and helper verification."
+      "sha256": "2fb2c65d12aac2584e17143d048fc629d37a04663d329f703e94e216c252a533",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/DynastyEnhancer/Tests/independent_grade_modes_test.py",
@@ -1608,8 +1648,8 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/CombinedClockRuntime.cs",
-      "sha256": "b10c70b9d94501b8ddf3cc5bf2637cd88d943ea7acb2bf2b9b6c51ddfb8b005f",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "b9b5c77fecec89ae062f5734472d826c4be3db50a08c42ecd6bcd8b97185cabc",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/CombinedSettingsAction.cs",
@@ -1618,28 +1658,28 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/ControllerSelect.cs",
-      "sha256": "48fd2f6a95b6699b796eec833ca0e8e61a5af8d0d025a0da43301e21bf272f7a",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "1df6f5f605dafeb8cd7274bfd1c165d0047f9dff3e916d91c7d9f096627b06ef",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/ControllerSelectCode.cs",
-      "sha256": "cb96634f93f44a49316756d03a76d68da05c13244d8e8475c5dc1846615edd7c",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "7b23839e5d139572aad40792b85b6fac112188ee3b3c47275beea855d04c4e03",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/DefensivePlayClock.cs",
-      "sha256": "ef4703ced73a2917f6d2595c85d1422bc2571e4e374b5d0e18f282279883a240",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "7d83852cb8c94a162e2662157c6d0814aa93240bb8b8a26c084138a7cda588a5",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/DiagnosticLog.cs",
-      "sha256": "7948276d99bbb82461c00bf8c34efd43a221a62ac7e9fa50191d7d11af09024e",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "bbf0534d7b3fea4d7e8b7b2a6eac5bd049e835d932d0eff9b6275836e102d51f",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/DynastyClockNative.cs",
-      "sha256": "506394630cbf0aa82d2027e8757eb38bdac767b3b1c387610597d0b6f79ef479",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "c0a1164326267e9011bf03292ee9e5761e0f97b1fb58be4032f44b42ab2b1c31",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/DynastyClockProfiles.cs",
@@ -1648,13 +1688,13 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/FormationSubsNative.cs",
-      "sha256": "b6ee99c190fd816cfba45daafd9c617e4198c624802f8b39fbd2c81bd0a68648",
-      "reason": "Enable Kickoff and Kickoff Return Formation Subs automatically in supported offline Dynasty. Ignore legacy preferences without modifying them."
+      "sha256": "95a310eeb376f73bf4450347543fc741a0c1c2542044dbdfd0a31aae3047fef9",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/GameSettingsMenuRows.cs",
-      "sha256": "fb852731d2579d2a9319f0977ea532ad7997dfcd2339f5ee337cb4ae17940458",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "d8c12bfde1dc15db1c4b375a00afbee541aaa0f57f43e07392146fc10d5bd5b6",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/LaunchCoordinator.cs",
@@ -1668,8 +1708,8 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/PersistenceController.cs",
-      "sha256": "00f966b49d3cce31b6e410576f1562c2fbb118c3cda02151d12c578fa4d4330d",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "32c9beed989d73aa34d2016bcde3512c1c150a0a82f2df7c8e9434694960255f",
+      "reason": "Release gate: restore correct named Windows process creation flags, verify actual detached helper spawning, preserve helper lease/hash, handle isolation and per-Dynasty saved data."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/PersistenceHelper.cs",
@@ -1678,13 +1718,13 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/PracticeInjuries.cs",
-      "sha256": "c9cdaf45df48e0623e5f76833873d4bf0e0d02337ee48639fed9627cfe02f78b",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "fbdcf53915378270079e2ec8beb74d020c050ca5aa09e4f6c55c302844c17124",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/PracticeInjuryBindings.cs",
-      "sha256": "0a84a4c15f6d2787985f5ec1f75807937eb9a4cc92ab354b975f8e63e66263e3",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "b21100ae15072211d19aab4dc9c27e5a63df63ecd634e49234ce41c706612aa0",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Plugin/RuntimeFiles.cs",
@@ -1698,8 +1738,8 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Shared/Clock/DynastyPlayClockAction.cs",
-      "sha256": "538e0e1a1f1d1a5ca7d3b70c88dd1fe90c553598b1b4eb9d9359f41410adeeb6",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "394d9317652be5f795eec8cbb8699fed916a15baa1f053dc080e7397bdb20a8a",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Shared/Clock/ExtendedClock.cs",
@@ -1708,18 +1748,18 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Shared/Clock/GameLayouts.cs",
-      "sha256": "1d853664abeafdb4e2ecdb9f2d0a53180e6f9a1097686b33e84f90d0efd7b09f",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "ebffcd27d45d0c9614e2f8373398adb3665de3c76c519014790bd6dd30a473ef",
+      "reason": "Private December activation follow-up: reviewed visit-summary security-cookie RIP displacement, exact clock startup CALL bytes, and named per-getter diagnostics; preserve full fingerprints, ownership and game rules."
     },
     {
       "path": "Modules/ExtraDynastySettings/Shared/Playcall/SplitHookCode.cs",
-      "sha256": "8dbe9e744375006054b6c374552bd49ff449abba0ae27f5de6ca9ed390ffa554",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "afe089b2496b5616095fe0090c88220000f7c5df4f3a4b1a4098051816eec764",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Shared/Playcall/SplitSettingsAction.cs",
-      "sha256": "d2f6317e669516806caa0bcaf1cd78b0a796761e93f65d5b8ebccb75dd098631",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "e792dd34d3eaa595aed5d7cd61f33f1053f8165972203f5fa85e873de5513558",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/ClockMigrationChecks.cs",
@@ -1733,13 +1773,13 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/GameSettingsMenuChecks.cs",
-      "sha256": "1ad1a04d5aa3a7aaa1d16c23bddb0eb445dff00bd7a4a6a4c1f6294933514e9a",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "6cbca165939f14bace4f030490868256b895e0a62bb157d9e5d73622f2467b90",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/IntegrationChecks.cs",
-      "sha256": "b855f79513e4c5e4206d0c6c267a43ffb7c81dd22b0e021c537344533ebeb94b",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "f58f44035a88c372ed04ddf2183af906e39a73189d0747e237e51ce32cc60c53",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/LaunchChecks.cs",
@@ -1758,33 +1798,33 @@
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/build_game_settings_menu.py",
-      "sha256": "b80501b9bb6cc01504778be2b5c2b153f79028004b0d8d394df999f6b2ba8b2c",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "c1c059e450cbe67b86a95a72130a2d86d52a2ec1d54e290a126c2c78bfff1a5c",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/export_layout.py",
-      "sha256": "f117799ed3347ffaf8c7bdefe83e5e46665f1f73109223c9ad6967ff8112ee2b",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "3065418a9d11e493cecedf708c8d2150d7aad8d92a3195164e84bb83fab83131",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/test_controller_deferred.py",
-      "sha256": "a968e7b0a78162c18d0fb29e70bae5c90cc18cde1d5965fb28e07a4a9484caea",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "280aecba1729151d570c266e85cbbab65994f84ddff736164604648f7e4de2da",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/test_controller_eligibility.py",
-      "sha256": "051c211aa1bd9eb17ab4c5304af5b7407c9c10811cdd96378d85be80a0983900",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "063850cc5b0b3beb18d8e6bacb9742510f0df59b558b0ed6c83b5065d56cd61f",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/Tools/test_practice_injuries.py",
-      "sha256": "1e57a1cfd63b419a51deea2ac68dbb71b446896287ecaec604bedf3d13b56a3b",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "419806e8f8b3656d7550ae570bb3f8bfe067fb264d951d29010d3a6b215d95d9",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/ExtraDynastySettings/docs/native-layout.json",
-      "sha256": "a1f32a58f186308c3d90cc7039497b2a624ae49427a7f68fb04fbe6d0bb53c59",
-      "reason": "Private practice-injury selector with per-Dynasty migration, verified weekly decision and risk preview, transactional ownership/rollback, synchronized menu generation and isolated regression coverage; live acceptance pending."
+      "sha256": "6901f7846286f4baf80d04336a2be4e40964b5cb2860806b70d1d6691c1a0140",
+      "reason": "Current private December layout manifest after exact clock startup replay correction."
     },
     {
       "path": "Modules/ExtraDynastySettings/docs/practice-injuries.txt",
@@ -1833,8 +1873,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/AttendanceMixer.h",
-      "sha256": "31c51cf12c6140fcef58a126f93fee2d45d9ad3129deb2694fa528eac3e3daa0",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "c0c4817ce93e7585e9a64b1cc583b5893630fb1efacb931108568274ad244825",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/AttendanceRules.h",
@@ -1873,8 +1913,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/AwayAppearance.h",
-      "sha256": "b4e0ab727649abcddc972688cb13cab65cda7e735cf3bc2bab67a0819d11b851",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "3c7c45ffc71edd0333bf84141490592e5cd9fec858eab3b90caff711c27533e9",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/AwayCrowd.h",
@@ -1918,8 +1958,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/CannonImpact.h",
-      "sha256": "a75efb717a002ee7f1c98867f0b9621b1c1d5905422d15c6d53f1a0b25d7c811",
-      "reason": "Approved integrated release-readiness fixes; native contracts and saved data preserved"
+      "sha256": "cc0dc3604f152858cc6af00f89163cb1f2763823c3a8ccc57b939c432f65499a",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/CannonSoundRuntime.h",
@@ -1943,8 +1983,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/ChantMixerRuntime.h",
-      "sha256": "e4e3eaea1f402ae2c063c728995b67f995834d1956e212834827d99f1ac9dfb6",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "ce60153487d115d9c0c6ba8f793488da62ab3d8965fa6a0175fc01649c46164e",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/ConfigSections.h",
@@ -1968,8 +2008,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/CrowdAgents.h",
-      "sha256": "7cbc0f10937ae8b8046e3eebde46354733823e4005f7730041e2f87461a0345c",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "3d85f28bf5fe10f296d8e4689d62b0ccb08f6873ace6908d06be22a368110968",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/CrowdAudioModel.h",
@@ -1978,8 +2018,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/CrowdAudioRuntime.h",
-      "sha256": "deecdd5c78bca5fd0d49ec38508611300c84c0bf2e24065ad58aa1a0ec02a79a",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "f3e74445a53337920fbda2e9e0666106967891f1bf210829f71013593aad5f84",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/CrowdChangeWindow.h",
@@ -2018,8 +2058,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/DefensiveAccents.h",
-      "sha256": "4ec186436819b5e6ce3dc839be7242ee2fb56eb46dcfc8342678810688c75066",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "ffbada5528c9eadd232ffa39f0793835f9f1c564cc871e8432b836242545bc2c",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/DefensiveMotion.h",
@@ -2053,8 +2093,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/DirectorShakeRuntime.h",
-      "sha256": "3e036f7d3cd0b3ea5fc773265bd2f3d6503d56c06efbe253ed697e3cb58e9e48",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "b394191040090a123cb46f3eae1f672468269e296032f4c9cc854ba995acfc8e",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/DriveEscalation.h",
@@ -2083,13 +2123,13 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/FumbleContact.h",
-      "sha256": "f442216c28b7e758c889f99be95f192394dcfdea548cfa1afcfcfcb06ec6ae8f",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "aff45434339393590e0f27ba48971eed179fb6b73cbe17b7cc77e1fc1432e21f",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/GameBindings.h",
-      "sha256": "f991fc11058920afade396b64b37e0dfed4b954c4527e3de51342cef1b402216",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "78a6603bca9e6521803536ccb05cf45c9651ae98c81df4a9ba8b0b18e5b99aaa",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/GameCompatibilityReport.cs",
@@ -2098,8 +2138,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/GameplayCamera.h",
-      "sha256": "c8de13c8eba561c3afcd91a243f1ea7538741478dabdcb58cd3efd0d83c975ac",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "150a3064e5cd5ae867abbd9bac7b913e75811825763e0e38cd36d0d1dcd66cbe",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/HailMaryPass.h",
@@ -2223,8 +2263,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeAudience.h",
-      "sha256": "af99a1e1d3d5b4476eab057128a00701ac49bd290a9038df32a47115bd309e47",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "0f9a0c34d75c7e2900422ff62246a784258fe2396b0f6017e8925e1531a49165",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeCameraAdmission.h",
@@ -2233,8 +2273,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeCapacity.h",
-      "sha256": "f32314886bc0be3106e3180aadb477f254bd2f382a73a8d57648333ab0534210",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "7553ec4f6157cb4b9bc95d04c1558f41e61b3ff4201d043f8ac48e02929d904e",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativePlayCall.h",
@@ -2253,8 +2293,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeRuntime.cpp",
-      "sha256": "498c2723762d6a13da401ad16c1b1c79bb7f38311ba65dff77525642bff8275c",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "ca7fd733a3732d088860b99c4900ff7a3fc1bbe98df2e2478517ab1099352b47",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeSackFacts.h",
@@ -2263,18 +2303,18 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeSettingsMenu.h",
-      "sha256": "d47fdb051e36e72b350917ca07940a501173baa34af663f537a945baee91e669",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "534643076fb4d884a8af5f680077e5ae0b8c6b52a2c95465907f744f22bbc9ac",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeSkillSignals.h",
-      "sha256": "5d1be1432000c4712726005441fb14989acc5701639bac6e67a9fc7d9f729f95",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "71cf8e19535ed737ac882d953c7c1d2f749d70acc491ec43c712d48d202e62f6",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/NativeStartingAttendance.h",
-      "sha256": "0eeac451a7cc9567910b941f329516b9fb6f422bb8fdb13925c1ca53c0ef646e",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "4c8e1361f89b97e7195724304f95a9d6ac9a920b77c4d6c3355a5c4f05443b6e",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/OpeningAtmosphere.h",
@@ -2343,8 +2383,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/Probe.cpp",
-      "sha256": "965ad51ef09b278c13c476b4265323c1fef2b39000b0a6f410da8aaaf406e57f",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "5d3224da08f7f3bb9052f3215472ec186cf3d3c11606e153e7986dd392cb954d",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/Product.json",
@@ -2403,8 +2443,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/ReplayUpdateHook.h",
-      "sha256": "57a04cb87ab01489f4a04e5bc86ad03283adee87b964995400326a2485293262",
-      "reason": "Approved integrated release-readiness fixes; native contracts and saved data preserved"
+      "sha256": "239c863e826b0bbc6f644a7c9c9b7e4cee8bd5ba7a385051e66093b72130034f",
+      "reason": "Private December GDA activation follow-up: exact replay callback RIP-relative manager displacement verified against current code/global/vtable; preserve original trampoline, ownership and replay/camera dependencies."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/ResultFreshness.h",
@@ -2468,8 +2508,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/SettingsMenu.h",
-      "sha256": "44f8ab039102aa0f09bdf8552e70aae3a532446d446e69b188cbbfef5c43aa88",
-      "reason": "Approved integrated release-readiness fixes; native contracts and saved data preserved"
+      "sha256": "289e5ebd458f226460ae7a7335217970af04eb5153aed55c06d2bbe0cf56f2ce",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/SettingsMenuOptions.inc",
@@ -2488,8 +2528,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/Showboating.h",
-      "sha256": "c2170faeeb6dcb5dfcbb5370b30b975059c75d785b888d412536f859757b5874",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "8f77de15ce8b5ed4d7c6a429526c96ba5da8af001d128bf6b43e6f7967123faa",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/ShowcaseAttendance.h",
@@ -2533,8 +2573,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/StartingAttendanceLaunchHook.h",
-      "sha256": "44093bca192c85a611a6be7fec65364707f5a6cf66b11e213ef81718326441c1",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "98c6b4fadc5608d1f1e11c54c29c3e5946a4f151915ad28525abd20ee395f655",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/StartingAttendanceTransition.h",
@@ -2558,8 +2598,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/SwellAudioRuntime.h",
-      "sha256": "e32404bf0af8e5528b4ef81d5b260d2de87fe76fbbec24131eb89336243fb9fc",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "9e78e8adc5cbfa74c0606131be6d4a4fb59f9854727974c89d133b7291ab087c",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Source/UpsetAtmosphere.h",
@@ -2583,8 +2623,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/AttendanceMixerTests.cpp",
-      "sha256": "568c06a061f74d3a6fa315dc766bd9c939166525ff9abb10eb99a5c09fa5dd98",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "7b0eb803206a62180ce04538135fedf8e1240ee2d14f1da999330a3934c6f3ce",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/AttendanceTimelineTests.cpp",
@@ -2628,8 +2668,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/ChantRuntimeTests.cpp",
-      "sha256": "4c6ecfb393a9c1a91b18572e2c5cfa46340e17b05aee43bdf38afeca1246f74f",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "522f155285a876bbd37dc7f14a0abd41f75c7a94527a17134936032748db51c7",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/ConfigurationOptions.inc",
@@ -2638,8 +2678,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/CrowdAudioRuntimeTests.cpp",
-      "sha256": "af562cc85e359e9da66f787da36ff132ecf474a6ab6b33420fc5c97bcf6f6b88",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "5f4c40d92fba6c56424ff6d73cec2025d1f2dcf8c7c79161dcca29084a221739",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/CrowdCohesionTests.cpp",
@@ -2648,8 +2688,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/DefensiveAccentTests.cpp",
-      "sha256": "c397e75bc5f41fa7c938287e0596b19c89c9db941e6f8e7a540b899c97b39a79",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "2e4f4a71edb97982b7d563056376513a6eac15d230ee13885deb0234af7c6b14",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/DepartureModelTests.cpp",
@@ -2663,18 +2703,18 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/DirectorShakeRuntimeTests.cpp",
-      "sha256": "2c381dbe9378fa2e95c6383827254078946392b47d9b7c837b483cb0996b7a9c",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "b2085f484173f3251ddd52c7ab59825e5a9b0b022d4188c584f74dfb460ab79f",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/FumbleContactTests.cpp",
-      "sha256": "d36d5741515a9b563017fca52fc4c69a4e6d3e8c8979da570eee39e408223f6a",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "71170add4de7c42e6f8de109254a40670044765c096d4fa4ecaedcf1d34f92bc",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/GameplayCameraTests.cpp",
-      "sha256": "ff2a9b75156b29690f03c07e5a291972a65b7d534fc9569729256477087ef49b",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "af76d2f566d1fe1f97104c9a2b44131e3f1fbd7927f28dd421b9b8ff9ac270e5",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/HomeCrowdQuietTests.cpp",
@@ -2713,23 +2753,23 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/NativeAppearanceTests.cpp",
-      "sha256": "889add4f91420b878e5d11727bb6ac9c03971200639d4539494b7932510f8554",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "9fccedb8baa560087b5289ce11d51f70e84cca3d6e0fea763e14e532b1e111a7",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/NativeAudienceTests.cpp",
-      "sha256": "4c6f669b73bda3631978b373c73524a519680c4057f8f1a45cc181594df9a614",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "82fd463a40d7fd7dcd861026ab6fa82581dbb6f9af4eef873fbe900b4b43e78e",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/NativeSkillSignalsTests.cpp",
-      "sha256": "b4f257a8b4926e06d75bce4ec4177e5a2d574391946e37931a0023d7f2179f2c",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "c3f7601e8caa7999a4a29a29ff104415f459ce9350a1404cd54f53f11928fffe",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/NativeStartingAttendanceTests.cpp",
-      "sha256": "162449cd28ecd2e6c2d42b2d5225a98f5c7ab1bf32fe73d71773717c134663a4",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "25a3a15cb3ccb1fd4a75fd33c0d78e7554a898114445a830640ac73164ceb797",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/PopulationReactionsTests.cpp",
@@ -2788,8 +2828,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/SeatRuntimeTests.cpp",
-      "sha256": "14a73660a1ca4db3effff338c2a41a15dc661e09c6996ba95954990ea8966aeb",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "590deaadd223ac87c4125cf5eeaccb3b6976bff448b4b2c772dcab4b1e1dab6b",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/SettingsMenuTests.cpp",
@@ -2803,18 +2843,18 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/ShowboatingTests.cpp",
-      "sha256": "08c29d0ed34e55eacc7bbf2f9e2b5fd7576135eb8f84d7f8848ed3842489cffd",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "1aa32506068a787be07113f7f70ae9f5c9319b6606c5cbacddfc8dd8c8a916c5",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/StadiumOccupancyTests.cpp",
-      "sha256": "4f521317e56d0653feb52427d26379e84c29db52ab92c8052d8ca75358a89d15",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "c66ed044973cd018fb15aac6bfc76c154e2a8df5115f6ebb6ab7cddfab3bc3c7",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/StadiumSilenceTests.cpp",
-      "sha256": "47085c418444cb07ebc40201fe08229da8b2afea8c6652c5882bda6e52d72c68",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "7ff7db3090c5326f0bafc4e0d12c7b567d939acbe4e527af2517a10e1c92bf24",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/StartingAttendanceLaunchHookTests.cpp",
@@ -2833,8 +2873,8 @@
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/SwellRuntimeTests.cpp",
-      "sha256": "7b3eaa1d7497ff30dc551a163686d683e1d8ce90c6c522a1d7fd9d695eedb4e5",
-      "reason": "Verified CFB 27 November 19 native relocation and unchanged ownership boundaries across BTF, GDA, settings and practice"
+      "sha256": "c7f0f2690d84d6949f1fd23f3dbb04e5078b452bf451c818b1432c7df4c857d9",
+      "reason": "Private December title-update retarget: reviewed native identities, complete region fingerprints, typed launch metadata and exact ownership checks; game rules and saved data unchanged."
     },
     {
       "path": "Modules/GamedayAtmosphere/Tests/Tuning2020Tests.cpp",
@@ -2860,6 +2900,36 @@
       "path": "docs/recruit-lockout-private.md",
       "sha256": "d79144b47b9e480dd0468e6b8929a541e7f060bbe06d6045b367999cf968ea28",
       "reason": "Private native-lockout divider correction: preserve native rule/flag ownership and original school membership; bounded population-only repair, missing-data guards and isolated regressions. Native current-school flag verified read-only; candidate visual acceptance pending."
+    },
+    {
+      "path": "Modules/DynastyEnhancer/Tests/player_fog_ui_test.py",
+      "sha256": "ee928d2396651f01bc49775412e237dc6f21e83b57bc68170c5fe6e0ebfaf2b2",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/GamedayAtmosphere/Tests/CannonImpactTests.cpp",
+      "sha256": "72b3379613c758eaad83dcb0948387e6da7dd797372f292d71adeadb2e4633ba",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/ExtraDynastySettings/Tools/build_controller_select.py",
+      "sha256": "6eac8d7c3888ee113699fc11903086853f4676e47c4d96da3a06d3de08db109a",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/ExtraDynastySettings/Tools/DiagnosticChecks.cs",
+      "sha256": "9b1bfb6f45dd39296990c693130e44bb5e45340ed9763df08a9768e44ecc3d07",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/ExtraDynastySettings/Tools/test_defensive_clock.py",
+      "sha256": "d817f04b54b2b25572dd5946579a06e595f315efc253901bae73081e162b6ba1",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
+    },
+    {
+      "path": "Modules/DrivePractice/Tools/native_tools.py",
+      "sha256": "b3171360cc4682f28ace28f82acb600dc63c253685b819e191b41b84a3a687cf",
+      "reason": "Private December title-update retarget and regression-fixture maintenance; verified native contracts and ownership preserved. No game rules or saved data changed."
     }
   ]
 }

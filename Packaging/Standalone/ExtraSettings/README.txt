@@ -1,17 +1,24 @@
-Ace’s Extra Settings 0.2.22 — November 17 Update
+Extra Settings 0.2.25 — native Game DLL for Football Mod Manager
+By Ace.
 
-Install or update
-Close MMC and the game. Find your usual MMC shortcut, right-click it and open Properties. Follow Target to MMCModManager.exe. Open the Plugins folder beside that file. Back up your old ExtraSettings.dll outside Plugins, then copy ExtraSettings.dll from this ZIP into Plugins. Replace the old copy.
+For the game build verified December 11, 2026. FB MM SDK/loader validation: 0.1.726.
 
-Settings and help
-Open Dynasty > League Settings > Game Settings. Press Win+R, paste %LOCALAPPDATA%\Ace\DynastyCOT\ExtraSettings and press Enter. Open Diagnostics for OfflineDynastySettings-BugReport.zip. The main log is OfflineDynastySettings.log.
-Open ExtraSettings-Player-Guide.pdf in this ZIP for examples and help. FEATURES.md lists the features.
-Use this version with the November 17 game update. The included guide covers the core features. See the GitHub release notes for changes in this version. Kickoff and Kickoff Return appear automatically under Special Teams in supported offline Dynasty Formation Subs.
-Practice Injuries is in League Settings > Game Settings. Choose Default, Off for QBs or Off. It controls new simulated weekly-practice injuries, not existing or game injuries. FEATURES.md explains the new setting; actual weekly-advance acceptance remains pending.
+INSTALL / UPDATE
+1. Close the game, FB MM and MMC Mod Manager.
+2. Extract this ZIP, then import ExtraSettings.dll through FB MM's Game DLLs library.
+3. Replace the previous COT copy for this module and enable it. Launch through FB MM.
+4. Keep MMC Mod Manager closed; its older watchers can start another COT copy.
 
-Roll back
-Close MMC and the game. Restore your backed-up DLL. If you used the collection installer, open Backups and restore the matching change. Keep your settings and history folders.
+Import this native DLL through Game DLLs. No plugin.json or separate support
+folder is needed. Support files are embedded and verified before use. Each COT
+module can be selected independently.
 
-Optional Windows Defender help
-If a trusted file is flagged, open Windows Security > Protection history. Review the file and choose Actions > Allow on device only if you believe the alert is a mistake. If unsure, leave the file quarantined.
-A folder exclusion also skips scanning files added to that folder later. If needed for trusted files, choose Virus & threat protection > Manage settings > Add or remove exclusions. Choose Add an exclusion and use the smallest file or folder that needs it.
+Existing settings and history stay under %LOCALAPPDATA%\Ace\DynastyCOT.
+Keep that data when updating or removing a module. Normal updates need no
+cache/history deletion. Logs are in the module's Logs and Package/Logs folders.
+DLL loading and feature activation are reported separately.
+
+See FEATURES.md for the feature list.
+Release notes: https://github.com/ArtVsTheWorld/offline-dynasty-settings/releases/tag/fbmm-v0.2.25
+Current maintained source: https://github.com/ArtVsTheWorld/DynastyCOT
+Older MMC releases remain available; this download is the FB MM Game DLL edition.

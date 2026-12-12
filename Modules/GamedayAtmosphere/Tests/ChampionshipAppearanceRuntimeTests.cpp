@@ -9,15 +9,15 @@ A __fastcall nativeGenerate(A){++nativeCalls;nativeConsumed=*testRaw;return 77;}
 }
 int main(){
  image=0x140000000;std::vector<void*> pages;
- for(A rva:{A(0xd9eb808),A(0xd9fba20)}){A base=(image+rva)&~A(0xffff);void* p=VirtualAlloc(reinterpret_cast<void*>(base),65536,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);assert(p==reinterpret_cast<void*>(base));pages.push_back(p);}
- put<int>(image+0xd9eb808,14);put<int>(image+0xd9fba20,1212);put<int>(image+0xd9fba24,1205);
+ for(A rva:{A(0xd9fd898),A(0xda0dab0)}){A base=(image+rva)&~A(0xffff);void* p=VirtualAlloc(reinterpret_cast<void*>(base),65536,MEM_RESERVE|MEM_COMMIT,PAGE_READWRITE);assert(p==reinterpret_cast<void*>(base));pages.push_back(p);}
+ put<int>(image+0xd9fd898,14);put<int>(image+0xda0dab0,1212);put<int>(image+0xda0dab4,1205);
  constexpr unsigned n=2048;std::vector<unsigned char> component(0x80),raw(n*10);testRaw=&raw;
  std::vector<attendance::seats::Position> points(n);
  for(unsigned i=0;i<n;++i){unsigned row=i/32,col=i%32;points[i]={35.f+float(row)*.9f,float(row)*.7f,float(col)*.65f-10.4f,0};raw[10*i]=static_cast<unsigned char>(0x80u|unsigned(col>=16));raw[10*i+6]=i<16?1:0;}
  const auto original=raw;auto address=[](auto* p){return reinterpret_cast<A>(p);};
  std::array<A,2> tags{n,address(raw.data())},coords{n,address(points.data())},tagValue{0,address(tags.data())},pointValue{0,address(coords.data())};
- std::array<A,4> entries{image+0xb485fd3,address(tagValue.data()),image+attendance::bindings::CrowdPositionKey,address(pointValue.data())};
- std::array<A,2> map{address(entries.data()),address(entries.data()+4)};auto c=address(component.data());put(c,image+0xb484f38);put(c+0x48,address(map.data()));
+ std::array<A,4> entries{image+0xb493b43,address(tagValue.data()),image+attendance::bindings::CrowdPositionKey,address(pointValue.data())};
+ std::array<A,2> map{address(entries.data()),address(entries.data()+4)};auto c=address(component.data());put(c,image+0xb492aa8);put(c+0x48,address(map.data()));
  enabled=true;emptyMode2020=false;dynamicAwayFans=true;originalAppearanceGenerate=nativeGenerate;
  using namespace attendance;using namespace attendance::visitors;
  // A callback before publication is forwarded untouched and diagnosed, never
@@ -38,7 +38,7 @@ int main(){
  for(unsigned i=0;i<16;++i)assert(nativeConsumed[10*i]==original[10*i]);
  assert(seed.ea==65000&&launch.ea==65000&&published->launch.ea==65000);
  // Callback with different live participants cannot consume this fixture.
- put<int>(image+0xd9fba24,1193);assert(appearanceGenerate(c)==77&&raw==original&&nativeConsumed==original&&nativeCalls==3);
+ put<int>(image+0xda0dab4,1193);assert(appearanceGenerate(c)==77&&raw==original&&nativeConsumed==original&&nativeCalls==3);
  assert(appearanceStages[unsigned(AppearanceStage::Ownership)]==1&&appearanceChanged==1);
  for(void* p:pages)assert(VirtualFree(p,0,MEM_RELEASE));
  std::cout<<"PASS production appearance callback before/after postseason fixture publication, native forwarding, exact supporter budget, restored/protected selectors, wrong-owner rejection, diagnostic stages and unchanged EA turnout; self-process only.\n";

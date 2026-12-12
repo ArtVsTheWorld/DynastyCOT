@@ -7,16 +7,16 @@ namespace DynastyPlayClock
 {
     public sealed partial class DynastyPlayClockAction
     {
-        private const long ControllerEligibilityRva=0x7fae6c0, ControllerPhaseRva=0x5d124b0;
-        private const long ControllerCommitSlotRva=0xbacecd8, ControllerCommitRva=0x7a9ac80;
+        private const long ControllerEligibilityRva=0x7fb3f20, ControllerPhaseRva=0x5d15840;
+        private const long ControllerCommitSlotRva=0xbadca18, ControllerCommitRva=0x7aa0300;
         private static readonly byte[] ControllerEligibilityOriginal=Hex("488bc455574156488bec4881ec80000000");
         private static readonly byte[] ControllerPhaseOriginal=Hex("48895c241048896c24184889742420");
         private static readonly Region[] ControllerRegions={
-            new Region("Controller eligibility", 0x7fae6c0, 0x20c, "2b7ad4681a78c2a100a3cbdb95df0c3b814e936f22b1293454db915b16728827"),
-            new Region("Controller native commit", 0x7a9ac80, 0x180, "24acb820c17b999db69f2aff390d4d0d6ca904f258cc6b99dc40b6a9f2758c4e"),
-            new Region("Controller input setter", 0x2eb4c30, 0xa1, "f7381aac3a0b88bb1f271a650e5246111b1327001959b3b73e95fa93432b6bf9"),
-            new Region("Controller Bool result", 0x9136520, 0xd, "07fa584adb72c5b00661c65a636c474ab356ea437a9ba959f898f2419318e09c"),
-            new Region("Controller play phase", 0x5d124b0, 0x40, "3ed713c696078864a9eb75a5b1476e0cb9233561033d977b593f4f1a1879351a"),
+            new Region("Controller eligibility", 0x7fb3f20, 0x20c, "7d9426b953af0bcf6edb3b10e95ef0d5664956d1cb5c48d184a013eceef64afa"),
+            new Region("Controller native commit", 0x7aa0300, 0x180, "ec52cf6d78eba120f94e9afc01320d98c2cc007cafc9a417db3e0d688fdfa7c8"),
+            new Region("Controller input setter", 0x2eb7510, 0xa1, "c9721c57be39b124f5ffea4a73a25fd7c0db10042e581f1b515d9923738eb2b3"),
+            new Region("Controller Bool result", 0x91433a0, 0xd, "07fa584adb72c5b00661c65a636c474ab356ea437a9ba959f898f2419318e09c"),
+            new Region("Controller play phase", 0x5d15840, 0x40, "7c8516431f773ad91900952ae394cc9176a806c07e5fd05fa7ccc044ef6fb5c9"),
         };
         private static long controllerStart,controllerDisabledStart;
         private static List<OfflineDynastySettings.MemoryCheck> controllerChecks;

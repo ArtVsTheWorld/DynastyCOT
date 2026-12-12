@@ -1,17 +1,15 @@
-# **November 17 Update**
+# **December Game Update · FB MM**
 
-## **Update 2 Hotfix 5**
+## **Update 2 Hotfix 6**
 
-**Recruiting Cards**
-- Corrected Recruit Feedback labels on full recruit cards to use the full interest values, including the darker bar segment.
-- Added the total scholarship-offer count beside the Offer heading. Blind keeps that count hidden.
-- Corrected the Locked Out divider and row shading to follow your school's actual lockout flag, even when its interest rank falls outside the stage cutoff. Feedback sorting keeps the other schools' original cutoff membership. Recruiting rules and actions stay unchanged.
+**Game Update Compatibility**
+- Restored Social Media, Recruit Notes, recruiting feedback, rating displays and GPI for the game build verified on December 11.
+- Fixed a visit-summary check that could stop recruiting features from activating after the update.
 
-**In-Game Ratings**
-- Fixed Attributes card ratings that stayed numeric for WRs, linemen and other positions with shortened or different attribute names. Roster Fog now follows the verified rating fields when you change players or flip card pages; the statistics table stays numeric.
-
-**Testing**
-- Automated regressions passed for the display fixes, existing Notes, grades, currency and menu discovery. The new lockout-divider behavior still needs an installed-game visual check.
+**FB MM & Startup**
+- Now supplied as a native **Game DLL** for Football Mod Manager. Import it through **Game DLLs**.
+- Updated builds prepare their matching support files separately, so an older runtime cache no longer blocks startup. Settings, accounts, saved Notes and published posts carry forward.
 
 **Install**
-- Close MMC and the game, then update to **1.0.46** in Dynasty COT or replace **BeyondTheField.dll** in your usual MMC **Plugins** folder. Settings, saved Notes, accounts and published history carry forward.
+- Close the game and both managers. Import **BeyondTheField.dll** into FB MM's **Game DLLs**, replace the previous COT copy and enable it. Keep MMC Mod Manager closed when launching through FB MM.
+- This download is for **FB MM**; the older MMC releases remain available below.

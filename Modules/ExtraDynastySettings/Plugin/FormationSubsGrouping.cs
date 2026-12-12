@@ -29,7 +29,7 @@ namespace DynastyPlayClock { public sealed partial class DynastyPlayClockAction 
         c.Hex("5355565741544155415641574883ec48488bd98bf2418bf8458be1488bac24b0000000");
         c.Hex("488d8b181d00008bd6");c.Call(remote+0x6100);c.Hex("4885c0");c.Branch("0f84","missing");
         c.Hex("39b814030000");c.Branch("0f85","missing");
-        c.Hex("488d8b181d000033d2448bc7448bce");c.Call(image+0x34776b0);
+        c.Hex("488d8b181d000033d2448bc7448bce");c.Call(image+0x347abe0);
         c.Hex("83f820");c.Branch("0f87","missing");
         c.Hex("89450c897500897d0444896508");
         c.Hex("4183fcff");c.Branch("0f84","countMode");
@@ -37,17 +37,17 @@ namespace DynastyPlayClock { public sealed partial class DynastyPlayClockAction 
         c.Hex("458bfc442bf8");c.Branch("e9","extraCount");
         c.Label("countMode");c.Hex("41bfffffffff");
         c.Label("extraCount");c.Hex("488bcb33d2448d460183fe0b");c.Branch("0f85","countArgs");
-        c.Hex("48ba0000000001000000");c.Label("countArgs");c.Call(image+0x3489030);c.Hex("448be8");
+        c.Hex("48ba0000000001000000");c.Label("countArgs");c.Call(image+0x348c560);c.Hex("448be8");
         c.Hex("83f808");c.Branch("0f87","missing");c.Hex("4585ed");c.Branch("0f84","finish");
         c.Hex("4533f6");c.Label("extra");
-        c.Hex("488d8b181d000033d2448d4601458bce488d4424304889442420");c.Call(image+0x34797f0);
+        c.Hex("488d8b181d000033d2448d4601458bce488d4424304889442420");c.Call(image+0x347cd20);
         c.Hex("84c0");c.Branch("0f84","missing");
         c.Hex("488d8b181d00008d5601448b442430");c.Call(remote+0x3800);
         c.Hex("4885c0");c.Branch("0f84","missing");
         c.Hex("4439b014030000");c.Branch("0f85","missing");
         c.Hex("488d8b181d00008bd6448b442430");c.Call(remote+0x3800);
         c.Hex("4885c0");c.Branch("0f85","missing");
-        c.Hex("488d8b181d000033d2458bc6448d4e01");c.Call(image+0x34776b0);
+        c.Hex("488d8b181d000033d2458bc6448d4e01");c.Call(image+0x347abe0);
         c.Hex("83f820");c.Branch("0f87","missing");c.Hex("01450c4585ff");c.Branch("0f88","next");
         c.Hex("443bf8");c.Branch("0f83","skip");
         c.Hex("8d46018945004489750444897d0841bffeffffff");c.Branch("e9","next");
@@ -70,9 +70,9 @@ namespace DynastyPlayClock { public sealed partial class DynastyPlayClockAction 
         FormationSubsCount(c,remote,kind,8);
         if(kind==3)c.Hex("8b44243c");
         else if(kind==4){
-            c.Hex("8b44243889442420488d8b181d00008bd6448b442430448b4c2434");c.Call(image+0x3479b80);
+            c.Hex("8b44243889442420488d8b181d00008bd6448b442430448b4c2434");c.Call(image+0x347d0b0);
         }else{
-            c.Hex("8b44243089442420488d8b181d00008bd6448b442434448b4c2438");c.Call(image+0x3476e60);
+            c.Hex("8b44243089442420488d8b181d00008bd6448b442434448b4c2438");c.Call(image+0x347a390);
         }
         c.Branch("e9","return");c.Label("singleGroup");
     }

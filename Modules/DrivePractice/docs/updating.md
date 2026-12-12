@@ -1,6 +1,6 @@
 # After an EA update
 
-The current code targets the October 29, 2026 native layout. A game update can move
+The current code targets the November 19, 2026 native layout. A game update can move
 functions, globals, vtables and jump tables by different amounts. A single address
 offset is not enough.
 
@@ -41,7 +41,43 @@ ignored by Git. Python inspection tools use `requirements-dev.txt` (Capstone).
 
 - `Plugin/NativeCompatibility.cs`: required region lengths and SHA-256 fingerprints.
 - `Plugin/NativeRuntime.cs`: hook entries, replayed instructions, native calls and globals.
+- `Plugin/DynastyMiniGames.cs`: pre-launch Dynasty popup, native catalog completion,
+  scenario-name lookup and selective rating overrides. Check all thirteen exported
+  native contracts, the RIP-relative store replay, resolved UI constants and
+  complete UI body fingerprint. Verify GameSetupAdapterClass virtual +0x118 and the leased manager at catalog completion. Preserve BTF's separate invocation slot and
+  entry-prefix ownership. See `docs/dynasty-minigames-private.md` for live gates.
+- The experimental standalone 7-on-7 and expanded Pass Skeleton adapters were
+  retired at the user's request on December 9, 2026. They are excluded from
+  production source, hooks, menus and build dependencies. Stock Dynasty Pass
+  Skeleton, Rushing Attack, practice time and preseason availability remain.
 - `Plugin/DefenseChoice.cs`: playbook/personnel access and CPU selection.
+- `Plugin/PracticeTime.cs`: optional Dynasty pre-launch random time and traced
+  launch-record clock publication. Verify the 880-byte native frame/source
+  projection at0x7f170d0 and 49-byte publication at0x7f17d45, with owned site
+  0x7f17d5b and original CALL/return0x7f17d71/0x7f17d76. Preserve GDA's separate
+  entry and0x7f17489 boundary. Midgame Save compatibility permits only its
+  five-byte CALL at0x7f172b0 in a local comparison copy after exact module file
+  identity, size, entry, relay and full live wrapper checks. Unknown owners or
+  any other changed byte must still refuse; never patch that foreign CALL. Check exact
+  schema binding, native frame, guarded lease, reached/refused diagnostics and
+  source-record preservation. The .33 weather and .34 adapter+140 hooks are
+  retired: neither was the observed practice launch route. See
+  `docs/practice-time-private.md` for read-only trace evidence and live gates.
+- `Plugin/PreseasonPractice.cs`: private preseason Practice availability. Verify
+  the complete IEXP evaluator at 8067810 (333 bytes), its 621-byte constructor
+  at 8063be0 and 152-byte vector destructor at 8063ec0. The owned boundary is
+  8067878..8067886: replay both LEAs before saving registers, substitute only
+  the borrowed program header, and replay the native CALL on the original
+  stack. Require the current offline career/database/table owner, exact
+  HUBMenuItem_CanShow row 52 and all 528 instruction bytes. Only Equal at
+  instruction 12 becomes LessOrEqual. Preserve week and IsSuperstar checks.
+  Hub availability runs before the gameplay-active byte is set; all gameplay
+  MiniCareer callers retain the default active check. Native vector count /
+  capacity pairs are four bytes, followed by unspecified padding. Never compare
+  that padding with zero. Keep one immutable 8 KiB program and fixed 4 KiB
+  code/data blocks; worker audits replace their one local cached generation.
+  Recheck vanilla, AIO and Extensions added preseason weeks, practice entry,
+  return/re-entry, regular season, offseason and RTG separately.
 - `Plugin/SessionStats.cs`: native stats events and menu fields.
 - `Plugin/PracticeAction.cs`, `PracticeRunner.cs`, `Diagnostics.cs`: launch and reporting.
 - `NativeDrivePolicy.cs` and `DriveEngine.cs`: drive/scoring rules; keep these unchanged for a relocation-only update.
@@ -119,3 +155,18 @@ replacing/deleting it: it also contains settings, logs and diagnostic history.
 ## Extensions pregame coexistence
 
 The private compatibility path pins Extensions 0.3.0 anygame.dll SHA-256 170633be325803b94b0389c39d9ace4ce20c676993b46e533fa14d6fafe690a0 and entry RVA 0xe620 within that module (not the game image). Only the CALL at game RVA 0x360128b is normalized in a local comparison copy, after its mov-rax/jmp-rax relay, destination owner and 96 live entry bytes match. The complete surrounding 1,561-byte region still uses its original hash. Unknown wrappers fail closed. No foreign wrapper or original call chain is replaced.
+
+
+## Seasonal practice clock contracts (private 0.8.37)
+
+Preserve the separate source-date projection at 7f17d76 (159 bytes) and the
+complete main-menu GameSetupAdapter method at 7aaf380 (1,192 bytes). The Dynasty
+hour is published before its date fields; do not use a stale GameInfoSettings
+date from setup. Main-menu practice bypasses the Dynasty launch-copy path and
+publishes at 7aaf78b / CALL return 7aaf7a3. Re-establish both frames and their
+owned boundaries after updates; never infer that one launch route covers both.
+SeasonInfo discovery is name/type/enum based, bounded and cached by ownership
+proof. Revalidate native phase meanings and CurrentSeasonYear / conference-week
+semantics after schema changes. Preserve the two fixed reader-leased snapshot
+slots and ordinary-practice scope for main-menu fallback. Do not introduce PC
+calendar dependence, modify native calendar records or weaken unknown-hook checks.

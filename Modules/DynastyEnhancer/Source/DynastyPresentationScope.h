@@ -14,14 +14,14 @@ inline bool nativePresentationScope(){
     // complete career/database ownership walk on every rating label.
     __try{
         const auto image=presentationImage;if(!image)return false;
-        const auto mode=*reinterpret_cast<volatile int*>(image+0xd9eb808);
-        const auto session=*reinterpret_cast<volatile int*>(image+0xf3fddbc);
+        const auto mode=*reinterpret_cast<volatile int*>(image+0xd9fd898);
+        const auto session=*reinterpret_cast<volatile int*>(image+0xf410dd0);
         if((mode!=14&&mode!=-1)||session!=3)return false;
-        const auto career=*reinterpret_cast<volatile uintptr_t*>(image+0xfa519b8);
+        const auto career=*reinterpret_cast<volatile uintptr_t*>(image+0xfa6c3f8);
         if(!career)return false;
-        return presentationScope(mode,session,*reinterpret_cast<volatile uintptr_t*>(career)==image+0xbaa8938,
+        return presentationScope(mode,session,*reinterpret_cast<volatile uintptr_t*>(career)==image+0xbab6698,
             *reinterpret_cast<volatile unsigned char*>(career+0x7b1)==1,
-            *reinterpret_cast<volatile uint32_t*>(image+0xf55c998),currentOptionsLeague.load(std::memory_order_relaxed));
+            *reinterpret_cast<volatile uint32_t*>(image+0xf56fe88),currentOptionsLeague.load(std::memory_order_relaxed));
     }__except(EXCEPTION_EXECUTE_HANDLER){return false;}
 }
 inline void requireDynastyPresentation(uintptr_t image){

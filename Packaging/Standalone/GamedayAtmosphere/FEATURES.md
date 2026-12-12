@@ -1,4 +1,6 @@
-# Ace’s Gameday Atmosphere 2.1.41
+# Ace’s Gameday Atmosphere 2.1.43
+
+FB MM native Game DLL edition. Install through Game DLLs; see README.txt.
 
 ## Watch the stands fill and empty
 
@@ -97,5 +99,3 @@ The in-game menu covers the main choices. **DynamicGamedayAtmosphere.ini** also 
 | Catch and play shake | Catch impact starts at 12%, normal play fade at 5 seconds and the extra impact time at 1 second. |
 | Celebration shake | A touchdown starts with 20% impact over a whole effect of 11 seconds. A major celebration starts with 30% impact and a 16-second effect. Their later strength has separate menu sliders. |
 | Reports | The usual event-log limit is 2 MB per file, adjustable from 1–16 MB. Extra debug detail starts off. The plain status report gives a short summary and the detailed log can help trace one play. |
-
-See **GamedayAtmosphere-Player-Guide.pdf** in the ZIP for a picture of the stands, examples and help.

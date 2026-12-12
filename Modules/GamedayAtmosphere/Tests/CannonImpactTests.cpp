@@ -10,8 +10,8 @@ int main(){
     constexpr uintptr_t image=0x140000000,entity=0x100000,event=0x200000,data=0x300000,patch=0x400000,name=0x500000,row=0x600000;
     for(size_t i=0;i<=std::strlen(cannon::Patch);++i)put(name+i,cannon::Patch[i]);
     // Golden inputs from the authored graph, independent of detector constants:
-    // 0x01ade220 feeds ADSR Trigger; 0x82b90c1c feeds ADSR Release.
-    auto fill=[&](){put(entity,image+bindings::LegacySoundVtable);put(event+8,0x01ade220u);put(entity+0xe8,static_cast<unsigned char>(1));
+    // 0x1ae1e70 feeds ADSR Trigger; 0x82b90c1c feeds ADSR Release.
+    auto fill=[&](){put(entity,image+bindings::LegacySoundVtable);put(event+8,0x1ae1e70u);put(entity+0xe8,static_cast<unsigned char>(1));
         put(entity+0x38,data);put(data+0x60,patch|4);put(data+0x68,1.f);put(patch+0x18,name);put(entity+0x98,uintptr_t{0x700000});
         put(entity+0x58,row);put(entity+0x60,row+0x28);put(row+0x20,cannon::EffectParameter);put(row+0x24,3);};
     bool started=true,integerValid=true;int value=10;
@@ -33,7 +33,7 @@ int main(){
     fill();started=integerValid=true;
     assert(cannon::started(image,entity,event,read,integer,playing)==10);
     put(event+8,0x82b90c1cu);assert(cannon::started(image,entity,event,read,integer,playing)==-1);
-    put(event+8,0x01ade220u);assert(cannon::started(image,entity,event,read,integer,playing)==10);
+    put(event+8,0x1ae1e70u);assert(cannon::started(image,entity,event,read,integer,playing)==10);
     cannon::Blast blast{123,1,1000,10};motion::Cue quiet;motion::Settings settings;
     assert(settings.cannon==18&&settings.live==11);
     for(int selector=10;selector<=18;++selector)for(float liveStrength:{0.f,10.f,30.f}){

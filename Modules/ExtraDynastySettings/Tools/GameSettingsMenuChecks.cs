@@ -43,38 +43,38 @@ class GameSettingsMenuChecks
             remote = VirtualAlloc(IntPtr.Zero, new UIntPtr(0x5000), 0x3000, 0x40).ToInt64();
             capture = Marshal.AllocHGlobal(8).ToInt64();
             if (image == 0 || remote == 0) throw new Exception("allocation failed");
-            foreach (long rva in new long[] { 0xf63f9f0, 0xf55c998, 0xf905618, 0x2e94d0a, 0x799faa0, 0x7997a28, 0x79979e0, 0xad960f0, 0x79a850d, 0x79a5d61, 0xd9eb808, 0xf3fddbc, 0xdaa6758, 0xdb06d40, 0x27a8710, 0x845a050 })
+            foreach (long rva in new long[] { 0xf652ee0, 0xf56fe88, 0xf905618, 0x2e975ea, 0x79a4b10, 0x799ca98, 0x799ca50, 0xada34e0, 0x79ad57d, 0x79aadd1, 0xd9fd898, 0xf410dd0, 0xdab87d8, 0xdb18f50, 0x27ac3e0, 0x845f8f0 })
                 if (VirtualAlloc(new IntPtr(image + (rva & ~4095L)), new UIntPtr(4096), 0x1000, 0x40) == IntPtr.Zero) throw new Exception("page commit failed");
-            Code(image+0x845a050,Hex("33c0c3"));
-            Code(image + 0x2e94d0a, Hex("418901c3"));
-            Code(image + 0xad960f0, System.Text.Encoding.ASCII.GetBytes("value\0"));
-            Code(image + 0x799faa0, Jump(Marshal.GetFunctionPointerForDelegate(serialize).ToInt64()));
-            Code(image + 0x7997a28, Concat(MovR10(capture), Hex("41891a4883c4205b5f5ec3")));
-            Code(image + 0x79979e0, Concat(MovR10(capture), Hex("41c702630000004883c4205b5f5ec3")));
-            Code(image + 0x79a850d, Hex("4883c428415f5ec3"));
-            Code(image + 0x79a5d61, Concat(MovR10(capture), Hex("418902"), Jump(image + 0x79a850d)));
-            Code(remote + 0x1400, Concat(MovR10(capture), Hex("418902"), Jump(image + 0x79a850d)));
+            Code(image+0x845f8f0,Hex("33c0c3"));
+            Code(image + 0x2e975ea, Hex("418901c3"));
+            Code(image + 0xada34e0, System.Text.Encoding.ASCII.GetBytes("value\0"));
+            Code(image + 0x79a4b10, Jump(Marshal.GetFunctionPointerForDelegate(serialize).ToInt64()));
+            Code(image + 0x799ca98, Concat(MovR10(capture), Hex("41891a4883c4205b5f5ec3")));
+            Code(image + 0x799ca50, Concat(MovR10(capture), Hex("41c702630000004883c4205b5f5ec3")));
+            Code(image + 0x79ad57d, Hex("4883c428415f5ec3"));
+            Code(image + 0x79aadd1, Concat(MovR10(capture), Hex("418902"), Jump(image + 0x79ad57d)));
+            Code(remote + 0x1400, Concat(MovR10(capture), Hex("418902"), Jump(image + 0x79ad57d)));
             clockData=Allocate(0x4000);Marshal.WriteInt64(clockData,0x10,Marshal.StringToHGlobalAnsi("Offensive Play Clock").ToInt64());
             dll.GetType("DynastyPlayClock.DynastyPlayClockAction").GetField("dataAddress",BindingFlags.NonPublic|BindingFlags.Static).SetValue(null,clockData.ToInt64());
             IntPtr profile=Allocate(8),profileVt=Allocate(0x18);Marshal.WriteInt64(profile,profileVt.ToInt64());
             Code(remote+0x1700,Hex("b801000000c3"));Marshal.WriteInt64(profileVt,0x10,remote+0x1700);
-            Code(image+0x27a8710,Concat(Hex("48b8"),BitConverter.GetBytes(profile.ToInt64()),Hex("c3")));
+            Code(image+0x27ac3e0,Concat(Hex("48b8"),BitConverter.GetBytes(profile.ToInt64()),Hex("c3")));
             menuWriter=Allocate(8);IntPtr writerVt=Allocate(0x38);Marshal.WriteInt64(menuWriter,writerVt.ToInt64());
             Marshal.WriteInt64(writerVt,0x20,Marshal.GetFunctionPointerForDelegate(headerInt).ToInt64());Marshal.WriteInt64(writerVt,0x30,Marshal.GetFunctionPointerForDelegate(headerString).ToInt64());
-            Marshal.WriteInt64(new IntPtr(image+0xdaa6758),Marshal.StringToHGlobalAnsi("label").ToInt64());
-            Marshal.WriteInt64(new IntPtr(image+0xdb06d40),Marshal.StringToHGlobalAnsi("key").ToInt64());
-            Marshal.WriteInt64(new IntPtr(image+0xdaa6768),Marshal.StringToHGlobalAnsi("type").ToInt64());
-            Marshal.WriteInt64(new IntPtr(image+0xdaa6798),Marshal.StringToHGlobalAnsi("header").ToInt64());
+            Marshal.WriteInt64(new IntPtr(image+0xdab87d8),Marshal.StringToHGlobalAnsi("label").ToInt64());
+            Marshal.WriteInt64(new IntPtr(image+0xdb18f50),Marshal.StringToHGlobalAnsi("key").ToInt64());
+            Marshal.WriteInt64(new IntPtr(image+0xdab87e8),Marshal.StringToHGlobalAnsi("type").ToInt64());
+            Marshal.WriteInt64(new IntPtr(image+0xdab8818),Marshal.StringToHGlobalAnsi("header").ToInt64());
             Marshal.WriteInt32(clockData,0x880,15);Marshal.WriteInt64(clockData,0x910,Marshal.StringToHGlobalAnsi("Defensive Play Clock").ToInt64());
             InstallCode(0);
             SetId(101); SetEntry(0, 101, 2, 3); SetEntry(1, 202, 10, 20);
-            Marshal.WriteInt32(new IntPtr(image + 0xd9eb808), 14);
-            Marshal.WriteInt32(new IntPtr(image + 0xf3fddbc), 3);
+            Marshal.WriteInt32(new IntPtr(image + 0xd9fd898), 14);
+            Marshal.WriteInt32(new IntPtr(image + 0xf410dd0), 3);
             IntPtr info = Allocate(0xd20), outCd = Allocate(4), outLimit = Allocate(4);
             Marshal.WriteInt32(info, 0xd10, 8); Marshal.WriteInt32(info, 0xd14, 7);
             IntPtr adapter = Allocate(0x430), response = Allocate(0x150), vt = Allocate(0xa18);
             Marshal.WriteInt64(adapter, 0x418, response.ToInt64()); Marshal.WriteInt64(response, vt.ToInt64());
-            Marshal.WriteInt64(vt, 0xa10, image + 0x845a050);
+            Marshal.WriteInt64(vt, 0xa10, image + 0x845f8f0);
             Marshal.WriteInt64(new IntPtr(image + 0xf905618), adapter.ToInt64());
             Getter getter = (Getter)Marshal.GetDelegateForFunctionPointer(new IntPtr(remote + 0x900), typeof(Getter));
             getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == 2 && Marshal.ReadInt32(outLimit) == 3, "defense cooldown and limit override together");
@@ -87,10 +87,10 @@ class GameSettingsMenuChecks
             SetId(303); getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == -1 && Marshal.ReadInt32(outLimit) == -1, "unconfigured dynasty defaults both defensive restrictions Off");
             SetId(0); getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == 8 && Marshal.ReadInt32(outLimit) == 7, "missing league ID retains native behavior");
             SetId(101); SetEntry(0, 101, 2, 3);
-            Marshal.WriteInt32(new IntPtr(image + 0xf3fddbc), 4); getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == 8 && Marshal.ReadInt32(outLimit) == 7, "online match retains native behavior");
-            Marshal.WriteInt32(new IntPtr(image + 0xf3fddbc), 3);
-            Marshal.WriteInt32(new IntPtr(image + 0xd9eb808), -1); getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == 8 && Marshal.ReadInt32(outLimit) == 7, "other local modes retain native behavior");
-            Marshal.WriteInt32(new IntPtr(image + 0xd9eb808), 14);
+            Marshal.WriteInt32(new IntPtr(image + 0xf410dd0), 4); getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == 8 && Marshal.ReadInt32(outLimit) == 7, "online match retains native behavior");
+            Marshal.WriteInt32(new IntPtr(image + 0xf410dd0), 3);
+            Marshal.WriteInt32(new IntPtr(image + 0xd9fd898), -1); getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == 8 && Marshal.ReadInt32(outLimit) == 7, "other local modes retain native behavior");
+            Marshal.WriteInt32(new IntPtr(image + 0xd9fd898), 14);
             Marshal.WriteInt64(new IntPtr(image + 0xf905618), 0); getter(info, 1, outCd, outLimit); Check(Marshal.ReadInt32(outCd) == 2 && Marshal.ReadInt32(outLimit) == 3, "offline Dynasty override works after menu response is released");
             Marshal.WriteInt64(new IntPtr(image + 0xf905618), adapter.ToInt64());
 
@@ -152,8 +152,8 @@ class GameSettingsMenuChecks
             Writer chained=(Writer)Marshal.GetDelegateForFunctionPointer(new IntPtr(writerWrapper),typeof(Writer));
             SetId(101);
             // League Settings is available in the hub before a match exists.
-            Marshal.WriteInt32(new IntPtr(image+0xd9eb808),-1);
-            Marshal.WriteInt32(new IntPtr(image+0xf3fddbc),0);
+            Marshal.WriteInt32(new IntPtr(image+0xd9fd898),-1);
+            Marshal.WriteInt32(new IntPtr(image+0xf410dd0),0);
             for(int offense=0;offense<4;offense++)foreach(int defense in new[]{0,3,5,15,20,30,45,60}){
                 selected=offense;chained(source,7,0x1000);selected=defense;chained(source,7,0x1002);
                 rows.Clear();labels.Clear();ui(adapter,menuWriter,5,0);
@@ -161,8 +161,8 @@ class GameSettingsMenuChecks
             }
             SetId(202);rows.Clear();labels.Clear();ui(adapter,menuWriter,5,0);
             Check(rows[2][2]==2&&rows[5][2]==0,"full clock writer preserves Dynasty B");
-            Marshal.WriteInt32(new IntPtr(image+0xd9eb808),14);
-            Marshal.WriteInt32(new IntPtr(image+0xf3fddbc),3);
+            Marshal.WriteInt32(new IntPtr(image+0xd9fd898),14);
+            Marshal.WriteInt32(new IntPtr(image+0xf410dd0),3);
             SetId(101);
             // Real seventh row and complete Split -> Clock -> Practice writer.
             Type clockType=dll.GetType("DynastyPlayClock.DynastyPlayClockAction");
@@ -255,10 +255,10 @@ class GameSettingsMenuChecks
         byte[] code = (byte[])dll.GetType("OfflinePlaycall.SplitHookCode").GetMethod("Create", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, new object[] { image, remote, prior });
         Code(remote, code);
         Code(remote+0x1700,Hex("b801000000c3"));
-        Code(remote + 0x1400, Concat(MovR10(capture), Hex("418902"), Jump(image + 0x79a850d)));
+        Code(remote + 0x1400, Concat(MovR10(capture), Hex("418902"), Jump(image + 0x79ad57d)));
         Code(remote + 0x1600, Concat(Hex("5641574883ec284889ce4189d74489c0"), Jump(remote + 0x600)));
     }
-    static void SetId(int id) { Marshal.WriteInt32(new IntPtr(image + 0xf55c998), id); }
+    static void SetId(int id) { Marshal.WriteInt32(new IntPtr(image + 0xf56fe88), id); }
     static void SetEntry(int index, int id, int cd, int limit) {
         Marshal.WriteInt32(new IntPtr(remote + 0x2000 + index * 12), id);
         Marshal.WriteInt32(new IntPtr(remote + 0x2004 + index * 12), cd);

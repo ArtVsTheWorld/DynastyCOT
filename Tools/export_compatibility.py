@@ -30,6 +30,10 @@ def export():
                 for rva,body in re.findall(r'\{(0x[0-9a-fA-F]+),\s*\{([^}]+)\}\}',p.read_text()):
                     data=bytes(int(v,16) for v in re.findall(r'0x([0-9a-fA-F]+)',body))
                     regions.append(dict(source=p.relative_to(ROOT).as_posix(),rva=rva,length=len(data),sha256=hashlib.sha256(data).hexdigest()))
+            p=ROOT/'Modules'/name/'Source/PlayingTimeGates.h'
+            for label,table,slot,rva,body in re.findall(r'\{"([^"]+)",(0x[\da-f]+),(0x[\da-f]+),(0x[\da-f]+),\{([^}]+)\}',p.read_text()):
+                data=bytes(int(v,16) for v in re.findall(r'0x([\da-f]+)',body))
+                regions.append(dict(name=label,source=p.relative_to(ROOT).as_posix(),rva=rva,length=len(data),sha256=hashlib.sha256(data).hexdigest(),vtableSlotRva=hex(int(table,16)+int(slot,16))))
         modules[name]=dict(validationRanges=regions,references=dict(sorted(references.items(),key=lambda x:int(x[0],16))),contractSourceLines=contracts)
     practice=ROOT/'Modules/DrivePractice/Plugin/NativeRuntime.cs';s=practice.read_text()
     sites=[int(v,16) for v in re.search(r'long\[\] Sites=\{([^}]+)',s).group(1).split(',')]
@@ -41,23 +45,23 @@ def export():
     analytics_source=ROOT/'Modules/DynastyEnhancer/Source/AnalyticsNative.h'
     for vt,slot,native in re.findall(r'\{(0x[0-9a-f]+),(0x[0-9a-f]+),(0x[0-9a-f]+),reinterpret_cast<void\*>',analytics_source.read_text()):
         spans.append(dict(module='DynastyEnhancer',rva=hex(int(vt,16)+int(slot,16)),length=8,kind='Analytics dedicated vtable slot',native=native))
-    return dict(format=1,gameLayout='November 19, 2026 private candidate',wholeExeHashGate=False,
+    return dict(format=1,gameLayout='December 11, 2026 private candidate',wholeExeHashGate=False,
         scope='Static source inventory: validation ranges, exact extracted spans, all address references and source contracts. Dynamic UI asset offsets and symbolic patches remain visible in source lines; this is not live compatibility certification.',
         modules=modules,extractedPatchSpans=spans,sourceHashes=inputs,
         sharedContracts=[
             dict(id='analytics-spreadsheet-dispatch',owners=['DynastyEnhancer'],
                  policy='Existing Fog owner dispatches Analytics columns/rows/close. Existing Social owner dispatches navigation through a versioned exact-sibling in-process API. No duplicate ownership or arbitrary hook chaining.',
                  evidence='Modules/DynastyEnhancer/Tests/AnalyticsIntegrationTests.cpp'),
-            dict(id='practice-text-setter',rva='0x25a3e60',patchLength=15,validationLength=32,
+            dict(id='practice-text-setter',rva='0x25a7b30',patchLength=15,validationLength=32,
                  owners=['DrivePractice','DynastyEnhancer'],policy='Exact known Practice entry/code/data contract; normalize local fingerprint buffer only; reject unknown detours',
                  source='Compatibility/PracticeTextSetter.generated.h',evidence='Tests/PracticeContractChecks.cpp'),
-            dict(id='settings-writer-chain',rva='0x79a5d53',owners=['ExtraDynastySettings','DynastyEnhancer'],
-                 policy='Extra Settings owns inner text hook; Enhancer owns list/writer vtable slots 0xbab99a8+0x38/+0x50 and forwards foreign keys',
+            dict(id='settings-writer-chain',rva='0x79aadc3',owners=['ExtraDynastySettings','DynastyEnhancer'],
+                 policy='Extra Settings owns inner text hook; Enhancer owns list/writer vtable slots 0xbac7708+0x38/+0x50 and forwards foreign keys',
                  evidence='Modules/ExtraDynastySettings/Tools/GameSettingsMenuChecks.cs'),
-            dict(id='controller-phase-bridge',rva='0x5d124b0',owners=['ExtraDynastySettings','DrivePractice'],
+            dict(id='controller-phase-bridge',rva='0x5d15840',owners=['ExtraDynastySettings','DrivePractice'],
                  policy='Practice accepts only exact known Extra Settings controller bridge; retain native practice exclusions'),
             dict(id='pause-text',owners=['GamedayAtmosphere','DrivePractice'],
-                 policy='Atmosphere hooks named pause-tile output at 0x7a1bffb; Practice owns shared setter 0x25a3e60; do not broaden either binding')
+                 policy='Atmosphere hooks named pause-tile output at 0x7a2106b; Practice owns shared setter 0x25a7b30; do not broaden either binding')
         ])
 def main():
     destination=ROOT/'Compatibility/inventory.json';doc=export()

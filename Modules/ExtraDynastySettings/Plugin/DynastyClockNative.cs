@@ -15,13 +15,13 @@ namespace DynastyPlayClock {
             c.Hex("9c51524150415141524153");
             c.Hex("41b9");c.Int(-1);
             if(excludePractice){
-                c.MovR10(image+0xd9eb808);c.Hex("41833a0e");c.Branch("0f85",p+"done");
-                c.MovR10(image+0xf3fddbc);c.Hex("41833a03");c.Branch("0f85",p+"done");
+                c.MovR10(image+0xd9fd898);c.Hex("41833a0e");c.Branch("0f85",p+"done");
+                c.MovR10(image+0xf410dd0);c.Hex("41833a03");c.Branch("0f85",p+"done");
             }else AppendDynastyClockMenuScope(c,image,p);
-            c.MovR10(image+0xf55c998);c.Hex("418b1285d2");c.Branch("0f84",p+"done");
+            c.MovR10(image+0xf56fe88);c.Hex("418b1285d2");c.Branch("0f84",p+"done");
             c.Hex("83faff");c.Branch("0f84",p+"done");
             if(excludePractice){
-            c.MovR10(image+0xf63f9f0);c.Hex("4d8b124d85d2");c.Branch("0f84",p+"scopeReady");
+            c.MovR10(image+0xf652ee0);c.Hex("4d8b124d85d2");c.Branch("0f84",p+"scopeReady");
             c.Hex("4180ba8400000000");c.Branch("0f85",p+"done");
             c.Label(p+"scopeReady");
             }
@@ -44,12 +44,12 @@ namespace DynastyPlayClock {
             // The Dynasty hub has no match mode; do not require gameplay here.
             AppendDynastyClockMenuScope(c,image,p);
             c.Hex("41833aff");c.Branch("0f84",p+"menuIdentity");
-            c.MovR10(image+0xf3fddbc);c.Hex("41833a03");c.Branch("0f85",p+"done");
+            c.MovR10(image+0xf410dd0);c.Hex("41833a03");c.Branch("0f85",p+"done");
             c.Label(p+"menuIdentity");
-            c.MovR10(image+0xf55c998);c.Hex("418b1285d2");c.Branch("0f84",p+"done");
+            c.MovR10(image+0xf56fe88);c.Hex("418b1285d2");c.Branch("0f84",p+"done");
             c.Hex("83faff");c.Branch("0f84",p+"done");
-            c.MovR10(image+0xd9eb808);c.Hex("41833aff");c.Branch("0f84",p+"scopeReady");
-            c.MovR10(image+0xf63f9f0);c.Hex("4d8b124d85d2");c.Branch("0f84",p+"scopeReady");
+            c.MovR10(image+0xd9fd898);c.Hex("41833aff");c.Branch("0f84",p+"scopeReady");
+            c.MovR10(image+0xf652ee0);c.Hex("4d8b124d85d2");c.Branch("0f84",p+"scopeReady");
             c.Hex("4180ba8400000000");c.Branch("0f85",p+"done");
             c.Label(p+"scopeReady");
             // Try once: do not block the UI or spin over a concurrent writer.
@@ -63,7 +63,7 @@ namespace DynastyPlayClock {
             c.Hex("48b8");c.Long(practiceInjuries?unchecked((long)0xff00ffffffffffffUL):defense?unchecked((long)0xffff00ffffffffffUL):unchecked((long)0xffffff00ffffffffUL));
             c.Hex("4921c3");c.Hex(practiceInjuries?"49c1e130":defense?"49c1e128":"49c1e120");c.Hex("4d09cb4d89d0");
             // Recheck identity immediately before publication.
-            c.MovR10(image+0xf55c998);c.Hex("413912");c.Branch("0f85",p+"release");
+            c.MovR10(image+0xf56fe88);c.Hex("413912");c.Branch("0f85",p+"release");
             c.MovR10(data+DynastyClockProfiles.SequenceOffset);c.Hex("f041ff024d8918f041ff02");
             c.Label(p+"release");c.MovR10(data+DynastyClockProfiles.LockOffset);c.Hex("41c70200000000");
             c.Label(p+"done");c.Hex("415b415a415941585a59589d");
@@ -72,7 +72,7 @@ namespace DynastyPlayClock {
             Code c=new Code();AppendDynastyClockRead(c,image,data,defense,"test");c.Hex("c3");return c.Finish();
         }
         private static void AppendDynastyClockMenuScope(Code c,long image,string p) {
-            c.MovR10(image+0xd9eb808);c.Hex("41833a0e");c.Branch("0f84",p+"menuScopeReady");
+            c.MovR10(image+0xd9fd898);c.Hex("41833a0e");c.Branch("0f84",p+"menuScopeReady");
             c.Hex("41833aff");c.Branch("0f85",p+"done");
             c.Label(p+"menuScopeReady");
         }

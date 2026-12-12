@@ -28,17 +28,17 @@ int main(){
  image=0x500000000ull;
  alignas(16) unsigned char cfg[512]{},states[512]{},wrapper[64]{},match[1024]{},clock[512]{},time[128]{},recorder[0x1040]{};unsigned char paused=0;
  A mt=reinterpret_cast<A>(match),st=reinterpret_cast<A>(states),cl=reinterpret_cast<A>(clock),rec=reinterpret_cast<A>(recorder);
- global(0xd9eb808,14);global(0xf3fddbc,3);global(0xf63f9f0,reinterpret_cast<A>(cfg));global(attendance::bindings::MatchWrapper,reinterpret_cast<A>(wrapper));put(reinterpret_cast<A>(wrapper)+16,mt);
+ global(0xd9fd898,14);global(0xf410dd0,3);global(0xf652ee0,reinterpret_cast<A>(cfg));global(attendance::bindings::MatchWrapper,reinterpret_cast<A>(wrapper));put(reinterpret_cast<A>(wrapper)+16,mt);
  global(attendance::bindings::GameStates,st);global(attendance::bindings::ClockManager,cl);global(attendance::bindings::ReplayManager,rec);global(attendance::bindings::PauseFlag,reinterpret_cast<A>(&paused));
- global(attendance::bindings::PlayStats,A(0));global(attendance::bindings::SelectedPlayer,-1);global(0xd9fba20,1119);global(0xd9fba24,1120);
- put(mt,image+attendance::bindings::MatchVtable);put(st,image+attendance::bindings::GameStatesVtable);put(st+0xa0,4);put(cl,image+A(0xb47ee68));put(cl+8,1);put(cl+0x28,reinterpret_cast<A>(time));put(reinterpret_cast<A>(time)+0x28,600.f);put(reinterpret_cast<A>(time)+0x2c,720.f);
+ global(attendance::bindings::PlayStats,A(0));global(attendance::bindings::SelectedPlayer,-1);global(0xda0dab0,1119);global(0xda0dab4,1120);
+ put(mt,image+attendance::bindings::MatchVtable);put(st,image+attendance::bindings::GameStatesVtable);put(st+0xa0,4);put(cl,image+A(0xb48c9c8));put(cl+8,1);put(cl+0x28,reinterpret_cast<A>(time));put(reinterpret_cast<A>(time)+0x28,600.f);put(reinterpret_cast<A>(time)+0x2c,720.f);
  put(rec,image+attendance::bindings::ReplayVtable);put(rec+0x1030,20.0);put(mt+0x1d0,1);put(mt+0x1c8,0);put(mt+0x16c,0.f);stub(attendance::bindings::FirstDownLine);
  enabled=true;mode=0;extraReplays=true;bigPlayReplays=true;routineInsets=true;replayPresentationInstalled=true;replayPresentationFailed=false;pauseBinding=true;replayBinding=true;majorReplayBindings=true;playBindingsAvailable=true;originalMuseLogic=logic;originalReplayEventNode=event;
  unsigned checks=0;
  for(int nativeMode:{14,17}){
-  global(0xd9eb808,nativeMode);assert(replayPresentationAllowed());++checks;
+  global(0xd9fd898,nativeMode);assert(replayPresentationAllowed());++checks;
   cfg[0x84]=1;assert(!replayPresentationAllowed());cfg[0x84]=0;++checks;
-  global(0xf3fddbc,4);assert(!replayPresentationAllowed());global(0xf3fddbc,3);++checks;
+  global(0xf410dd0,4);assert(!replayPresentationAllowed());global(0xf410dd0,3);++checks;
   for(int points:{0,3,6,7,8})for(bool recording:{false,true})for(bool quickTd:{false,true}){
    Expressions nodes;A quick=quickTd?nodes.quickTouchdown():nodes.root(nodes.compare("556"));
    replayPlayTracker.reset();replayPlayTracker.serial=1;replayPlayTracker.start.game.homeScore=0;replayPlayTracker.start.game.awayScore=0;replayPlayTracker.start.down=1;replayPlayTracker.start.offense=0;
@@ -59,13 +59,13 @@ int main(){
   Expressions nodes;A cmp=nodes.comparison(5,"22",0,40),root=nodes.logic({nodes.fn("1"),cmp}),variant=nodes.allocate(0x18);
   A gain=at<A>(cmp+8); // The function's cached native value, not a fabricated game stat.
   put(gain+8,20);put(gain+0x10,0);put(variant+8,4);put(variant,0);
-  global(0xd9eb808,nativeMode);global(0xf3fddbc,3);cfg[0x84]=0;paused=0;put(st+0xa0,4);put(rec+0x38,static_cast<unsigned char>(0));enabled=true;extraReplays=true;bigPlayReplays=true;replayMinimumYards=15;
+  global(0xd9fd898,nativeMode);global(0xf410dd0,3);cfg[0x84]=0;paused=0;put(st+0xa0,4);put(rec+0x38,static_cast<unsigned char>(0));enabled=true;extraReplays=true;bigPlayReplays=true;replayMinimumYards=15;
   replayPlayTracker.reset();replayPlayTracker.serial=1;replayTrackerMatch=mt;replayTrackerEpoch=audioEpoch.load();replayTouchdown.reset();replayTouchdown.observe(mt,audioEpoch.load(),1,0,0,0,0,true,false);put(mt+0x1d8,0);put(mt+0x1dc,0);
-  if(block==1)cfg[0x84]=1;else if(block==2)global(0xf3fddbc,4);else if(block==3)paused=1;else if(block==4)put(st+0xa0,1);else if(block==5)extraReplays=false;else if(block==6)bigPlayReplays=false;else if(block==7)replayTouchdown.nativeTouchdown();else if(block==8)replayTouchdown.reset();else if(block==9)put(rec+0x38,static_cast<unsigned char>(1));
+  if(block==1)cfg[0x84]=1;else if(block==2)global(0xf410dd0,4);else if(block==3)paused=1;else if(block==4)put(st+0xa0,1);else if(block==5)extraReplays=false;else if(block==6)bigPlayReplays=false;else if(block==7)replayTouchdown.nativeTouchdown();else if(block==8)replayTouchdown.reset();else if(block==9)put(rec+0x38,static_cast<unsigned char>(1));
   originalMuseComparison=[](A,A output)->A{return output;};nestedComparison=cmp;nestedVariant=variant;nativeAnswer=false;
   assert(museLogicEvaluate(root,0));assert((at<unsigned char>(variant)!=0)==(block==0));++checks;nestedComparison=nestedVariant=0;
  }
- global(0xd9eb808,18);assert(!replayPresentationAllowed());++checks;
+ global(0xd9fd898,18);assert(!replayPresentationAllowed());++checks;
  for(void* p:pages)assert(VirtualFree(p,0,MEM_RELEASE));
  std::cout<<"PASS: "<<checks<<" production replay root checks: Dynasty/Play Now, online/practice rejection, recorded non-TD/TD routing, native touchdown facts, inset passthrough and no repeat after full playback.\n";
 }

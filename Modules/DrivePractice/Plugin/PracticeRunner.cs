@@ -11,6 +11,12 @@ namespace SituationalPractice
     public sealed class PracticeRunner
     {
         private NativeRuntime runtime;
+        private NativeRuntime.DynastyMiniGames miniGames;
+        private NativeRuntime.PreseasonPracticeRuntime preseasonPractice;
+        private long nextPreseasonAttempt;
+        private string preseasonError;
+        private long nextMiniGameCheck,nextMiniGameAttempt;
+        private string miniGameError;
         private readonly int pid;
         private readonly string folder;
         private readonly DiagnosticSession diagnostics;
@@ -147,6 +153,27 @@ namespace SituationalPractice
                             if(requestedStop)break;
                             nextStopCheck=timer.ElapsedMilliseconds+500;
                         }
+                        if(timer.ElapsedMilliseconds>=nextMiniGameCheck){
+                            nextMiniGameCheck=timer.ElapsedMilliseconds+1000;
+                            try{
+                                if(preseasonPractice==null&&timer.ElapsedMilliseconds>=nextPreseasonAttempt){
+                                    nextPreseasonAttempt=timer.ElapsedMilliseconds+10000;
+                                    preseasonPractice=new NativeRuntime.PreseasonPracticeRuntime(pid,Log);
+                                }
+                                if(preseasonPractice!=null)preseasonPractice.Poll();
+                            }catch(Exception error){
+                                if(preseasonError!=error.Message){preseasonError=error.Message;diagnostics.Error("Preseason Practice availability (other practice adapters remain independent)",error);}
+                            }
+                            try{
+                                if(miniGames==null&&timer.ElapsedMilliseconds>=nextMiniGameAttempt){
+                                    nextMiniGameAttempt=timer.ElapsedMilliseconds+10000;
+                                    miniGames=new NativeRuntime.DynastyMiniGames(pid,Log);
+                                }
+                                if(miniGames!=null)miniGames.Poll();
+                            }catch(Exception error){
+                                if(miniGameError!=error.Message){miniGameError=error.Message;diagnostics.Error("Dynasty Pass Skeleton adapter (ordinary practice remains independent)",error);}
+                            }
+                        }
                         try {
                             if(runtime==null)Attach();
                             operation="read practice snapshot";
@@ -220,8 +247,8 @@ namespace SituationalPractice
                             operation="read native play completion";var events=runtime.Events();
                             foreach(var spot in events) {
                                 if(spot.Match!=snap.Match)continue;
-                                if(waitingResult!=0 && spot.Phase==4 && spot.Caller==0x5d70831) {outcomeSpotted=true;settleAt=timer.ElapsedMilliseconds+80;}
-                                if(previous!=null && pending==null && spot.Phase==1 && spot.Caller==0x35e3482) {manualSpot=true;settleAt=timer.ElapsedMilliseconds+80;}
+                                if(waitingResult!=0 && spot.Phase==4 && spot.Caller==0x5d73bc1) {outcomeSpotted=true;settleAt=timer.ElapsedMilliseconds+80;}
+                                if(previous!=null && pending==null && spot.Phase==1 && spot.Caller==0x35e69b2) {manualSpot=true;settleAt=timer.ElapsedMilliseconds+80;}
                             }
                             if(previous!=null && pending==null && manualSpot && snap.Phase==1 && timer.ElapsedMilliseconds>=settleAt) {
                                 RestartAtSavedSpot(snap,new[]{0f,snap.Ball-50,0f});
@@ -272,7 +299,13 @@ namespace SituationalPractice
                             runtime.Dispose();runtime=null;
                         }
                     }catch(Exception error){failed=true;diagnostics.Error("Final hook restoration",error);throw;}
-                    finally{diagnostics.Complete(game,requestedStop,failed);}
+                    finally{
+                        try{if(preseasonPractice!=null){preseasonPractice.Dispose();preseasonPractice=null;}}
+                        catch(Exception error){failed=true;diagnostics.Error("Preseason Practice hook restoration",error);}
+                        try{if(miniGames!=null){miniGames.Dispose();miniGames=null;}}
+                        catch(Exception error){failed=true;diagnostics.Error("Mini-game hook restoration",error);}
+                        diagnostics.Complete(game,requestedStop,failed);
+                    }
                 }
             }
         }
